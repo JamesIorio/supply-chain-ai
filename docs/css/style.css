@@ -168,7 +168,7 @@ main {
     font-weight: 600;
     transition: all 0.2s ease;
     background-color: var(--teal);
-    border-color: var(--navy)
+    border-color: var(--navy);    
 }
 
 .button-primary {
@@ -179,29 +179,18 @@ main {
 
 .button.primary:hover {
     transform: translateY(-2px);
-}
-
-.button-secondary {
-    background: transparent;
-}
-
-.third-button {
-    background: transparent;
-}
-
-.fourth-button {
-    background: transparent;
-}
-
-.button:hover {
     opacity: 0.75;
+    box-shadow: 0 8px 20px rgba(22, 119, 232, 0.25);
 }
 
 /* Overview */
 
 .overview {
-    padding: 100px 30px;
-    border-top: 1px solid #ddd;
+    padding: 90px 50px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 70px;
 }
 
 .section-heading h2 {
