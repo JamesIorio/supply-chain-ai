@@ -142,25 +142,78 @@
                     2. Problem Definition
                 </h2>
                 <p>
-
+                    The problem we set to solve is creating a scalable solution for disruptions predictions in the supply chain.
                 </p>
                 <h2>Motivation</h2>
                 <p>
-
+                    Supply chain disruptions can cause significant financial loss or delay projects. Most successful supply chain
+                    disruption predictors use neural networks which, due to the computational complexity, is not a viable option
+                    for many organizations. Thus, there is a need for a scalable and reliable solution.
                 </p>
                 <h2>3. Methods</h2>
                 <p>
+                    Logistic Regression: Provides a simple and interpretable baseline for predicting whether a shipment will experience a disruption or delay.
+                </p>
 
+                <p>
+                    KNN: Provides a non-parametric comparison based on the similarity between shipments and can identify whether shipments with similar characteristics experience a similar outcome.
+                </p>
+                <p>
+                    Random Forest: Provides a method for nonlinear relationships and interactions between supply chain features while providing feature importance, which makes it useful for identifying factors associated with disruptions.
+                </p>
+
+                <p>
+                    XGBoost: Efficient gradient boosting model to capture complex relationships and has research backing its strong performance.
+                </p>
+
+                <p>
+                    K-Means & DBSCAN: Used to identify natural groupings and patterns in shipments, locations, or other disruption characteristics.
+                </p>
+
+                <p>
+                    Isolation Forest: Used for anomaly detection to identify unusual shipments or conditions that may indicate a disruption.
+                </p>
+
+                <p>
+                  TF-IDF/N-grams/PCA or Truncated SVD: Used for text in the GMRID dataset to convert textual data into numerical features to identify 
+                  disruption patterns in headlines and incident descriptions. SVD and PCA may be used for dimensionality reduction of the text features.  
                 </p>
 
                 <h2>4. Potential Results and Discussion</h2>
                 <p>
-
+                    We plan to use Accuracy, Precision, Recall, F1 Score, and ROC-AUC as our quantitative metrics. Our primary goal is to develop a 
+                    scalable disruption prediction model that achieves at least 92.2% accuracy. We also aim for an F1 Score and recall above 0.8 to 
+                    ensure that the model reliably identifies potential disruptions instead of reward maxing accuracy. Our secondary goal is to determine 
+                    if incorporating NLP improves prediction performance. We expect Random Forest and XGBoost to outperform the other models. We also 
+                    expect that including external factors such as weather and NLP information will improve upon Random Forest and XGBoost. We also 
+                    expect to get a model achieving approximately 90-93% accuracy along with precision, recall, and F1 greater than 0.8 with a strong 
+                    ROC-AUC while requiring significantly less computational resources than neural network approaches.
                 </p>
 
                 <h2>5. References</h2>
                 <p>
-
+                    [1] C. L. Tan, H. M. Alzoubi, R. Yanamandra, S. Barakat, and F. Shwedeh, “Supply Chain Disruption Prediction Using Machine Learning,” 2025 International Conference on Business Intelligence for Technology Innovation, ICBITI 2025, Dubai, UAE, April 16-18, 2025, pp. 1-8, doi: 10.1109/ICBITI65527.2025.11501113.
+                </p>
+                <p>
+                    [2] C. Wang, Z. Guo, and F. Shi, “Tipping Point or False Alarm? An Interpretable Machine Learning Framework for Early Warning of Supply Chain Disruptions Under Multi-Source Uncertainty,” Applied Sciences, vol 16, no. 13, Art. No 6457 June 2026, doi: 10.3390/app16136457.
+                </p>
+                <p>
+                    [3] M. Alimohammadi, S. Raad, A. Amiri, and R. Kavianizadeh, “Leveraging machine learning for supply chain disruption management: Insights from recent research,” Journal of Future Sustainability, vol 5, no. 3, pp 195-204, 2025, doi: 10.5267/j.jfs.2025.9.003
+                </p>
+                <p>
+                    [4] G. Fletcher, “Supply chain disruption statistics,” Worldmetrics, Feb, 12, 2026. [Online]. Available: https://worldmetrics.org/supply-chain-disruption-statistics/.
+                </p>
+                <p>
+                    [5] DataCo SMART SUPPLY CHAIN FOR BIG DATA ANALYSIS, Kaggle, [Online]. Available: https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis. Accessed: Oct. 5, 2026.
+                </p>
+                <p>
+                    [6] Global Supply Chain Risk & Logistics (2025-2026), Kaggle, [Online]. Available: https://www.kaggle.com/datasets/nudratabbas/global-supply-chain-risk-and-logistics-2024-2026. Accessed: Oct. 5, 2026.
+                </p>
+                <p>
+                    [7] GMRID v3: Global Maritime and Supply-Chain Risk Intelligence Dataset, Huggingface, [Online]. Available: https://huggingface.co/datasets/windchimeran/GMRID. Accessed: Oct 5, 2026.
+                </p>
+                <p>
+                    [8] National Centers for Environmental Information Global Hourly, National Oceanic and Atmospheric Administration, [Online]. Available: https://www.ncei.noaa.gov/access/search/datasets/global-hourly/. Accessed: Oct. 5, 2026.
                 </p>
 
             </section>
@@ -169,6 +222,37 @@
                 <h2>Gantt Chart</h2>
 
                 <h2>Contributions Table</h2>
+                <table>
+    <tr>
+        <th>Name</th>
+        <th>Contribution</th>
+    </tr>
+
+    <tr>
+        <td>James Iorio</td>
+        <td></td>
+    </tr>
+
+    <tr>
+        <td>Matthew Bender</td>
+        <td></td>
+    </tr>
+
+    <tr>
+        <td>Alex Salontai</td>
+        <td></td>
+    </tr>
+
+    <tr>
+        <td>Trix Sunga</td>
+        <td></td>
+    </tr>
+
+    <tr>
+        <td>Keerthan Gorjala</td>
+        <td></td>
+    </tr>
+</table>
             </section>
         </main>
         <footer>

@@ -340,6 +340,23 @@ footer {
     font-size: 18px;
 }
 
+table {
+    width: 50%;
+    border-collapse: collapse;
+    background: white;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+th, td {
+    padding: 15px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+th {
+    color: black;
+}
 
 
 /* mobile */
