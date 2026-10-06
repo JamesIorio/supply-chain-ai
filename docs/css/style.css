@@ -1,124 +1,184 @@
+/* Global Settings */
+
+/* Makes width/height calculations easier to understand.
+   Padding and borders are included inside an element's width. */
 * {
     box-sizing: border-box;
 }
 
+/* Smooth scrolling when clicking links that jump down the page */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Basic styling for the entire website */
+
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: white;
-    color: black;
+    font-family: Arial, Helvetica, sans-serif;
+    background: lightgray;
+    color: #102a56;
     line-height: 1.6;
 }
 
+/* Removes the default underline from links */
 a {
     color: inherit;
     text-decoration: none;
 }
 
+/* Color system /*
+   These are our main project colors.
+   Navy  = main text
+   Blue  = primary actions
+   Teal  = secondary/accent color
+   White = cards
+*/
+:root {
+    --navy: #102a56;
+    --blue: #1677e8;
+    --teal: #18b7a0;
+    --light-blue: #eaf4ff;
+    --light-teal: #eafbf7;
+    --background: lightgray;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --gray: #64748b;
+    --shadow: 0 10px 30px rgba(16, 42, 86, 0.08);
+}
+
 /* Navbar */
 
 nav {
-    border-bottom: 1px solid #ddd;
-    background: white;
+
+    border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.95);
+    position: relative;
+    z-index: 10;
 }
 
 .nav-container {
-    max-width: 1200px;
+    max-width: 1300px;
     margin: 0 auto;
-    padding: 20px 30px;
+    padding: 12px 30px;
     display: flex;
     align-items: center;
-    height: 100px;
+    height: 90px;
+    position: relative;
 }
+
+/* Logo */
 
 .logo {
     position: absolute;
-    margin-right: auto;
-    font-size: 20px;
-    font-weight: bold;
+    left: 20px;
+    top: 5px;
+    z-index: 2;
 }
 
 .logo img {
-    width: 80px;
+    width: 99px;
     height: auto;
-    margin: 0;
+    display: block;
 }
+
+/* links*/
 
 .nav-links {
     display: flex;
-    gap: 25px;
+    gap: 32px;
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
 }
 
 .nav-links a {
-    font-size: 15px;
+    font-size: 20px;
+    font-weight: 500;
+    transition: color 0.2s ease;
 }
 
 .nav-links a:hover {
-    opacity: 0.6;
+    color: var(--blue);
 }
 
 /* main*/
 
 main {
-    max-width: 1200px;
+    max-width: 1300px;
     margin: 0 auto;
 }
 
 /* Hero */
 
 .hero {
-    min-height: 650 px;
+    min-height: 650px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 80px 30px;
+    padding: 100px 50px;
 }
 
 .eyebrow {
+    color: var(--blue);
     font-size: 13px;
-    font-weight: bold;
+    font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     margin-bottom: 15px;
 }
 
 .hero h1 {
-    max-width: 850px;
+    max-width: 900px;
     font-size: 70px;
-    line-height: 1.05;
+    line-height: 1.02;
     margin: 0;
+    color: var(--navy);
 }
 
 .hero h1 span {
     display: block;
+    color: var(--teal);
 }
 
 .hero-description {
-    max-width: 650px;
+    max-width: 700px;
     font-size: 20px;
-    color: #555;
+    color: var(--gray);
     margin-top: 30px;
 }
 
 /* Buttons */
 
 .hero-buttons {
-    display: flex;
-    gap: 15px;
-    margin-top: 30px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+    justify-content: center;
 }
 
 .button {
-    padding: 13px 22px;
-    border: 1px solid black;
+    display: inline-block;
+    padding: 13px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-weight: 600;
+    transition: all 0.2s ease;
+    background-color: var(--teal);
+    border-color: var(--navy)
 }
 
 .button-primary {
-    background: black;
+    background: var(--blue);
     color: white;
+    border-color: var(--blue);
+}
+
+.button.primary:hover {
+    transform: translateY(-2px);
 }
 
 .button-secondary {
@@ -227,5 +287,48 @@ footer {
 
     .team-cards {
         grid-template-columns: 1fr;
+    }
+
+    /*  Page Headers*/
+
+    .page-header {
+        padding: 100px 30px 70px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .page-header h1 {
+        font-size: 60px;
+        margin: 0;
+    }
+
+    .page-header p:last-child {
+        max-width: 650px;
+        font-size: 20px;
+        color: #555;
+    }
+
+    .proposal-content {
+        max-width: 800px;
+        margin: 0;
+        padding: 80px 30px;
+    }
+
+    .proposal-content h2 {
+        font-size: 32px;
+        margin-top: 70px;
+    }
+
+    .proposal-content p {
+        font-size: 18px;
+        color: #444;
+    }
+
+    .dataset {
+        border-top: 1px solid #ddd;
+        padding: 20px 0;
+    }
+
+    .dataset h3 {
+        margin-bottom: 5px
     }
 }
