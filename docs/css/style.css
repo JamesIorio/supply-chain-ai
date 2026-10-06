@@ -316,6 +316,8 @@ footer {
     font-size: 18px;
     color: black;
     line-height: 1.8;
+    margin-left: 100px;
+    margin-right: 100px;
 }
 
 .dataset {

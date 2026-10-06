@@ -5,7 +5,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>Proposal | Supply Chain AI</title>
+        <title>Proposal - Supply Chain AI</title>
         <link rel="stylesheet" href="css/style.css">
     </head>
     <body>
@@ -26,6 +26,7 @@
 
         <main>
             <section class="page-header">
+                <p class="eyebrow">CS 4641 Fall 2026 Team 51</p>
                 <h2>Project Proposal</h2>
                 <h3>
                     Date: October 6, 2026
@@ -97,31 +98,44 @@
                      model that combines structured supply chain data with external information and textual data. 
                 </p>
 
-                <h3>
+                <h2>
                     Datasets
-                </h3>
+                </h2>
+                <p>Our Project will utilize four datasets:</p>
                 <div class="datset">
-                    <h4>Dataset Name</h4>
+                    <h4>DataCo Supply Chain [5]</h4>
                     <p>
-
+                        Our primary dataset for predicting late deliveries and establishing the main supply chain features.
+                    </p>
+                    <p>
+                        Key Features: Order/Shipping, dates, location, shipping mode, product category, quantity, price, sales, discounts, profit, late delivery risk.
                     </p>
                 </div>
                 <div class="datset">
-                    <h4>Dataset Name</h4>
+                    <h4>Global Supply Chain Risk & Logistics [6]</h4>
                     <p>
-
+                        Our secondary dataset for direct supply-chain disruption prediction.
+                    </p> 
+                    <p>
+                        Key Features: Origin/destination, transport mode, distance, weight, fuel price, geopolitical risk, weather, carrier reliability, disruption_occurred.
                     </p>
                 </div>
                 <div class="datset">
-                    <h4>Dataset Name</h4>
+                    <h4>GMRID [7]</h4>
                     <p>
-
+                        Our NLP dataset to identify and classify disruption related events from text and potentially associate them with shipments.
+                    </p>
+                    <p>
+                        Key Features: Headlines, incident details, severity, region, timestamp, coordinates, ports, event category.
                     </p>
                 </div>
                 <div class="datset">
-                    <h4>Dataset Name</h4>
+                    <h4>NCEI Global Hourly - ISD [8]</h4>
                     <p>
-
+                        Our external weather dataset to enrich shipment records with measured environmental conditions based on time and location.
+                    </p>
+                    <p>
+                        Key Features: weather observations, timestamps, station/location, temperature, wind, precipitation, pressure, and other weather variables.
                     </p>
                 </div>
                 <h2>
