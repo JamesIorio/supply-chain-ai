@@ -28,12 +28,20 @@ nav {
     padding: 20px 30px;
     display: flex;
     align-items: center;
+    height: 100px;
 }
 
 .logo {
+    position: absolute;
     margin-right: auto;
     font-size: 20px;
     font-weight: bold;
+}
+
+.logo img {
+    width: 80px;
+    height: auto;
+    margin: 0;
 }
 
 .nav-links {
