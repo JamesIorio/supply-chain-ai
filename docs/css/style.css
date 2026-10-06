@@ -27,11 +27,11 @@ nav {
     margin: 0 auto;
     padding: 20px 30px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
 }
 
 .logo {
+    margin-right: auto;
     font-size: 20px;
     font-weight: bold;
 }
@@ -39,6 +39,9 @@ nav {
 .nav-links {
     display: flex;
     gap: 25px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 .nav-links a {
@@ -157,12 +160,12 @@ main {
 .team-cards {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
+    gap: 20px;
     padding: 0 30px 100px;
 }
 
 .card {
-    border: 1pc solid #ddd;
+    border: 1px solid #ddd;
     padding: 30px;
     background: white;
 }
