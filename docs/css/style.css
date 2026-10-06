@@ -99,7 +99,7 @@ nav {
 }
 
 .nav-links a:hover {
-    color: var(--blue);
+    color: var(--teal);
 }
 
 /* main*/
@@ -264,6 +264,14 @@ main {
 .team-cards .card {
     padding: 24px;
 }
+
+ .team-cards img {
+        width: 100px;
+        height: auto;
+        object-fit: cover;
+        display: block;
+        margin: 0 auto;
+    }
 
 /* footer */
 
