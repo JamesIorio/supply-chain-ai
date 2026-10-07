@@ -347,6 +347,7 @@ table {
     background: white;
     justify-content: center;
     margin: 0 auto;
+    margin-bottom: 10px;
 }
 
 th, td {
@@ -402,14 +403,12 @@ th {
     /* Project cards become one column */
     .project-cards {
         grid-template-columns: 1fr;
-
         padding: 0 30px 70px;
     }
 
     /* Team cards become one column */
     .team-cards {
         grid-template-columns: 1fr;
-
         padding: 0 30px 70px;
     }
 
