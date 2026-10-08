@@ -274,6 +274,31 @@ main {
         border-radius: 5px;
     }
 
+#ref-1 {
+    scroll-margin-block: 50vh;
+}
+#ref-2 {
+    scroll-margin-block: 50vh;
+}
+#ref-3 {
+    scroll-margin-block: 50vh;
+}
+#ref-4 {
+    scroll-margin-block: 50vh;
+}
+#ref-5 {
+    scroll-margin-block: 50vh;
+}
+#ref-6 {
+    scroll-margin-block: 50vh;
+}
+#ref-7 {
+    scroll-margin-block: 50vh;
+}
+#ref-8 {
+    scroll-margin-block: 50vh;
+}
+
 /* footer */
 
 footer {
@@ -311,6 +336,10 @@ footer {
     margin-top: 70px;
     margin-bottom: 20px;
     color: var(--navy);
+    margin-left: 100px;
+}
+.proposal-content h3 {
+    margin-left: 100px;
 }
 
 .proposal-content p {
@@ -321,23 +350,21 @@ footer {
     margin-right: 100px;
 }
 
-.dataset {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 24px;
-    margin: 15px 0;
-    box-shadow: 0 5px 20px rgba(16, 42, 86, 0.05);
-    transition: transform 0.2s ease;
+.proposal-content .dataset h4 {
+    margin-left: 100px;
 }
 
-.dataset:hover {
-    transform: translateY(-3px);
+.proposal-content .charts h2 {
+    margin-left: 100px;
+}
+
+.dataset {
+    margin: 24px 0;
 }
 
 .dataset h4 {
     margin: 0 0 8px;
-    color: var(--blue);
+    color: var(--navy);
     font-size: 18px;
 }
 

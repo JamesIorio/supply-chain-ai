@@ -12,7 +12,7 @@
         <nav>
             <div class="nav-container">
                 <a class="logo" href="index.html">
-                    <img src="media/supply-chain-ai.jpg" alt="Supply Chain AI">
+                    <img src="assets/supply-chain-ai.jpg" alt="Supply Chain AI">
                 </a>
                 <div class="nav-links">
                     <a href="index.html">Home</a>
@@ -42,7 +42,7 @@
                     and disruptions can have ripple effects far beyond a 
                     late delivery. Many industry projects follow a sequential 
                     process, meaning any disruptions to their supply flow could 
-                    severely delay project deadlines [4]. These disruptions also 
+                    severely delay project deadlines <a href="proposal.html#ref-4">[4]</a>. These disruptions also 
                     cause significant financial losses, with manufacturing companies 
                     losing an average of $1.2 million from disruptions in 2023. 
                 </p>
@@ -55,7 +55,7 @@
                     providing insights into effective models, features, and data sources. 
                 </p>
                 <p>
-                    Tan et al. study supply chain disruption forecasting using historical 
+                    Tan et al. <a href="proposal.html#ref-1">[1]</a> study supply chain disruption forecasting using historical 
                     supply chain performance data and external factors such as weather, global
                     events, and market fluctuations. They evaluate Random Forest, Gradient Boosting,
                     and Neural Network models while emphasizing the importance of feature engineering. 
@@ -67,7 +67,7 @@
                     and scalable ML solutions.
                 </p>
                 <p>
-                   Wang et al. propose an Interpretable ML framework that combines a feature-attention 
+                   Wang et al. <a href="proposal.html#ref-2">[2]</a> propose an Interpretable ML framework that combines a feature-attention 
                    mechanism with a gradient-boosted decision tree ensemble for early warning of supply 
                    chain disruptions. Their dataset includes origin and destination ports, transportation 
                    mode, product category, distance, weight, fuel price, geopolitical risk, weather 
@@ -79,7 +79,7 @@
                    the factors behind predictions is important alongside predictive performance. 
                 </p>
                 <p>
-                    Alimohammadi et al. conduct a systematic literature review examining ML methods, 
+                    Alimohammadi et al. <a href="proposal.html#ref-3">[3]</a> conduct a systematic literature review examining ML methods, 
                     influential features, industries, and data sources used for supply chain disruption 
                     management. They find that supervised learning can provide strong predictive performance, 
                     while unsupervised learning can provide valuable insights when data is limited. They also 
@@ -100,31 +100,31 @@
                 <h2>
                     Datasets
                 </h2>
-                <div class="datset">
-                    <h4>DataCo [5]</h4>
+                <div class="dataset">
+                    <h4>DataCo <a href="proposal.html#ref-5">[5]</a></h4>
                     <p>
                         Primary shipment dataset for late-delivery prediction including:
                         Order/Shipping, dates, location, shipping mode, product category, quantity, 
                         price, sales, discounts, profit, late delivery risk.
                     </p>
                 </div>
-                <div class="datset">
-                    <h4>Global Supply Chain Risk & Logistics [6]</h4>
+                <div class="dataset">
+                    <h4>Global Supply Chain Risk & Logistics <a href="proposal.html#ref-6">[6]</a></h4>
                     <p>
                         Direct supply-chain disruption dataset containing: Origin/destination, 
                         transport mode, distance, weight, fuel price, geopolitical risk, weather, 
                         carrier reliability, disruption_occurred.
                     </p>
                 </div>
-                <div class="datset">
-                    <h4>GMRID [7]</h4>
+                <div class="dataset">
+                    <h4>GMRID <a href="proposal.html#ref-7">[7]</a></h4>
                     <p>
                         NLP dataset containing disruption-related: Headlines, incident details, 
                         severity, region, timestamp, coordinates, ports, event category.
                     </p>
                 </div>
-                <div class="datset">
-                    <h4>NCEI Global Hourly [8]</h4>
+                <div class="dataset">
+                    <h4>NCEI Global Hourly <a href="proposal.html#ref-8">[8]</a></h4>
                     <p>
                         External weather dataset used to enrich shipment records with time and 
                         location-matched environmental conditions.
@@ -136,7 +136,7 @@
                 <p>
                     The problem we set to solve is creating a scalable and reliable solution for predicting supply chain disruptions.
                 </p>
-                <h2>Motivation</h2>
+                <h3>Motivation</h3>
                 <p>
                     Supply chain disruptions can cause significant financial loss or delay projects. 
                     While neural networks have demonstrated strong performance for disruption prediction, 
@@ -192,28 +192,28 @@
                 </p>
 
                 <h2>5. References</h2>
-                <p>
+                <p id="ref-1">
                     [1] C. L. Tan, H. M. Alzoubi, R. Yanamandra, S. Barakat, and F. Shwedeh, “Supply Chain Disruption Prediction Using Machine Learning,” 2025 International Conference on Business Intelligence for Technology Innovation, ICBITI 2025, Dubai, UAE, April 16-18, 2025, pp. 1-8, doi: 10.1109/ICBITI65527.2025.11501113.
                 </p>
-                <p>
+                <p id="ref-2">
                     [2] C. Wang, Z. Guo, and F. Shi, “Tipping Point or False Alarm? An Interpretable Machine Learning Framework for Early Warning of Supply Chain Disruptions Under Multi-Source Uncertainty,” Applied Sciences, vol 16, no. 13, Art. No 6457 June 2026, doi: 10.3390/app16136457.
                 </p>
-                <p>
+                <p id="ref-3">
                     [3] M. Alimohammadi, S. Raad, A. Amiri, and R. Kavianizadeh, “Leveraging machine learning for supply chain disruption management: Insights from recent research,” Journal of Future Sustainability, vol 5, no. 3, pp 195-204, 2025, doi: 10.5267/j.jfs.2025.9.003
                 </p>
-                <p>
+                <p id="ref-4">
                     [4] G. Fletcher, “Supply chain disruption statistics,” Worldmetrics, Feb, 12, 2026. [Online]. Available: https://worldmetrics.org/supply-chain-disruption-statistics/.
                 </p>
-                <p>
+                <p id="ref-5">
                     [5] DataCo SMART SUPPLY CHAIN FOR BIG DATA ANALYSIS, Kaggle, [Online]. Available: https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis. Accessed: Oct. 5, 2026.
                 </p>
-                <p>
+                <p id="ref-6">
                     [6] Global Supply Chain Risk & Logistics (2025-2026), Kaggle, [Online]. Available: https://www.kaggle.com/datasets/nudratabbas/global-supply-chain-risk-and-logistics-2024-2026. Accessed: Oct. 5, 2026.
                 </p>
-                <p>
+                <p id="ref-7">
                     [7] GMRID v3: Global Maritime and Supply-Chain Risk Intelligence Dataset, Huggingface, [Online]. Available: https://huggingface.co/datasets/windchimeran/GMRID. Accessed: Oct 5, 2026.
                 </p>
-                <p>
+                <p id="ref-8">
                     [8] National Centers for Environmental Information Global Hourly, National Oceanic and Atmospheric Administration, [Online]. Available: https://www.ncei.noaa.gov/access/search/datasets/global-hourly/. Accessed: Oct. 5, 2026.
                 </p>
 
