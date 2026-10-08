@@ -266,13 +266,18 @@ main {
 }
 
  .team-cards img {
-        width: 100px;
+        width: 150px;
         height: auto;
         object-fit: cover;
         display: block;
         margin: 0 auto;
         border-radius: 5px;
+        margin-bottom: 10px;
     }
+
+.project-cards h2 {
+    margin-top: 10px;
+}
 
 #ref-1 {
     scroll-margin-block: 50vh;
