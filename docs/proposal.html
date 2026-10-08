@@ -38,156 +38,157 @@
                     1. Introduction & Background
                 </h2>
                 <p>
-                    The supply chain is the backbone of modern economics. 
-                    Disruptions in the supply chain can have ripple effects that go far 
-                    beyond a late delivery. Many industry projects follow a sequential 
-                    procedure, and any disruption to their supply flow could severely 
-                    delay project deadlines [4]. Additionally, these disruptions cause 
-                    significant financial losses, especially for manufacturing companies 
-                    which lost an average of $1.2 Million due to disruptions in 2023 [4]. </p>
-                    <p>
-                    Thus, there is a significant need to have accurate predictions of disruptions
-                     in supply chains to inform better decision-making, mitigate loss, and reduce project
-                      setbacks. Machine Learning (ML) offers a potential solution by allowing large amounts
-                       of data to be analyzed to discover patterns and trends that can be used to predict when
-                        supply chain disruptions may occur. This could allow organizations to identify potential 
-                        disruptions earlier and make informed decisions to avoid or reduce delays.
-                    </p>
-                    <p>
-                    The advances in Artificial Intelligence (AI) and ML have caused a spike in research on supply chain 
-                    disruptions and how they can be predicted using modern ML techniques. Here we present several research 
-                    papers to critically evaluate the methods, models, and findings of projects with a similar goal in order
-                    to determine the best approach to pursue and improve upon past research.
-                    </p>
-
-                    <p>
-                    Tan et al. [1] study forecasting supply chain disruptions to identify risks and inform better decision-making.
-                     Their study uses historical supply chain performance data alongside external factors such as weather, global events, 
-                     and market fluctuations. They evaluate ML approaches including Random Forests, Gradient Boosting, and Neural Networks.
-                      Their research emphasizes the importance of feature engineering, using temporal features such as seasonality and lead 
-                      times as well as geographic and categorical information. Their study finds that ML can effectively predict supply chain
-                       disruptions, while also identifying data availability and quality as important limitations. Their results also show that 
-                       Neural Networks were 92.1% accurate followed closely by Random Forest with an 89.6% accuracy. However, they identified a
-                        key limitation; that the computational complexity of the neural network is not viable for smaller companies thus highlighting
-                         the need for a scalable solution. These findings demonstrate the importance of using high-quality data and focusing on a scalable
-                          solution when developing a disruption prediction model.
-                    </p>
-                    <p>
-                    Wang et al. [2] study focuses on an Interpretable ML framework for early warning of supply chain disruptions. They propose an interpretable 
-                    framework that combines a feature-attention mechanism with a gradient-boosted decision tree ensemble. Their dataset includes variables 
-                    such as origin and destination ports, transportation mode, product category, distance, weight, fuel price, geopolitical risk, weather 
-                    conditions, carrier reliability, lead time, and date-related features. Their Feature-Enhanced Gradient Boosting model achieved 72.8% 
-                    accuracy with a precision of 0.770, recall of 0.793, F1 score of 0.781, and AUC of 0.8213. Most importantly, their framework provides 
-                    feature importance and interpretability while maintaining predictive performance comparable to standard gradient boosting. 
-                    This demonstrates the importance of not only accurately predicting disruptions but also understanding the factors contributing
-                     to those predictions.
-                    </p>
-                    <p>
-                    Alimohammadi et al. [3] study focuses on how to leverage ML for supply chain disruption management. Their work is a systematic 
-                    literature review examining ML methods, influential features, industries, and data sources used for disruption prediction. 
-                    They find that supervised learning can provide “superior predictive precision” under certain conditions, while unsupervised
-                     learning approaches can provide valuable insights when data is scarce. They also identify research using external and unstructured data sources,
-                      including news articles and social media, with some studies applying Natural Language Processing (NLP) and
-                       sentiment analysis to disruption-related information. Their findings emphasize that the effectiveness of ML 
-                       depends on the context and the data available for a specific supply chain environment.
-                    </p>
-                    <p>
-                    These studies demonstrate that ML can be an effective tool for predicting supply chain disruptions, but they also highlight the importance of 
-                    quality data, external factors, and interpretability. Tan et al. and Wang et al. demonstrate the value of using external information such as 
-                    weather, while Alimohammadi et al. highlights the potential of unstructured textual sources through NLP. These findings support pursuing a ML
-                     model that combines structured supply chain data with external information and textual data. 
+                    The supply chain is the backbone of modern economics
+                    and disruptions can have ripple effects far beyond a 
+                    late delivery. Many industry projects follow a sequential 
+                    process, meaning any disruptions to their supply flow could 
+                    severely delay project deadlines [4]. These disruptions also 
+                    cause significant financial losses, with manufacturing companies 
+                    losing an average of $1.2 million from disruptions in 2023. 
+                </p>
+                <p>
+                    Therefore, accurate disruption prediction is important for 
+                    improving decision-making, mitigating losses, and reducing delays. 
+                    Machine Learning (ML) offers a potential solution by analyzing large data 
+                    to identify patterns that can predict when disruptions may occur. Recent 
+                    research has explored ML techniques for supply chain disruption prediction, 
+                    providing insights into effective models, features, and data sources. 
+                </p>
+                <p>
+                    Tan et al. study supply chain disruption forecasting using historical 
+                    supply chain performance data and external factors such as weather, global
+                    events, and market fluctuations. They evaluate Random Forest, Gradient Boosting,
+                    and Neural Network models while emphasizing the importance of feature engineering. 
+                    Their study finds that data availability and quality are important limitations. 
+                    Their Neural Networks achieved 92.1% accuracy, followed by Random Forest at 89.6%. 
+                    However, they identify computational complexity of neural networks as a limitation 
+                    for smaller companies thus highlighting the need for a scalable solution. These 
+                    findings demonstrate the importance of high-quality data, feature engineering, 
+                    and scalable ML solutions.
+                </p>
+                <p>
+                   Wang et al. propose an Interpretable ML framework that combines a feature-attention 
+                   mechanism with a gradient-boosted decision tree ensemble for early warning of supply 
+                   chain disruptions. Their dataset includes origin and destination ports, transportation 
+                   mode, product category, distance, weight, fuel price, geopolitical risk, weather 
+                   conditions, carrier reliability, lead time, and date-related features. Their 
+                   Feature-Enhanced Gradient Boosting model achieved 72.8% accuracy with a precision 
+                   of 0.770, recall of 0.793, F1 score of 0.781, and AUC of 0.8213. Their framework 
+                   also provides feature importance and interpretability while maintaining predictive 
+                   performance comparable to standard gradient boosting, demonstrating that understanding 
+                   the factors behind predictions is important alongside predictive performance. 
+                </p>
+                <p>
+                    Alimohammadi et al. conduct a systematic literature review examining ML methods, 
+                    influential features, industries, and data sources used for supply chain disruption 
+                    management. They find that supervised learning can provide strong predictive performance, 
+                    while unsupervised learning can provide valuable insights when data is limited. They also 
+                    identify the use of external and unstructured sources, including news articles and social 
+                    media, with some studies applying Natural Language Processing (NLP) and sentiment analysis. 
+                    Their findings demonstrate that ML effectiveness depends heavily on the available data and 
+                    supply chain context.
+                </p>
+                <p>
+                    These studies demonstrate the potential of ML for supply chain disruption prediction while 
+                    highlighting the importance of quality data, external factors, and interpretability. Tan et al. 
+                    and Wang et al. demonstrate the value of incorporating external information such as weather, 
+                    while Alimohammadi et al. highlights the potential of unstructured textual data through NLP. 
+                    These findings support our approach of combining structured supply chain data with external 
+                    information and textual data. 
                 </p>
 
                 <h2>
                     Datasets
                 </h2>
-                <p>Our Project will utilize four datasets:</p>
                 <div class="datset">
-                    <h4>DataCo Supply Chain [5]</h4>
+                    <h4>DataCo [5]</h4>
                     <p>
-                        Our primary dataset for predicting late deliveries and establishing the main supply chain features.
-                    </p>
-                    <p>
-                        Key Features: Order/Shipping, dates, location, shipping mode, product category, quantity, price, sales, discounts, profit, late delivery risk.
+                        Primary shipment dataset for late-delivery prediction including:
+                        Order/Shipping, dates, location, shipping mode, product category, quantity, 
+                        price, sales, discounts, profit, late delivery risk.
                     </p>
                 </div>
                 <div class="datset">
                     <h4>Global Supply Chain Risk & Logistics [6]</h4>
                     <p>
-                        Our secondary dataset for direct supply-chain disruption prediction.
-                    </p> 
-                    <p>
-                        Key Features: Origin/destination, transport mode, distance, weight, fuel price, geopolitical risk, weather, carrier reliability, disruption_occurred.
+                        Direct supply-chain disruption dataset containing: Origin/destination, 
+                        transport mode, distance, weight, fuel price, geopolitical risk, weather, 
+                        carrier reliability, disruption_occurred.
                     </p>
                 </div>
                 <div class="datset">
                     <h4>GMRID [7]</h4>
                     <p>
-                        Our NLP dataset to identify and classify disruption related events from text and potentially associate them with shipments.
-                    </p>
-                    <p>
-                        Key Features: Headlines, incident details, severity, region, timestamp, coordinates, ports, event category.
+                        NLP dataset containing disruption-related: Headlines, incident details, 
+                        severity, region, timestamp, coordinates, ports, event category.
                     </p>
                 </div>
                 <div class="datset">
-                    <h4>NCEI Global Hourly - ISD [8]</h4>
+                    <h4>NCEI Global Hourly [8]</h4>
                     <p>
-                        Our external weather dataset to enrich shipment records with measured environmental conditions based on time and location.
-                    </p>
-                    <p>
-                        Key Features: weather observations, timestamps, station/location, temperature, wind, precipitation, pressure, and other weather variables.
+                        External weather dataset used to enrich shipment records with time and 
+                        location-matched environmental conditions.
                     </p>
                 </div>
                 <h2>
                     2. Problem Definition
                 </h2>
                 <p>
-                    The problem we set to solve is creating a scalable solution for disruptions predictions in the supply chain.
+                    The problem we set to solve is creating a scalable and reliable solution for predicting supply chain disruptions.
                 </p>
                 <h2>Motivation</h2>
                 <p>
-                    Supply chain disruptions can cause significant financial loss or delay projects. Most successful supply chain
-                    disruption predictors use neural networks which, due to the computational complexity, is not a viable option
-                    for many organizations. Thus, there is a need for a scalable and reliable solution.
+                    Supply chain disruptions can cause significant financial loss or delay projects. 
+                    While neural networks have demonstrated strong performance for disruption prediction, 
+                    their computational complexity makes them impractical for many small organizations. 
+                    Thus, there is a need for an accurate, scalable, and reliable solution.
                 </p>
                 <h2>3. Methods</h2>
                 <p>
-                    Logistic Regression: Provides a simple and interpretable baseline for predicting whether a shipment will experience a disruption or delay.
+                    Logistic Regression: Provides a simple, interpretable baseline for predicting whether a 
+                    shipment will experience a disruption or delay.
                 </p>
 
                 <p>
-                    KNN: Provides a non-parametric comparison based on the similarity between shipments and can identify whether shipments with similar characteristics experience a similar outcome.
+                    KNN: Provides a non-parametric comparison based on shipments similarity to determine 
+                    whether a shipment will experience a disruption.
                 </p>
                 <p>
-                    Random Forest: Provides a method for nonlinear relationships and interactions between supply chain features while providing feature importance, which makes it useful for identifying factors associated with disruptions.
-                </p>
-
-                <p>
-                    XGBoost: Efficient gradient boosting model to capture complex relationships and has research backing its strong performance.
+                    Random Forest: Captures nonlinear relationships and feature interactions while providing 
+                    feature importance for identifying factors associated with disruptions.
                 </p>
 
                 <p>
-                    K-Means & DBSCAN: Used to identify natural groupings and patterns in shipments, locations, or other disruption characteristics.
+                    XGBoost: Efficient gradient boosting model capable of capturing complex relationships and 
+                    supported by prior research demonstrating strong performance.
                 </p>
 
                 <p>
-                    Isolation Forest: Used for anomaly detection to identify unusual shipments or conditions that may indicate a disruption.
+                    K-Means & DBSCAN: Identify natural groupings and patterns among shipments, locations, 
+                    and disruption characteristics.
                 </p>
 
                 <p>
-                  TF-IDF/N-grams/PCA or Truncated SVD: Used for text in the GMRID dataset to convert textual data into numerical features to identify 
-                  disruption patterns in headlines and incident descriptions. SVD and PCA may be used for dimensionality reduction of the text features.  
+                    Isolation Forest: Detects anomalous shipments or conditions that may indicate potential disruptions.
+                </p>
+
+                <p>
+                    TF-IDF/N-grams/PCA or Truncated SVD: Converts GMRID text into numerical features to 
+                    identify patterns in headlines and incident descriptions. While reducing feature dimensionality.
                 </p>
 
                 <h2>4. Potential Results and Discussion</h2>
                 <p>
-                    We plan to use Accuracy, Precision, Recall, F1 Score, and ROC-AUC as our quantitative metrics. Our primary goal is to develop a 
-                    scalable disruption prediction model that achieves at least 92.2% accuracy. We also aim for an F1 Score and recall above 0.8 to 
-                    ensure that the model reliably identifies potential disruptions instead of reward maxing accuracy. Our secondary goal is to determine 
-                    if incorporating NLP improves prediction performance. We expect Random Forest and XGBoost to outperform the other models. We also 
-                    expect that including external factors such as weather and NLP information will improve upon Random Forest and XGBoost. We also 
-                    expect to get a model achieving approximately 90-93% accuracy along with precision, recall, and F1 greater than 0.8 with a strong 
-                    ROC-AUC while requiring significantly less computational resources than neural network approaches.
+                    We will evaluate our models using Accuracy, Precision, Recall, F1 Score, and ROC-AUC. Our primary 
+                    goal is to develop a scalable disruption prediction model achieving at least 92.2% accuracy, with 
+                    an F1 Score and recall above 0.8 to ensure reliable disruptions detection rather than maximizing 
+                    accuracy alone. Our secondary goal is to determine whether incorporating NLP and external factors 
+                    improves prediction performance. 
+                </p>
+                <p>
+                    We expect Random Forest and XGBoost to outperform the other models and that incorporating weather 
+                    and NLP features will further improve their performance. We aim to achieve strong predictive 
+                    performance while requiring significantly fewer computational resources than neural network approaches.
                 </p>
 
                 <h2>5. References</h2>
