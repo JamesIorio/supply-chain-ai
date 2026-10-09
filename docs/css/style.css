@@ -289,6 +289,16 @@ main {
     margin-top: 10px;
 }
 
+.charts h2{
+ margin-left: 100px;
+}
+
+.charts img {
+    width: 250px;
+    height: auto;
+    margin-left: 100px;
+}
+
 #ref-1 {
     scroll-margin-block: 50vh;
 }
