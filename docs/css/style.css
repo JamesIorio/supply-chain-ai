@@ -222,6 +222,14 @@ main {
     padding: 0 50px 100px;
 }
 
+.team-link {
+    display: flex;
+}
+
+.team-link .card {
+    width: 100%;
+}
+
 .card {
     border: 1px solid var(--border);
     padding: 32px;
