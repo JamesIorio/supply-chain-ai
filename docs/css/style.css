@@ -222,6 +222,10 @@ main {
     padding: 0 50px 100px;
 }
 
+.team-cards .card h2 {
+    font-size: 20px;
+}
+
 .team-link {
     display: flex;
 }
