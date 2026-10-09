@@ -149,11 +149,9 @@ main {
 /* Buttons */
 
 .hero-buttons {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: max-content;
-    gap: 20px;
+    display: flex;
     flex-wrap: wrap;
+    gap: 20px;
     margin-top: 35px;
     justify-content: center;
 }
@@ -477,6 +475,32 @@ th {
     .proposal-content {
         padding: 60px 30px;
     }
+
+    .proposal-content h2,
+    .proposal-content h3,
+    .proposal-content p,
+    .proposal-content .dataset h4,
+    .charts h2,
+    .charts p {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .charts img {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    th,
+    td {
+        padding: 8px;
+        overflow-wrap: anywhere;
+    }
 }
 
 
@@ -523,8 +547,11 @@ th {
     /* Stack buttons */
     .hero-buttons {
         flex-direction: column;
-
         align-items: stretch;
+    }
+
+    .hero-buttons .button {
+        width: 100%;
     }
 
     .button {
