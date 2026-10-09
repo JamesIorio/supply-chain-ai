@@ -30,13 +30,11 @@ a {
 /* Color system /*
    These are our main project colors.
    Navy  = main text
-   Blue  = primary actions
    Teal  = secondary/accent color
    White = cards
 */
 :root {
     --navy: #102a56;
-    --blue: #1677e8;
     --teal: #18b7a0;
     --light-blue: #eaf4ff;
     --light-teal: #eafbf7;
