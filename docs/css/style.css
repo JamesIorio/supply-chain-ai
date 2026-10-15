@@ -2,6 +2,7 @@
 
 /* Makes width/height calculations easier to understand.
    Padding and borders are included inside an element's width. */
+
 * {
     box-sizing: border-box;
 }
@@ -27,7 +28,7 @@ a {
     text-decoration: none;
 }
 
-/* Color system /*
+/* Color system
    These are our main project colors.
    Navy  = main text
    Teal  = secondary/accent color
@@ -504,7 +505,7 @@ th {
 }
 
 
-/* =========================================================
+/* ==========================================================================
    SMALL PHONE
    ========================================================= */
 
@@ -556,5 +557,448 @@ th {
 
     .button {
         text-align: center;
+    }
+}
+
+/* ==========================================================================
+   Liquid glass theme
+   Add class="glass-site" to the body of pages using this theme.
+   ========================================================================== */
+
+.glass-site {
+    --glass-ink: #10233f;
+    --glass-muted: #5d6b80;
+    --glass-teal: #087f79;
+    --glass-blue: #477cf5;
+    --glass-border: rgba(255, 255, 255, 0.78);
+    min-height: 100vh;
+    color: var(--glass-ink);
+    background:
+        radial-gradient(ellipse at 12% 8%, rgba(19, 184, 166, 0.15), transparent 34rem),
+        radial-gradient(ellipse at 88% 14%, rgba(71, 124, 245, 0.14), transparent 34rem),
+        linear-gradient(180deg, #f7faff 0%, #f2f6fb 60%, #eef4f9 100%);
+}
+
+/* Shared page frame and navigation */
+.glass-site main {
+    width: calc(100% - 48px);
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.glass-site nav {
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+    width: min(1300px, calc(100% - 32px));
+    margin: 12px auto 0;
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.74);
+    box-shadow: 0 8px 30px rgba(16, 42, 86, 0.08);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    backdrop-filter: blur(18px) saturate(145%);
+}
+
+.glass-site .nav-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 12px 30px;
+    display: flex;
+    align-items: center;
+    height: 90px;
+    position: relative;
+}
+
+.glass-site .logo {
+    position: absolute;
+    left: 20px;
+    top: 5px;
+    z-index: 2;
+}
+
+.glass-site .logo img {
+    width: 99px;
+    height: auto;
+    display: block;
+}
+
+.glass-site .nav-links {
+    display: flex;
+    gap: 32px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.glass-site .nav-links a {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.glass-site .nav-links a:hover {
+    color: var(--glass-teal);
+}
+
+/* Homepage hero */
+.glass-site .hero {
+    min-height: 620px;
+    padding: 100px 50px;
+}
+
+.glass-site .eyebrow {
+    color: var(--glass-teal);
+}
+
+.glass-site .hero h1 {
+    max-width: 950px;
+    font-size: clamp(46px, 6vw, 72px);
+    letter-spacing: -0.055em;
+}
+
+.glass-site .hero h1 span,
+.glass-site .gradient-text {
+    display: block;
+    background: linear-gradient(100deg, #0b8f83 5%, #1ebba7 45%, #477cf5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.glass-site .hero-description {
+    max-width: 700px;
+    color: var(--glass-muted);
+    font-size: 19px;
+}
+
+.glass-site .hero-buttons {
+    justify-content: flex-start;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.glass-site .button {
+    min-height: 48px;
+    padding: 12px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 14px;
+    font-weight: 650;
+    background: rgba(255, 255, 255, 0.68);
+    box-shadow: 0 8px 24px rgba(18, 43, 77, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.glass-site .button:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 12px 30px rgba(18, 43, 77, 0.13);
+}
+
+/* Homepage overview and cards */
+.glass-site .overview {
+    padding: 80px 50px;
+    border: 1px solid var(--glass-border);
+    border-top: 1px solid var(--glass-border);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.58);
+    box-shadow: 0 18px 50px rgba(18, 43, 77, 0.08);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+}
+
+.glass-site .overview h2 {
+    color: var(--glass-ink);
+    font-size: clamp(36px, 4vw, 44px);
+}
+
+.glass-site .section-heading,
+.glass-site .card p {
+    color: var(--glass-muted);
+}
+
+.glass-site .project-cards {
+    gap: 22px;
+    padding: 32px 50px 80px;
+}
+
+.glass-site .card {
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 16px 42px rgba(18, 43, 77, 0.09);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.glass-site .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 54px rgba(18, 43, 77, 0.14);
+}
+
+.glass-site .card h2,
+.glass-site .card h3,
+.glass-site .page-header h2 {
+    color: var(--glass-ink);
+}
+
+.glass-site .card h3 {
+    color: var(--glass-teal);
+}
+
+.glass-site .team-cards {
+    gap: 16px;
+    padding: 0 50px 80px;
+}
+
+.glass-site .team-cards .card {
+    height: 100%;
+    padding: 22px;
+}
+
+.glass-site .team-cards img {
+    width: 100%;
+    max-width: 170px;
+    aspect-ratio: 1;
+    border: 3px solid rgba(255, 255, 255, 0.85);
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+/* Proposal page */
+.glass-site .page-header {
+    margin-top: 48px;
+    padding: 72px 50px 48px;
+    border: 1px solid var(--glass-border);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.62);
+    box-shadow: 0 16px 44px rgba(18, 43, 77, 0.08);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+}
+
+.glass-site .page-header h2 {
+    margin: 0 0 12px;
+    color: var(--glass-ink);
+    font-size: clamp(36px, 4vw, 48px);
+    line-height: 1.1;
+}
+
+.glass-site .page-header h3 {
+    color: var(--glass-muted);
+}
+
+.glass-site .proposal-content {
+    max-width: none;
+    margin: 28px 0;
+    padding: 48px 50px;
+    border: 1px solid var(--glass-border);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 16px 44px rgba(18, 43, 77, 0.08);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+}
+
+.glass-site .proposal-content h2,
+.glass-site .proposal-content h3,
+.glass-site .proposal-content p,
+.glass-site .proposal-content .dataset h4 {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.glass-site .proposal-content h2 {
+    margin-top: 56px;
+    margin-bottom: 18px;
+    font-size: 32px;
+}
+
+.glass-site .proposal-content h2:first-child {
+    margin-top: 0;
+}
+
+.glass-site .proposal-content p {
+    color: #43546a;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.glass-site .proposal-content a {
+    color: var(--glass-teal);
+}
+
+.glass-site .dataset {
+    max-width: 1000px;
+    margin: 22px auto;
+    padding: 20px 24px;
+    border: 1px solid rgba(220, 230, 239, 0.9);
+    border-radius: 16px;
+    background: rgba(245, 249, 253, 0.82);
+}
+
+.glass-site .dataset h4 {
+    margin: 0 0 8px;
+    color: var(--glass-ink);
+}
+
+.glass-site .dataset p {
+    margin: 0;
+}
+
+.glass-site .charts {
+    margin: 28px 0 60px;
+    padding: 42px 50px;
+    border: 1px solid var(--glass-border);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.66);
+    box-shadow: 0 16px 44px rgba(18, 43, 77, 0.08);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+}
+
+.glass-site .charts h2,
+.glass-site .charts p {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.glass-site .charts img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 14px;
+}
+
+.glass-site table {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #dce6ef;
+    border-radius: 14px;
+}
+
+.glass-site th {
+    background: #edf5f8;
+    color: var(--glass-ink);
+}
+
+/* Footer and accessibility */
+.glass-site footer {
+    border-top: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.58);
+    color: var(--glass-muted);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+}
+
+.glass-site a:focus-visible {
+    outline: 3px solid var(--glass-blue);
+    outline-offset: 4px;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-site nav,
+    .glass-site .overview,
+    .glass-site .card,
+    .glass-site .page-header,
+    .glass-site .proposal-content,
+    .glass-site .charts {
+        background: rgba(255, 255, 255, 0.97);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 800px) {
+    .glass-site main {
+        width: calc(100% - 32px);
+    }
+
+    .glass-site nav {
+        position: relative;
+        top: 0;
+    }
+
+    .glass-site .nav-container {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .glass-site .nav-links {
+        justify-content: center;
+    }
+
+    .glass-site .hero {
+        min-height: 0;
+        padding: 72px 24px;
+    }
+
+    .glass-site .overview {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 56px 32px;
+    }
+
+    .glass-site .project-cards {
+        grid-template-columns: 1fr;
+        padding: 0 24px 70px;
+    }
+
+    .glass-site .team-cards {
+        grid-template-columns: 1fr;
+        padding: 0 24px 70px;
+    }
+
+    .glass-site .page-header,
+    .glass-site .proposal-content,
+    .glass-site .charts {
+        padding: 32px 28px;
+    }
+}
+
+@media (max-width: 550px) {
+    .glass-site main {
+        width: calc(100% - 24px);
+    }
+
+    .glass-site .hero {
+        padding: 64px 16px;
+    }
+
+    .glass-site .overview {
+        padding: 40px 24px;
+    }
+
+    .glass-site .project-cards,
+    .glass-site .team-cards {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .glass-site .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .glass-site .hero-buttons .button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .glass-site .page-header,
+    .glass-site .proposal-content,
+    .glass-site .charts {
+        padding: 24px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glass-site *,
+    .glass-site *::before,
+    .glass-site *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }

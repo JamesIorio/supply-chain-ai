@@ -1,270 +1,318 @@
-<!DOCTYPE html>
+<!doctype html>
 
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <title>Proposal - Supply Chain AI</title>
-        <link rel="stylesheet" href="css/style.css">
-    </head>
-    <body>
-        <nav>
-            <div class="nav-container">
-                <a class="logo" href="index.html">
-                    <img src="assets/supply-chain-ai.jpg" alt="Supply Chain AI">
-                </a>
-                <div class="nav-links">
-                    <a href="index.html">Home</a>
-                    <a href="proposal.html">Proposal</a>
-                    <a href="midpoint.html">Midpoint</a>
-                    <a href="final.html">Final Project</a>
-                    <a href="dashboard.html">Dashboard</a>
-                </div>
-            </div>
-        </nav>
+    <title>Proposal - Supply Chain AI</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="glass-site">
+    <nav>
+      <div class="nav-container">
+        <a class="logo" href="index.html">
+          <img src="assets/supply-chain-ai.jpg" alt="Supply Chain AI" />
+        </a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="proposal.html">Proposal</a>
+          <a href="midpoint.html">Midpoint</a>
+          <a href="final.html">Final Project</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+      </div>
+    </nav>
 
-        <main>
-            <section class="page-header">
-                <p class="eyebrow">CS 4641 Fall 2026 Team 51</p>
-                <h2>Project Proposal</h2>
-                <h3>
-                    Date: October 6, 2026
-                </h3>
-            </section>
+    <main>
+      <section class="page-header">
+        <p class="eyebrow">CS 4641 Fall 2026 Team 51</p>
+        <h2>Project Proposal</h2>
+        <h3>Date: October 6, 2026</h3>
+      </section>
 
-            <section class="proposal-content">
-                <h2>
-                    1. Introduction & Background
-                </h2>
-                <p>
-                    The supply chain is the backbone of modern economics
-                    and disruptions can have ripple effects far beyond a 
-                    late delivery. Many industry projects follow a sequential 
-                    process, meaning any disruptions to their supply flow could 
-                    severely delay project deadlines <a href="proposal.html#ref-4">[4]</a>. These disruptions also 
-                    cause significant financial losses, with manufacturing companies 
-                    losing an average of $1.2 million from disruptions in 2023. 
-                </p>
-                <p>
-                    Therefore, accurate disruption prediction is important for 
-                    improving decision-making, mitigating losses, and reducing delays. 
-                    Machine Learning (ML) offers a potential solution by analyzing large data 
-                    to identify patterns that can predict when disruptions may occur. Recent 
-                    research has explored ML techniques for supply chain disruption prediction, 
-                    providing insights into effective models, features, and data sources. 
-                </p>
-                <p>
-                    Tan et al. <a href="proposal.html#ref-1">[1]</a> study supply chain disruption forecasting using historical 
-                    supply chain performance data and external factors such as weather, global
-                    events, and market fluctuations. They evaluate Random Forest, Gradient Boosting,
-                    and Neural Network models while emphasizing the importance of feature engineering. 
-                    Their study finds that data availability and quality are important limitations. 
-                    Their Neural Networks achieved 92.1% accuracy, followed by Random Forest at 89.6%. 
-                    However, they identify computational complexity of neural networks as a limitation 
-                    for smaller companies thus highlighting the need for a scalable solution. These 
-                    findings demonstrate the importance of high-quality data, feature engineering, 
-                    and scalable ML solutions.
-                </p>
-                <p>
-                   Wang et al. <a href="proposal.html#ref-2">[2]</a> propose an Interpretable ML framework that combines a feature-attention 
-                   mechanism with a gradient-boosted decision tree ensemble for early warning of supply 
-                   chain disruptions. Their dataset includes origin and destination ports, transportation 
-                   mode, product category, distance, weight, fuel price, geopolitical risk, weather 
-                   conditions, carrier reliability, lead time, and date-related features. Their 
-                   Feature-Enhanced Gradient Boosting model achieved 72.8% accuracy with a precision 
-                   of 0.770, recall of 0.793, F1 score of 0.781, and AUC of 0.8213. Their framework 
-                   also provides feature importance and interpretability while maintaining predictive 
-                   performance comparable to standard gradient boosting, demonstrating that understanding 
-                   the factors behind predictions is important alongside predictive performance. 
-                </p>
-                <p>
-                    Alimohammadi et al. <a href="proposal.html#ref-3">[3]</a> conduct a systematic literature review examining ML methods, 
-                    influential features, industries, and data sources used for supply chain disruption 
-                    management. They find that supervised learning can provide strong predictive performance, 
-                    while unsupervised learning can provide valuable insights when data is limited. They also 
-                    identify the use of external and unstructured sources, including news articles and social 
-                    media, with some studies applying Natural Language Processing (NLP) and sentiment analysis. 
-                    Their findings demonstrate that ML effectiveness depends heavily on the available data and 
-                    supply chain context.
-                </p>
-                <p>
-                    These studies demonstrate the potential of ML for supply chain disruption prediction while 
-                    highlighting the importance of quality data, external factors, and interpretability. Tan et al. 
-                    and Wang et al. demonstrate the value of incorporating external information such as weather, 
-                    while Alimohammadi et al. highlights the potential of unstructured textual data through NLP. 
-                    These findings support our approach of combining structured supply chain data with external 
-                    information and textual data. 
-                </p>
+      <section class="proposal-content">
+        <h2>1. Introduction & Background</h2>
+        <p>
+          The supply chain is the backbone of modern economics and disruptions
+          can have ripple effects far beyond a late delivery. Many industry
+          projects follow a sequential process, meaning any disruptions to their
+          supply flow could severely delay project deadlines
+          <a href="proposal.html#ref-4">[4]</a>. These disruptions also cause
+          significant financial losses, with manufacturing companies losing an
+          average of $1.2 million from disruptions in 2023.
+        </p>
+        <p>
+          Therefore, accurate disruption prediction is important for improving
+          decision-making, mitigating losses, and reducing delays. Machine
+          Learning (ML) offers a potential solution by analyzing large data to
+          identify patterns that can predict when disruptions may occur. Recent
+          research has explored ML techniques for supply chain disruption
+          prediction, providing insights into effective models, features, and
+          data sources.
+        </p>
+        <p>
+          Tan et al. <a href="proposal.html#ref-1">[1]</a> study supply chain
+          disruption forecasting using historical supply chain performance data
+          and external factors such as weather, global events, and market
+          fluctuations. They evaluate Random Forest, Gradient Boosting, and
+          Neural Network models while emphasizing the importance of feature
+          engineering. Their study finds that data availability and quality are
+          important limitations. Their Neural Networks achieved 92.1% accuracy,
+          followed by Random Forest at 89.6%. However, they identify
+          computational complexity of neural networks as a limitation for
+          smaller companies thus highlighting the need for a scalable solution.
+          These findings demonstrate the importance of high-quality data,
+          feature engineering, and scalable ML solutions.
+        </p>
+        <p>
+          Wang et al. <a href="proposal.html#ref-2">[2]</a> propose an
+          Interpretable ML framework that combines a feature-attention mechanism
+          with a gradient-boosted decision tree ensemble for early warning of
+          supply chain disruptions. Their dataset includes origin and
+          destination ports, transportation mode, product category, distance,
+          weight, fuel price, geopolitical risk, weather conditions, carrier
+          reliability, lead time, and date-related features. Their
+          Feature-Enhanced Gradient Boosting model achieved 72.8% accuracy with
+          a precision of 0.770, recall of 0.793, F1 score of 0.781, and AUC of
+          0.8213. Their framework also provides feature importance and
+          interpretability while maintaining predictive performance comparable
+          to standard gradient boosting, demonstrating that understanding the
+          factors behind predictions is important alongside predictive
+          performance.
+        </p>
+        <p>
+          Alimohammadi et al. <a href="proposal.html#ref-3">[3]</a> conduct a
+          systematic literature review examining ML methods, influential
+          features, industries, and data sources used for supply chain
+          disruption management. They find that supervised learning can provide
+          strong predictive performance, while unsupervised learning can provide
+          valuable insights when data is limited. They also identify the use of
+          external and unstructured sources, including news articles and social
+          media, with some studies applying Natural Language Processing (NLP)
+          and sentiment analysis. Their findings demonstrate that ML
+          effectiveness depends heavily on the available data and supply chain
+          context.
+        </p>
+        <p>
+          These studies demonstrate the potential of ML for supply chain
+          disruption prediction while highlighting the importance of quality
+          data, external factors, and interpretability. Tan et al. and Wang et
+          al. demonstrate the value of incorporating external information such
+          as weather, while Alimohammadi et al. highlights the potential of
+          unstructured textual data through NLP. These findings support our
+          approach of combining structured supply chain data with external
+          information and textual data.
+        </p>
 
-                <h2>
-                    Datasets
-                </h2>
-                <div class="dataset">
-                    <h4>DataCo <a href="proposal.html#ref-5">[5]</a></h4>
-                    <p>
-                        Primary shipment dataset for late-delivery prediction including:
-                        Order/Shipping, dates, location, shipping mode, product category, quantity, 
-                        price, sales, discounts, profit, late delivery risk.
-                    </p>
-                </div>
-                <div class="dataset">
-                    <h4>Global Supply Chain Risk & Logistics <a href="proposal.html#ref-6">[6]</a></h4>
-                    <p>
-                        Direct supply-chain disruption dataset containing: Origin/destination, 
-                        transport mode, distance, weight, fuel price, geopolitical risk, weather, 
-                        carrier reliability, disruption_occurred.
-                    </p>
-                </div>
-                <div class="dataset">
-                    <h4>GMRID <a href="proposal.html#ref-7">[7]</a></h4>
-                    <p>
-                        NLP dataset containing disruption-related: Headlines, incident details, 
-                        severity, region, timestamp, coordinates, ports, event category.
-                    </p>
-                </div>
-                <div class="dataset">
-                    <h4>NCEI Global Hourly <a href="proposal.html#ref-8">[8]</a></h4>
-                    <p>
-                        External weather dataset used to enrich shipment records with time and 
-                        location-matched environmental conditions.
-                    </p>
-                </div>
-                <h2>
-                    2. Problem Definition
-                </h2>
-                <p>
-                    The problem we set to solve is creating a scalable and reliable solution for predicting supply chain disruptions.
-                </p>
-                <h3>Motivation</h3>
-                <p>
-                    Supply chain disruptions can cause significant financial loss or delay projects. 
-                    While neural networks have demonstrated strong performance for disruption prediction, 
-                    their computational complexity makes them impractical for many small organizations. 
-                    Thus, there is a need for an accurate, scalable, and reliable solution.
-                </p>
-                <h2>3. Methods</h2>
-                <p>
-                    Logistic Regression: Provides a simple, interpretable baseline for predicting whether a 
-                    shipment will experience a disruption or delay.
-                </p>
+        <h2>Datasets</h2>
+        <div class="dataset">
+          <h4>DataCo <a href="proposal.html#ref-5">[5]</a></h4>
+          <p>
+            Primary shipment dataset for late-delivery prediction including:
+            Order/Shipping, dates, location, shipping mode, product category,
+            quantity, price, sales, discounts, profit, late delivery risk.
+          </p>
+        </div>
+        <div class="dataset">
+          <h4>
+            Global Supply Chain Risk & Logistics
+            <a href="proposal.html#ref-6">[6]</a>
+          </h4>
+          <p>
+            Direct supply-chain disruption dataset containing:
+            Origin/destination, transport mode, distance, weight, fuel price,
+            geopolitical risk, weather, carrier reliability,
+            disruption_occurred.
+          </p>
+        </div>
+        <div class="dataset">
+          <h4>GMRID <a href="proposal.html#ref-7">[7]</a></h4>
+          <p>
+            NLP dataset containing disruption-related: Headlines, incident
+            details, severity, region, timestamp, coordinates, ports, event
+            category.
+          </p>
+        </div>
+        <div class="dataset">
+          <h4>NCEI Global Hourly <a href="proposal.html#ref-8">[8]</a></h4>
+          <p>
+            External weather dataset used to enrich shipment records with time
+            and location-matched environmental conditions.
+          </p>
+        </div>
+        <h2>2. Problem Definition</h2>
+        <p>
+          The problem we set to solve is creating a scalable and reliable
+          solution for predicting supply chain disruptions.
+        </p>
+        <h3>Motivation</h3>
+        <p>
+          Supply chain disruptions can cause significant financial loss or delay
+          projects. While neural networks have demonstrated strong performance
+          for disruption prediction, their computational complexity makes them
+          impractical for many small organizations. Thus, there is a need for an
+          accurate, scalable, and reliable solution.
+        </p>
+        <h2>3. Methods</h2>
+        <p>
+          Logistic Regression: Provides a simple, interpretable baseline for
+          predicting whether a shipment will experience a disruption or delay.
+        </p>
 
-                <p>
-                    KNN: Provides a non-parametric comparison based on shipments similarity to determine 
-                    whether a shipment will experience a disruption.
-                </p>
-                <p>
-                    Random Forest: Captures nonlinear relationships and feature interactions while providing 
-                    feature importance for identifying factors associated with disruptions.
-                </p>
+        <p>
+          KNN: Provides a non-parametric comparison based on shipments
+          similarity to determine whether a shipment will experience a
+          disruption.
+        </p>
+        <p>
+          Random Forest: Captures nonlinear relationships and feature
+          interactions while providing feature importance for identifying
+          factors associated with disruptions.
+        </p>
 
-                <p>
-                    XGBoost: Efficient gradient boosting model capable of capturing complex relationships and 
-                    supported by prior research demonstrating strong performance.
-                </p>
+        <p>
+          XGBoost: Efficient gradient boosting model capable of capturing
+          complex relationships and supported by prior research demonstrating
+          strong performance.
+        </p>
 
-                <p>
-                    K-Means & DBSCAN: Identify natural groupings and patterns among shipments, locations, 
-                    and disruption characteristics.
-                </p>
+        <p>
+          K-Means & DBSCAN: Identify natural groupings and patterns among
+          shipments, locations, and disruption characteristics.
+        </p>
 
-                <p>
-                    Isolation Forest: Detects anomalous shipments or conditions that may indicate potential disruptions.
-                </p>
+        <p>
+          Isolation Forest: Detects anomalous shipments or conditions that may
+          indicate potential disruptions.
+        </p>
 
-                <p>
-                    TF-IDF/N-grams/PCA or Truncated SVD: Converts GMRID text into numerical features to 
-                    identify patterns in headlines and incident descriptions. While reducing feature dimensionality.
-                </p>
+        <p>
+          TF-IDF/N-grams/PCA or Truncated SVD: Converts GMRID text into
+          numerical features to identify patterns in headlines and incident
+          descriptions. While reducing feature dimensionality.
+        </p>
 
-                <h2>4. Potential Results and Discussion</h2>
-                <p>
-                    We will evaluate our models using Accuracy, Precision, Recall, F1 Score, and ROC-AUC. Our primary 
-                    goal is to develop a scalable disruption prediction model achieving at least 92.2% accuracy, with 
-                    an F1 Score and recall above 0.8 to ensure reliable disruptions detection rather than maximizing 
-                    accuracy alone. Our secondary goal is to determine whether incorporating NLP and external factors 
-                    improves prediction performance. 
-                </p>
-                <p>
-                    We expect Random Forest and XGBoost to outperform the other models and that incorporating weather 
-                    and NLP features will further improve their performance. We aim to achieve strong predictive 
-                    performance while requiring significantly fewer computational resources than neural network approaches.
-                </p>
+        <h2>4. Potential Results and Discussion</h2>
+        <p>
+          We will evaluate our models using Accuracy, Precision, Recall, F1
+          Score, and ROC-AUC. Our primary goal is to develop a scalable
+          disruption prediction model achieving at least 92.2% accuracy, with an
+          F1 Score and recall above 0.8 to ensure reliable disruptions detection
+          rather than maximizing accuracy alone. Our secondary goal is to
+          determine whether incorporating NLP and external factors improves
+          prediction performance.
+        </p>
+        <p>
+          We expect Random Forest and XGBoost to outperform the other models and
+          that incorporating weather and NLP features will further improve their
+          performance. We aim to achieve strong predictive performance while
+          requiring significantly fewer computational resources than neural
+          network approaches.
+        </p>
 
-                <h2>5. References</h2>
-                <p id="ref-1">
-                    [1] C. L. Tan, H. M. Alzoubi, R. Yanamandra, S. Barakat, and F. Shwedeh, “Supply Chain Disruption Prediction Using Machine Learning,” 2025 International Conference on Business Intelligence for Technology Innovation, ICBITI 2025, Dubai, UAE, April 16-18, 2025, pp. 1-8, doi: 10.1109/ICBITI65527.2025.11501113.
-                </p>
-                <p id="ref-2">
-                    [2] C. Wang, Z. Guo, and F. Shi, “Tipping Point or False Alarm? An Interpretable Machine Learning Framework for Early Warning of Supply Chain Disruptions Under Multi-Source Uncertainty,” Applied Sciences, vol 16, no. 13, Art. No 6457 June 2026, doi: 10.3390/app16136457.
-                </p>
-                <p id="ref-3">
-                    [3] M. Alimohammadi, S. Raad, A. Amiri, and R. Kavianizadeh, “Leveraging machine learning for supply chain disruption management: Insights from recent research,” Journal of Future Sustainability, vol 5, no. 3, pp 195-204, 2025, doi: 10.5267/j.jfs.2025.9.003
-                </p>
-                <p id="ref-4">
-                    [4] G. Fletcher, “Supply chain disruption statistics,” Worldmetrics, Feb, 12, 2026. [Online]. Available: https://worldmetrics.org/supply-chain-disruption-statistics/.
-                </p>
-                <p id="ref-5">
-                    [5] DataCo SMART SUPPLY CHAIN FOR BIG DATA ANALYSIS, Kaggle, [Online]. Available: https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis. Accessed: Oct. 5, 2026.
-                </p>
-                <p id="ref-6">
-                    [6] Global Supply Chain Risk & Logistics (2025-2026), Kaggle, [Online]. Available: https://www.kaggle.com/datasets/nudratabbas/global-supply-chain-risk-and-logistics-2024-2026. Accessed: Oct. 5, 2026.
-                </p>
-                <p id="ref-7">
-                    [7] GMRID v3: Global Maritime and Supply-Chain Risk Intelligence Dataset, Huggingface, [Online]. Available: https://huggingface.co/datasets/windchimeran/GMRID. Accessed: Oct 5, 2026.
-                </p>
-                <p id="ref-8">
-                    [8] National Centers for Environmental Information Global Hourly, National Oceanic and Atmospheric Administration, [Online]. Available: https://www.ncei.noaa.gov/access/search/datasets/global-hourly/. Accessed: Oct. 5, 2026.
-                </p>
+        <h2>5. References</h2>
+        <p id="ref-1">
+          [1] C. L. Tan, H. M. Alzoubi, R. Yanamandra, S. Barakat, and F.
+          Shwedeh, “Supply Chain Disruption Prediction Using Machine Learning,”
+          2025 International Conference on Business Intelligence for Technology
+          Innovation, ICBITI 2025, Dubai, UAE, April 16-18, 2025, pp. 1-8, doi:
+          10.1109/ICBITI65527.2025.11501113.
+        </p>
+        <p id="ref-2">
+          [2] C. Wang, Z. Guo, and F. Shi, “Tipping Point or False Alarm? An
+          Interpretable Machine Learning Framework for Early Warning of Supply
+          Chain Disruptions Under Multi-Source Uncertainty,” Applied Sciences,
+          vol 16, no. 13, Art. No 6457 June 2026, doi: 10.3390/app16136457.
+        </p>
+        <p id="ref-3">
+          [3] M. Alimohammadi, S. Raad, A. Amiri, and R. Kavianizadeh,
+          “Leveraging machine learning for supply chain disruption management:
+          Insights from recent research,” Journal of Future Sustainability, vol
+          5, no. 3, pp 195-204, 2025, doi: 10.5267/j.jfs.2025.9.003
+        </p>
+        <p id="ref-4">
+          [4] G. Fletcher, “Supply chain disruption statistics,” Worldmetrics,
+          Feb, 12, 2026. [Online]. Available:
+          https://worldmetrics.org/supply-chain-disruption-statistics/.
+        </p>
+        <p id="ref-5">
+          [5] DataCo SMART SUPPLY CHAIN FOR BIG DATA ANALYSIS, Kaggle, [Online].
+          Available:
+          https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis.
+          Accessed: Oct. 5, 2026.
+        </p>
+        <p id="ref-6">
+          [6] Global Supply Chain Risk & Logistics (2025-2026), Kaggle,
+          [Online]. Available:
+          https://www.kaggle.com/datasets/nudratabbas/global-supply-chain-risk-and-logistics-2024-2026.
+          Accessed: Oct. 5, 2026.
+        </p>
+        <p id="ref-7">
+          [7] GMRID v3: Global Maritime and Supply-Chain Risk Intelligence
+          Dataset, Huggingface, [Online]. Available:
+          https://huggingface.co/datasets/windchimeran/GMRID. Accessed: Oct 5,
+          2026.
+        </p>
+        <p id="ref-8">
+          [8] National Centers for Environmental Information Global Hourly,
+          National Oceanic and Atmospheric Administration, [Online]. Available:
+          https://www.ncei.noaa.gov/access/search/datasets/global-hourly/.
+          Accessed: Oct. 5, 2026.
+        </p>
+      </section>
 
-            </section>
+      <section class="charts">
+        <h2>Gantt Chart</h2>
+        <a href="assets/gantt-chart.xlsx" download>
+          <img
+            src="assets/gantt-chart.png"
+            target="blank"
+            class="gnatt-chart"
+            alt="Gantt Chart"
+          />
+          <p>Download the Gantt Chart</p>
+        </a>
 
-            <section class="charts">
-                <h2>Gantt Chart</h2>
-                    <a href="assets/gantt-chart.xlsx" download>
-                        <img src="assets/gantt-chart.png" target="blank" class="gnatt-chart" alt="Gantt Chart">
-                        <p>
-                        Download the Gantt Chart
-                        </p>
-                    </a>
-                
+        <h2>Contributions Table</h2>
+        <table>
+          <tr>
+            <th>Name</th>
+            <th>Contribution</th>
+          </tr>
 
-                <h2>Contributions Table</h2>
-                <table>
-    <tr>
-        <th>Name</th>
-        <th>Contribution</th>
-    </tr>
+          <tr>
+            <td>James Iorio</td>
+            <td>
+              Research/Literature Review, Datasets, Website, Slides, Proposal
+              Writup
+            </td>
+          </tr>
 
-    <tr>
-        <td>James Iorio</td>
-        <td>Research/Literature Review, Datasets, Website, Slides, Proposal Writup</td>
-    </tr>
+          <tr>
+            <td>Matthew Bender</td>
+            <td>Proposal Writup, Video Presentation</td>
+          </tr>
 
-    <tr>
-        <td>Matthew Bender</td>
-        <td>Proposal Writup, Video Presentation</td>
-    </tr>
+          <tr>
+            <td>Alex Salontai</td>
+            <td>Research/Literature Review, Proposal Writup</td>
+          </tr>
 
-    <tr>
-        <td>Alex Salontai</td>
-        <td>Research/Literature Review, Proposal Writup</td>
-    </tr>
+          <tr>
+            <td>Trix Sunga</td>
+            <td>Research/Literature Review, Proposal Writup</td>
+          </tr>
 
-    <tr>
-        <td>Trix Sunga</td>
-        <td>Research/Literature Review, Proposal Writup</td>
-    </tr>
-
-    <tr>
-        <td>Keerthan Gorjala</td>
-        <td>Gantt Chart, Proposal Writup</td>
-    </tr>
-</table>
-            </section>
-        </main>
-        <footer>
-            <p>CS 4621 Team 51 Supply Chain AI</p>
-        </footer>
-    </body>
+          <tr>
+            <td>Keerthan Gorjala</td>
+            <td>Gantt Chart, Proposal Writup</td>
+          </tr>
+        </table>
+      </section>
+    </main>
+    <footer>
+      <p>CS 4621 Team 51 Supply Chain AI</p>
+    </footer>
+  </body>
 </html>
