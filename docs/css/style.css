@@ -46,11 +46,12 @@ a {
 }
 
 /* Navbar */
-
 nav {
-
     border-bottom: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.78);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 4px 18px rgba(16, 42, 86, 0.85);
     position: relative;
     z-index: 10;
 }
@@ -164,7 +165,11 @@ main {
     font-weight: 600;
     transition: all 0.2s ease;
     background-color: var(--teal);
-    border-color: var(--navy);    
+    border-color: var(--navy);  
+    -webkit-backdrop-filter: blur(12px);  
+    backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48),
+                0 4px 12px rgba(16, 42, 86, 0.08);
 }
 
 .button-primary {
@@ -180,7 +185,6 @@ main {
 }
 
 /* Overview */
-
 .overview {
     padding: 90px 50px;
     border-top: 1px solid var(--border);
@@ -205,7 +209,6 @@ main {
 }
 
 /* cards */
-
 .project-cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -235,15 +238,19 @@ main {
 .card {
     border: 1px solid var(--border);
     padding: 32px;
-    background: white;
+    background: rgba(255,255,255, 0.72);
     border-radius: 18px;
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow),
+                inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 15px 40px rgba(16, 42, 86, 0.12);
+    box-shadow: 0 15px 40px rgba(16, 42, 86, 0.12)
+                inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .card h3 {
@@ -274,14 +281,14 @@ main {
 }
 
  .team-cards img {
-        width: 150px;
-        height: auto;
-        object-fit: cover;
-        display: block;
-        margin: 0 auto;
-        border-radius: 5px;
-        margin-bottom: 10px;
-    }
+    width: 150px;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
 
 .project-cards h2 {
     margin-top: 10px;
@@ -334,7 +341,10 @@ footer {
     padding: 30px;
     text-align: center;
     color: var(--gray);
-    background: white;
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 /* proposal page */
@@ -342,6 +352,10 @@ footer {
 .page-header {
     padding: 100px 50px 70px;
     border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .page-header h1 {
@@ -399,7 +413,10 @@ footer {
 table {
     width: 50%;
     border-collapse: collapse;
-    background: white;
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     justify-content: center;
     margin: 0 auto;
     margin-bottom: 10px;
@@ -419,25 +436,18 @@ th {
 /* mobile */
 
 @media (max-width: 800px) {
-
     /* Navbar */
     .nav-container {
         height: auto;
-
         min-height: 90px;
     }
 
     .nav-links {
         position: static;
-
         transform: none;
-
         margin-left: auto;
-
         flex-wrap: wrap;
-
         justify-content: flex-end;
-
         gap: 15px;
     }
 
@@ -449,9 +459,7 @@ th {
     /* Overview becomes one column */
     .overview {
         grid-template-columns: 1fr;
-
         gap: 25px;
-
         padding: 70px 30px;
     }
 
@@ -503,23 +511,17 @@ th {
     }
 }
 
-
 /* =========================================================
    SMALL PHONE
    ========================================================= */
 
 @media (max-width: 550px) {
-
     /* Stack navigation */
     .nav-container {
         flex-direction: column;
-
         align-items: center;
-
         gap: 10px;
-
         padding-top: 10px;
-
         padding-bottom: 15px;
     }
 
@@ -535,7 +537,6 @@ th {
     /* Center navigation links */
     .nav-links {
         justify-content: center;
-
         margin: 0;
     }
 
