@@ -189,6 +189,7 @@ main {
     grid-template-columns: 0.8fr 1.2fr;
     gap: 70px;
     align-items: center;
+    max-width: 1300px;
 }
 
 .overview h2 {
@@ -603,11 +604,11 @@ th {
 .glass-site .nav-container {
     max-width: 1300px;
     margin: 0 auto;
-    padding: 12px 30px;
-    display: flex;
-    align-items: center;
     height: 90px;
+    padding: 12px 30px;
     position: relative;
+    align-items: center;
+    display: flex;
 }
 
 .glass-site .logo {
@@ -632,12 +633,15 @@ th {
 }
 
 .glass-site .nav-links a {
+    padding: 0;
+    border-radius: 0;
     font-size: 20px;
     font-weight: 500;
 }
 
 .glass-site .nav-links a:hover {
     color: var(--glass-teal);
+    background: transparent;
 }
 
 /* Homepage hero */
@@ -672,26 +676,53 @@ th {
 }
 
 .glass-site .hero-buttons {
-    justify-content: flex-start;
-    gap: 14px;
-    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 35px;
+    justify-content: center;
 }
+
+
+
+
+.button-primary {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+}
+
+.button.primary:hover {
+    transform: translateY(-2px);
+    opacity: 0.75;
+    box-shadow: 0 8px 20px rgba(22, 119, 232, 0.25);
+}
+
 
 .glass-site .button {
-    min-height: 48px;
-    padding: 12px 20px;
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    border-radius: 14px;
-    font-weight: 650;
-    background: rgba(255, 255, 255, 0.68);
-    box-shadow: 0 8px 24px rgba(18, 43, 77, 0.08);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    display: inline-block;
+    padding: 13px 20px;
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: var(--navy);
+    font-weight: 600;
+    background: var(--glass-teal);
+    box-shadow:
+        0 8px 24px rgba(8, 127, 121, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    -webkit-backdrop-filter: blur(12px) saturate(145%);
+    backdrop-filter: blur(12px) saturate(145%);    
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
-.glass-site .button:hover {
+.glass-site .button:hover,
+.glass-site .button.primary:hover {
     transform: translateY(-2px);
-    background: rgba(255, 255, 255, 0.9);
-    box-shadow: 0 12px 30px rgba(18, 43, 77, 0.13);
+    filter: brightness(1.06);
+    opacity: 1;
+    box-shadow:
+        0 12px 30px rgba(8, 127, 121, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 /* Homepage overview and cards */
@@ -921,6 +952,20 @@ th {
     }
 
     .glass-site .nav-container {
+        height: auto;
+        min-height: 90px;
+    }
+
+    .glass-site .nav-links {
+        position: static;
+        transform: none;
+        margin-left: auto;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 15px;
+    }
+
+    .glass-site .nav-container {
         flex-direction: column;
         gap: 8px;
         padding: 12px;
@@ -965,6 +1010,26 @@ th {
 
     .glass-site .hero {
         padding: 64px 16px;
+    }
+
+    .glass-site .nav-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 30px 15px;
+    }
+
+    .glass-site .logo {
+        position: static;
+    }
+
+    .glass-site .logo img {
+        width: 90px;
+    }
+
+    .glass-site .nav-links {
+        justify-content: center;
+        margin: 0;
     }
 
     .glass-site .overview {
