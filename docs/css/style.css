@@ -2,6 +2,7 @@
 
 /* Makes width/height calculations easier to understand.
    Padding and borders are included inside an element's width. */
+
 * {
     box-sizing: border-box;
 }
@@ -27,30 +28,30 @@ a {
     text-decoration: none;
 }
 
-/* Color system /*
+/* Color system
    These are our main project colors.
    Navy  = main text
    Teal  = secondary/accent color
    White = cards
 */
 :root {
-    --navy: #102a56;
+    --navy: #10233f;
     --teal: #18b7a0;
-    --light-blue: #eaf4ff;
-    --light-teal: #eafbf7;
+    --blue: #477cf5;
     --background: lightgray;
     --white: #ffffff;
-    --border: #e2e8f0;
-    --gray: #64748b;
+    --border: rgba(255, 255, 255, 0.78);
+    --gray: #5d6b80;
     --shadow: 0 10px 30px rgba(16, 42, 86, 0.08);
 }
 
 /* Navbar */
-
 nav {
-
     border-bottom: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.78);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 4px 18px rgba(16, 42, 86, 0.85);
     position: relative;
     z-index: 10;
 }
@@ -164,7 +165,11 @@ main {
     font-weight: 600;
     transition: all 0.2s ease;
     background-color: var(--teal);
-    border-color: var(--navy);    
+    border-color: var(--navy);  
+    -webkit-backdrop-filter: blur(12px);  
+    backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48),
+                0 4px 12px rgba(16, 42, 86, 0.08);
 }
 
 .button-primary {
@@ -180,7 +185,6 @@ main {
 }
 
 /* Overview */
-
 .overview {
     padding: 90px 50px;
     border-top: 1px solid var(--border);
@@ -188,6 +192,7 @@ main {
     grid-template-columns: 0.8fr 1.2fr;
     gap: 70px;
     align-items: center;
+    max-width: 1300px;
 }
 
 .overview h2 {
@@ -205,7 +210,6 @@ main {
 }
 
 /* cards */
-
 .project-cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -235,15 +239,19 @@ main {
 .card {
     border: 1px solid var(--border);
     padding: 32px;
-    background: white;
+    background: rgba(255,255,255, 0.72);
     border-radius: 18px;
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow),
+                inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 15px 40px rgba(16, 42, 86, 0.12);
+    box-shadow: 0 15px 40px rgba(16, 42, 86, 0.12)
+                inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .card h3 {
@@ -274,14 +282,14 @@ main {
 }
 
  .team-cards img {
-        width: 150px;
-        height: auto;
-        object-fit: cover;
-        display: block;
-        margin: 0 auto;
-        border-radius: 5px;
-        margin-bottom: 10px;
-    }
+    width: 150px;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
 
 .project-cards h2 {
     margin-top: 10px;
@@ -334,7 +342,10 @@ footer {
     padding: 30px;
     text-align: center;
     color: var(--gray);
-    background: white;
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 /* proposal page */
@@ -342,6 +353,10 @@ footer {
 .page-header {
     padding: 100px 50px 70px;
     border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .page-header h1 {
@@ -399,7 +414,10 @@ footer {
 table {
     width: 50%;
     border-collapse: collapse;
-    background: white;
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     justify-content: center;
     margin: 0 auto;
     margin-bottom: 10px;
@@ -419,25 +437,18 @@ th {
 /* mobile */
 
 @media (max-width: 800px) {
-
     /* Navbar */
     .nav-container {
         height: auto;
-
         min-height: 90px;
     }
 
     .nav-links {
         position: static;
-
         transform: none;
-
         margin-left: auto;
-
         flex-wrap: wrap;
-
         justify-content: flex-end;
-
         gap: 15px;
     }
 
@@ -449,9 +460,7 @@ th {
     /* Overview becomes one column */
     .overview {
         grid-template-columns: 1fr;
-
         gap: 25px;
-
         padding: 70px 30px;
     }
 
@@ -503,23 +512,17 @@ th {
     }
 }
 
-
 /* =========================================================
    SMALL PHONE
    ========================================================= */
 
 @media (max-width: 550px) {
-
     /* Stack navigation */
     .nav-container {
         flex-direction: column;
-
         align-items: center;
-
         gap: 10px;
-
         padding-top: 10px;
-
         padding-bottom: 15px;
     }
 
@@ -535,7 +538,6 @@ th {
     /* Center navigation links */
     .nav-links {
         justify-content: center;
-
         margin: 0;
     }
 
@@ -556,5 +558,463 @@ th {
 
     .button {
         text-align: center;
+    }
+}
+
+/*===================================
+Glass Upgrade
+======================================
+*/
+
+:root {
+    --navy: #10233f;
+    --teal: #18b7a0;
+    --blue: #477cf5;
+    --background: #f2f6fb;
+    --white: #ffffff;
+    --border: rgba(255, 255, 255, 0.78);
+    --gray: #5d6b80;
+    --shadow: 0 16px 42px rgba(18, 43, 77, 0.09);
+    --glass-border: rgba(255, 255, 255, 0.78);
+}
+
+html {
+    background: #f2f6fb;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 12% 8%, rgba(19, 184, 166, 0.15), transparent 34rem),
+        radial-gradient(ellipse at 88% 14%, rgba(71, 124, 245, 0.14), transparent 34rem),
+        linear-gradient(180deg, #f7faff 0%, #f2f6fb 60%, #eef4f9 100%);
+    background-attachment: fixed;
+}
+
+main {
+    width: calc(100% - 48px);
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+nav {
+    position: sticky;
+    top: 12px;
+    z-index: 10;
+    width: min(1300px, calc(100% - 32px));
+    margin: 12px auto 0;
+    border: 1px solid rgba(255, 2555, 255, .4);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 30px rgba(16, 42, 86, 0.08);
+    -webkit-backdrop-filter: blur(3px) saturate(140%);
+    backdrop-filter: blur(3px) saturate(140%);
+}
+
+.nav-links a {
+    padding: 0;
+    border-radius: 0;
+    color: var(--navy);
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--teal);
+    background: transparent;
+}
+
+.hero {
+    min-height: 620px;
+    padding: 100px 50px;
+}
+
+.hero h1 {
+    max-width: 950px;
+    font-size: clamp(46px, 6vw, 72px);
+    letter-spacing: -0.055rem;
+    line-height: 1.02;
+}
+
+.hero h1 span,
+.gradient-text {
+    display: block;
+    background: linear-gradient(100deg, #0b8f83 5%, #1ebba7 45%, #477cf5 100%);
+    -webkit-backdrop-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    max-width: 700px;
+    color: var(--gray);
+    font-size: 19px;
+}
+
+.button:hover,
+.button-primary:hover,
+.button.primary:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    opacity: 1;
+    box-shadow:
+        0 12px 30px rgba(8, 127, 121, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.overview {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    margin-bottom: 100px;
+    padding: 80px 50px;
+    border: 1px solid var(--glass-border);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.58);
+     box-shadow: 0 18px 50px rgba(18, 43, 77, 0.08);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+}
+
+.overview h2 {
+    color: var(--navy);
+    font-size: clamp(36px, 4vw, 44px);
+}
+
+.section-heading,
+.card p {
+    color: var(--gray);
+}
+
+.project-cards {
+    gap: 22px;
+    padding: 32px 50px 80px;
+}
+
+.team-cards {
+    gap: 16px;
+    padding: 0 50px 80px;
+}
+
+.card {
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 16px 42px rgba(18, 43, 77, 0.09);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 54px rgba(18, 43, 77, 0.14);
+}
+
+.card h2,
+.card h3,
+.page-header h1,
+.page-header h2 {
+    color: var(--navy);
+}
+
+.team-cards .card {
+    height: 100%;
+    padding: 22px;
+}
+
+.team-cards img {
+    width: 100%;
+    max-width: 170px;
+    height: auto;
+    border: 3px solid rgba(255, 255, 255, 0.85);
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+/* Proposal page update */
+
+
+.page-header {
+    margin-top: 48px;
+    padding: 72px 50px 48px;
+    border: 1px solid var(--glass-border);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.62);
+    box-shadow: 0 16px 44px rgba(18, 43, 77, 0.08);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+}
+
+.page-header h1 {
+    margin: 0 0 12px;
+    font-size: clamp(36px, 4vw, 48px);
+    line-height: 1.1;
+}
+
+.page-header h3 {
+    color: var(--gray);
+}
+
+.proposal-content {
+    max-width: none;
+    margin: 28px 0;
+    padding: 48px 50px;
+    border: 1px solid var(--glass-border);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 16px 44px rgba(18, 43, 77, 0.08);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+}
+
+.proposal-content h2,
+.proposal-content h3,
+.proposal-content p,
+.proposal-content .dataset h4 {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.proposal-content h2 {
+    margin-top: 56px;
+    margin-bottom: 18px;
+    font-size: 32px;
+    color: var(--navy);
+}
+
+.proposal-content h2:first-child {
+    margin-top: 0;
+}
+.proposal-content h3 {
+    color: var(--navy);
+}
+
+.dataset {
+    max-width: 1000px;
+    margin: 22px auto;
+    padding: 20px 24px;
+    border: 1px solid rgba(220, 230, 239, 0.9);
+    border-radius: 16px;
+    background: rgba(245, 249, 253, 0.82);
+}
+
+.dataset h4 {
+    margin: 0 0 8px;
+    color: var(--navy);
+    font-size: 18px;
+}
+
+.dataset p {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.charts {
+    margin: 28px 0 60px;
+    padding: 42px 50px;
+    border: 1px solid var(--glass-border);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.66);
+    box-shadow: 0 16px 44px rgba(18, 43, 77, 0.08);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+}
+
+.charts h2,
+.charts p {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.charts img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 14px;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid #dce6ef;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: none;
+}
+th,
+td {
+    padding: 15px;
+    border: 0;
+    border-bottom: 1px solid #dce6ef;
+    text-align: center;
+}
+th {
+    background: #edf5f8;
+    color: var(--navy);
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+footer {
+    border-top: 1px solid var(--glass-border);
+    color: var(--gray);
+    background: rgba(255, 255, 255, 0.58);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: none;
+}
+
+/* [17] NEW: accessible keyboard focus */
+a:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 4px;
+}
+/* [18] NEW: fallback for browsers without backdrop-filter */
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    nav,
+    .overview,
+    .card,
+    .page-header,
+    .proposal-content,
+    .charts {
+        background: rgba(255, 255, 255, 0.97);
+    }
+}
+
+/* [19] UPDATED: tablet/mobile adjustments; retains your existing breakpoints */
+@media (max-width: 800px) {
+    main {
+        width: calc(100% - 32px);
+    }
+
+    nav {
+        width: calc(100% - 24px);
+    }
+
+    .hero {
+        padding: 80px 30px;
+    }
+
+    .overview {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 70px 30px;
+    }
+
+    .project-cards,
+    .team-cards {
+        grid-template-columns: 1fr;
+        padding: 24px 30px 70px;
+    }
+
+    .page-header {
+        padding: 60px 30px 42px;
+    }
+
+    .proposal-content {
+        padding: 40px 30px;
+    }
+
+    .proposal-content h2,
+    .proposal-content h3,
+    .proposal-content p,
+    .proposal-content .dataset h4,
+    .charts h2,
+    .charts p {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .charts {
+        padding: 30px;
+    }
+
+    .charts img {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    th,
+    td {
+        padding: 8px;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 550px) {
+    .nav-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding-top: 10px;
+        padding-bottom: 15px;
+    }
+
+    .logo {
+        position: static;
+    }
+
+    .logo img {
+        width: 90px;
+    }
+
+    .nav-links {
+        position: static;
+        transform: none;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 0;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 64px 20px;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons .button {
+        width: 100%;
+    }
+
+    .button {
+        text-align: center;
+    }
+
+    .overview {
+        padding: 48px 22px;
+    }
+
+    .project-cards,
+    .team-cards {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .page-header,
+    .proposal-content,
+    .charts {
+        padding: 30px 20px;
+        border-radius: 20px;
     }
 }
