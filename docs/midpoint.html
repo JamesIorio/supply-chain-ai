@@ -333,6 +333,134 @@
             numerical feature scaling. These properties make it a suitable model for our 
             structured DataCo dataset.
         </p>
+        <h4>Results</h4>
+        <p>
+            The order-time Random Forest model was trained using baseline, order-timing, 
+            and destination feature groups as these provided the best metrics. Hyperparameter 
+            tuning was performed using five-fold cross-validation. The best tuned model used 
+            85 estimators and a classification threshold of 0.5.
+        </p>
+        <p>
+            The following are results from the order-time Random Forest experiments:
+        </p>
+         <h2>Validation Performance</h2>
+        <table>
+          <tr>
+            <th>Metric</th>
+            <th>Order-Time Random Forest</th>
+          </tr>
+          <tr>
+            <td>Accuracy</td>
+            <td>
+              72.28%
+            </td>
+          </tr>
+          <tr>
+            <td>Balanced Accuracy</td>
+            <td>73.49%</td>
+          </tr>
+
+          <tr>
+            <td>Precision (Late Class)</td>
+            <td>82.80%</td>
+          </tr>
+
+          <tr>
+            <td>Average Precision</td>
+            <td>85.90%</td>
+          </tr>
+
+          <tr>
+            <td>Recall (Late Class)</td>
+            <td>64.90%</td>
+          </tr>
+
+          <tr>
+            <td>F1 Score (Late Class)</td>
+            <td>72.77%</td>
+          </tr>
+
+          <tr>
+            <td>ROC-AUC</td>
+            <td>0.7896</td>
+          </tr>
+
+        </table>
+
+
+         <h2>Test Performance</h2>
+        <table>
+          <tr>
+            <th>Metric</th>
+            <th>Order-Time Random Forest</th>
+          </tr>
+          <tr>
+            <td>Accuracy</td>
+            <td>
+              71.88%
+            </td>
+          </tr>
+          <tr>
+            <td>Balanced Accuracy</td>
+            <td>73.08%</td>
+          </tr>
+
+          <tr>
+            <td>Precision (Late Class)</td>
+            <td>82.30%</td>
+          </tr>
+
+          <tr>
+            <td>Average Precision</td>
+            <td>85.96%</td>
+          </tr>
+
+          <tr>
+            <td>Recall (Late Class)</td>
+            <td>64.76%</td>
+          </tr>
+
+          <tr>
+            <td>F1 Score (Late Class)</td>
+            <td>72.49%</td>
+          </tr>
+
+          <tr>
+            <td>ROC-AUC</td>
+            <td>0.7877</td>
+          </tr>
+
+        </table>
+
+        <p>Metric Key:</p>
+        <ul>
+            <li>Accuracy: Proportion of all predictions that are correct.</li>
+            <li>Balanced Accuracy: Average of recall for the on-time and late classes.</li>
+            <li>Precision (Late Class): The proportion of the orders predicted late that were actually late.</li>
+            <li>Average Precision: Summary of precision across different classification thresholds.</li>
+            <li>Recall (Late Class): The proportion of all actually late orders the model correctly identified.</li>
+            <li>F1 Score: Harmonic mean of late-class precision and recall.</li>
+            <li>ROC-AUC: How well the model ranks late orders above on-time orders across thresholds.</li>
+        </ul>
+
+        <p>
+            The validation and test results are relatively close across all reported metrics. This suggests that 
+            the model generalizes reasonably well to the held-out chronological test data, with no substantial 
+            decline in predictive performance.
+        </p>
+        <h4>Analysis</h4>
+        <p>
+            The order-time Random  Forest model achieved 72.28% validation accuracy and 73.49% balanced accuracy. 
+            The balanced accuracy is particularly useful because it accounts for performance across both classes 
+            rather than allowing the more frequent class to dominate the evaluation.
+        </p>
+
+        <p>
+            For late orders, the model achieved 82.80% precision, meaning that most orders predicted to be 
+            late were actually late. However, its recall was 64.90%, indicating that it identified approximately 
+            two-thirds of the actual late orders. The resulting F1 Score of 72.77% reflects the balance between 
+            precision and recall.
+        </p>
 
 
 
