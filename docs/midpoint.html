@@ -462,48 +462,182 @@
             precision and recall.
         </p>
 
+        <p>The validation confusion matrix provides additional insight into these results.</p>
 
+        <table>
+             <th>Actual/Predicted</th>
+            <th>Predicted On-Time</th>
+            <th>Predicted Late</th>
+          </tr>
+          <tr>
+            <td>Actual On-Time</td>
+            <td>9,942</td>
+            <td>2,171</td>
+          </tr>
+          <tr>
+            <td>Actual Late</td>
+            <td>5,650</td>
+            <td>10,448</td>
+          </tr>
 
+        </table>
+
+        <p> Test Confusion Matrix</p>
+
+        <table>
+             <th>Actual/Predicted</th>
+            <th>Predicted On-Time</th>
+            <th>Predicted Late</th>
+          </tr>
+          <tr>
+            <td>Actual On-Time</td>
+            <td>4,312</td>
+            <td>986</td>
+          </tr>
+          <tr>
+            <td>Actual Late</td>
+            <td>2,495</td>
+            <td>4,586</td>
+          </tr>
+
+        </table>
 
         <p>
-          Logistic Regression: Provides a simple, interpretable baseline for
-          predicting whether a shipment will experience a disruption or delay.
+            The model correctly classified 9,942 on-time orders and 10,448 late orders. 
+            However, it also incorrectly classified 2,171 on-time orders as late and 
+            failed to identify 5,650 orders that were actually late.
         </p>
 
         <p>
-          KNN: Provides a non-parametric comparison based on shipments
-          similarity to determine whether a shipment will experience a
-          disruption.
-        </p>
-        <p>
-          Random Forest: Captures nonlinear relationships and feature
-          interactions while providing feature importance for identifying
-          factors associated with disruptions.
+            This indicates that the model is relatively reliable when it predicts 
+            an order will be late, but it still misses a considerable portion of 
+            actual late orders. Its current classification threshold, therefore, 
+            favors precision over recall.
         </p>
 
         <p>
-          XGBoost: Efficient gradient boosting model capable of capturing
-          complex relationships and supported by prior research demonstrating
-          strong performance.
+            Whether this is desirable depends on the intended application. 
+            If incorrectly identifying an order as late creates significant 
+            operational costs, higher precision may be preferred. However, 
+            if missing a potentially delayed shipment is more costly, 
+            increasing recall may be more important.
         </p>
 
+        <h4>Comparison</h4>
+
+
+        <h3>K-Means</h3>
+        <h4>Why K-Means was chosen</h4>
         <p>
-          K-Means & DBSCAN: Identify natural groupings and patterns among
-          shipments, locations, and disruption characteristics.
+            K-Means was selected as an unsupervised learning approach to 
+            identify natural groupings among shipments. Unlike supervised classification, 
+            it does not require labeled examples during training. This allows us to 
+            explore whether shipments naturally form groups based on characteristics 
+            such as location, shipping mode, and order information.
         </p>
+        <h4>Results</h4>
+        <h4>Analysis</h4>
+        <h4>Comparison</h4>
 
+        <h3>K-Nearest Neighbors (KNN)</h3>
+        <h4>Why KNN was chosen</h4>
         <p>
-          Isolation Forest: Detects anomalous shipments or conditions that may
-          indicate potential disruptions.
+            KNN was selected because it provides a non-parametric approach to classification 
+            based on similarities between shipments. It predicts whether a shipment will be 
+            late by examining the outcomes of similar shipments in the training data. 
+            This provides a useful comparison with Random Forest because KNN relies on 
+            distance-based similarity rather than decision trees.
         </p>
+        <h4>Results</h4>
+        <h4>Analysis</h4>
+        <h4>Comparison</h4>
 
+        <h3>Logistic Regression</h3>
+        <h4>Why Logistic Regression was chosen</h4>
         <p>
-          TF-IDF/N-grams/PCA or Truncated SVD: Converts GMRID text into
-          numerical features to identify patterns in headlines and incident
-          descriptions. While reducing feature dimensionality.
+            Logistic Regression was selected as a simple and interpretable baseline for 
+            predicting whether a shipment will arrive late. It estimates the probability 
+            of an order belonging to the late-delivery class based on a weighted 
+            combination of its input features.
+        </p>
+        <h4>Results</h4>
+        <h4>Analysis</h4>
+        <h4>Comparison</h4>
+
+
+        <h3>Term Frequency-Inverse Document Frequency (TF-IDF) and Natural Language Processing (NLP)</h3>
+        <h4>Why TF-IDF was chosen</h4>
+        <p>
+            TF-IDF was selected as a method for converting text into numerical features that can be used by machine learning algorithms.
+        </p>
+        <p>
+            We plan to apply TF-IDF to the GMRID dataset to identify patterns in disruption-related news headlines and incident descriptions. 
+            This will allow us to investigate whether information from unstructured text can provide additional context about supply chain risks.
+        </p>
+        <h4>Results</h4>
+        <h4>Analysis</h4>
+        <h4>Comparison</h4>
+
+
+        <h3>Principal Component Analysis (PCA)</h3>
+        <h4>Why PCA was chosen</h4>
+        <p>
+            PCA was selected as a dimensionality reduction technique. It transforms the 
+            original feature space into a smaller set of principal components that capture 
+            as much of the original variance as possible.
+        </p>
+        <p>
+            This may reduce computational requirements and help identify whether a smaller 
+            feature representation can maintain useful predictive information.
+        </p>
+        <h4>Results</h4>
+        <h4>Analysis</h4>
+        <h4>Comparison</h4>
+
+
+
+        <h3>Future Methods</h3>
+        <p>
+            In addition to the implemented methods, we plan to experiment with several more 
+            advanced algorithms and techniques to beat the baseline models.
+        </p>
+        <h4>Extreme Gradient Boosted Trees (XGBoost)</h4>
+        <p>
+            An efficient gradient boosting algorithm capable of capturing complex non-linear 
+            relationships. Prior research has demonstrated strong performance using gradient-boosted 
+            models for supply chain prediction.
         </p>
 
-        <h2>4. Potential Results and Discussion</h2>
+        <h4>Density Based Spatial Clustering of Application with Noise (DBSCAN)</h4>
+        <p>
+            A density-based clustering algorithm that can identify groups of shipments with similar 
+            characteristics while also identifying outliers. Unlike K-Means, it does not require 
+            specifying the number of clusters prior.
+        </p>
+
+        <h4>Isolation Forest</h4>
+        <p>
+            An anomaly detection algorithm that identifies unusual observations. It may help detect shipments 
+            or conditions that differ significantly from normal supply chain behavior.
+        </p>
+
+        <h4>Ensembele Methods</h4>
+        <p>
+            Combining predictions from multiple models may help to improve predictive performance by taking advantage 
+            of their different strengths. We plan to experiment whether combining models such as Random Forest, 
+            Logistic Regression, and XGBoost provides improvements over the individual models.
+        </p>
+
+        <h4>Model Stacking</h4>
+        <p>
+            Using outputs of models as inputs to another model. We plan to experiment with model stacking to see if 
+            results from models can be learned by another model to improve predictive performance.
+        </p>
+
+
+
+        <h2>4. Results and Discussion</h2>
+        <h3>Initial Goals and Expectations</h3>
         <p>
           We will evaluate our models using Accuracy, Precision, Recall, F1
           Score, and ROC-AUC. Our primary goal is to develop a scalable
@@ -520,6 +654,14 @@
           requiring significantly fewer computational resources than neural
           network approaches.
         </p>
+
+        <h3>Current Results and Discussion</h3>
+
+
+
+
+
+        
 
         <h2>5. References</h2>
         <p id="ref-1">
