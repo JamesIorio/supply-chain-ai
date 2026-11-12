@@ -1,0 +1,2 @@
+k,metric_sample_size,silhouette_score,calinski_harabasz_score,davies_bouldin_score
+2,3000,0.3962560847431812,1483.4304092048117,0.9933964551615446

@@ -1,0 +1,50 @@
+{
+  "run_id": "602a1344985c4d3ab232f2ced7966f5f",
+  "input_file": "C:\\Personal\\School\\Georgia Tech\\Current Semester\\CS_4641_ML\\Project\\Supply-Chain-AI-Model\\data\\processed\\DataCo\\dataco_modeling_table.csv",
+  "prediction_time": "order",
+  "split_column": "order_time_split",
+  "selected_groups": [
+    "baseline",
+    "order_timing"
+  ],
+  "selected_features": [
+    "Days for shipment (scheduled)",
+    "Shipping Mode",
+    "Category Name",
+    "Department Name",
+    "Order Item Quantity",
+    "Order Item Product Price",
+    "Order Country",
+    "Order Region",
+    "Market",
+    "order_month",
+    "order_day_of_week",
+    "order_hour"
+  ],
+  "excluded_features": [
+    "dispatch_day_of_week",
+    "dispatch_month",
+    "order_to_dispatch_hours"
+  ],
+  "cv_folds": 3,
+  "scoring": "average_precision",
+  "n_estimators_candidates": [
+    100,
+    200,
+    400
+  ],
+  "best_params": {
+    "classifier__n_estimators": 100
+  },
+  "best_mean_cv_score": 0.8563235141292403,
+  "validation_metrics": {
+    "accuracy": 0.7103966537875297,
+    "balanced_accuracy": 0.7218304730097951,
+    "precision": 0.8119785927908075,
+    "recall": 0.6408870667163623,
+    "f1": 0.716358839050132,
+    "roc_auc": 0.7796353178644913,
+    "average_precision": 0.8562318939610697
+  },
+  "test_split_used": false
+}

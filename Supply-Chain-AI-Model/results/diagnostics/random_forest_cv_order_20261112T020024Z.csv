@@ -1,0 +1,2 @@
+mean_fit_time,std_fit_time,mean_score_time,std_score_time,param_classifier__n_estimators,params,split0_test_score,split1_test_score,split2_test_score,split3_test_score,split4_test_score,mean_test_score,std_test_score,rank_test_score
+7.016534996032715,4.8474793327209404,0.4638477325439453,0.12487140048605629,85,{'classifier__n_estimators': 85},0.8520225841173567,0.848853979546248,0.8530740867289006,0.8469368688312449,0.8510392149365007,0.8503853468320501,0.0022169572817442463,1

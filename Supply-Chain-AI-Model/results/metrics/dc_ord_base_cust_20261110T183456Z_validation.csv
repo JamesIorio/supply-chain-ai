@@ -1,0 +1,2 @@
+run_id,experiment,model,feature_groups,prediction_time,split_column,excluded_features,threshold,validation_accuracy,validation_balanced_accuracy,validation_precision,validation_recall,validation_f1,validation_roc_auc,validation_average_precision
+f65d7745d21b4399b513e7e7c817c4a2,dc_ord_base_cust,random_forest,"baseline,order_timing,customer_profile",order,order_time_split,"dispatch_day_of_week,dispatch_month,order_to_dispatch_hours",0.5,0.713693240225444,0.7292865690545598,0.8368752624947501,0.6188967573611629,0.7115666178623719,0.7752339092422407,0.8529051496565835

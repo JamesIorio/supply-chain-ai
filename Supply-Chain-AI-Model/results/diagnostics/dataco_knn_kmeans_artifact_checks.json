@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checks": [
+    "knn: all seven metrics reproduced, validation row alignment and threshold checked",
+    "majority: all seven metrics reproduced, validation row alignment and threshold checked",
+    "logistic_regression: all seven metrics reproduced, validation row alignment and threshold checked",
+    "random_forest: all seven metrics reproduced, validation row alignment and threshold checked",
+    "kmeans_order_20261109T201335Z_train_assignments.csv: complete source alignment and no test assignments",
+    "kmeans_order_20261109T201335Z_validation_assignments.csv: complete source alignment and no test assignments",
+    "All manifest artifacts exist; both runs are DataCo-only and produce no test predictions",
+    "Both serialized models reload and reproduce ten saved validation predictions",
+    "All three selected K-means validation diagnostics independently reproduced"
+  ],
+  "knn_run_id": "knn_order_20261109T200508Z",
+  "kmeans_run_id": "kmeans_order_20261109T201335Z"
+}
