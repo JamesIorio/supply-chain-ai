@@ -180,6 +180,47 @@
             it was originally intended as a backup to our primary DataCo dataset.
         </p>
         <h2>3. Methods</h2>
+        <h3>Data Processing</h3>
+        <p>
+            Data preprocessing was performed on the DataCo dataset to prepare it for machine learning 
+            and reduce potential sources of data leakage.
+        </p>
+
+        <p>The preprocessing steps included:</p>
+        <ul>
+            <li>Removing exact duplicate rows</li>
+            <li>Parsing date and numeric columns into appropriate data types</li>
+            <li>Treating unparseable values as missing and reporting them</li>
+            <li>Excluding canceled shipments</li>
+            <li>Excluding rows without a valid dispatch timestamp</li>
+            <li>Excluding rows missing the information required to construct the target variable</li>
+            <li>
+                Imputing missing feature values within the model pipeline using the median for 
+                numerical features and the most-frequent value for categorical features
+            </li>
+            <li>Applying one-hot encoding to categorical variables</li>
+            <li>Applying numerical scaling for Logistic Regression and KNN models</li>
+        </ul>
+        <p>
+            We also performed feature engineering to extract calendar-based information and calculate the 
+            number of hours between order placement and dispatch. Negative order-to-dispatch intervals were 
+            treated as missing values.
+        </p>
+        <p>
+            To reduce information leakage, we used chronological data splits and ensured that 
+            rows belonging to the same order remained together. Separate order-time and 
+            dispatch-time splits were created to support the comparison between the original and 
+            revised prediction objectives.
+        </p>
+        <p>
+            These preprocessing decisions were made to reduce data leakage, prevent overly 
+            optimistic evaluation results, and ensure that the features used during 
+            training are consistent with the intended prediction timeframe.
+        </p>
+
+
+
+
         <p>
           Logistic Regression: Provides a simple, interpretable baseline for
           predicting whether a shipment will experience a disruption or delay.

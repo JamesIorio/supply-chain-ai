@@ -875,6 +875,12 @@ a:focus-visible {
     outline: 3px solid var(--blue);
     outline-offset: 4px;
 }
+ul {
+    padding-left: 100px;
+}
+li {
+    color: black;
+}
 /* [18] NEW: fallback for browsers without backdrop-filter */
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
