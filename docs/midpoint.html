@@ -294,6 +294,46 @@
            are intended to represent information available when an order is placed. 
         </p>
 
+        <h3>Important Assumptions and Target Definition:</h3>
+        <p>
+            Several assumptions were made during preprocessing and model development that are listed here.
+        </p>
+        <ul>
+            <li>
+                The order-time model uses the DataCo variable Days for shipment (scheduled). 
+                We assume this scheduled shipping duration is available when an order is placed.
+            </li>
+            <li>
+                The timestamps for order placement and arrival do not explicitly establish 
+                wheather they are recorded in UTC or local time. We assume local time for 
+                our date-based feature-engineering.
+            </li>
+            <li>
+                The target variable is defined using the dataset’s recorded shipping durations.
+            </li>
+        </ul>
+        <p>Specifically, our target is the DataCo-defined late-delivery label:</p>
+        <p>is_late = 1 when Days for shipping (real) > Days for shipment (scheduled).</p>
+        <p>Otherwise, the order is classified as on time.</p>
+        <p>
+            An important distinction is that our model predicts this dataset-defined label, 
+            rather than the initial idea of predicting every possibly type of supply chain disruption.
+        </p>
+
+        <h3>Machine Learning Algorithms Implemented</h3>
+        <h3>Random Forest</h3>
+        <h4>Why Random Forest was chosen</h4>
+        <p>
+            Random Forest was selected because it can capture non-linear relationships and 
+            interactions between features while providing feature importance estimates that 
+            help identify variables associated with shipment delays.
+        </p>
+        <p>
+            It also works well with one-hot encoded categorical variables and does not require 
+            numerical feature scaling. These properties make it a suitable model for our 
+            structured DataCo dataset.
+        </p>
+
 
 
 

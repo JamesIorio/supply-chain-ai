@@ -887,6 +887,10 @@ li {
 .dataset li {
     color: black;
 }
+h4 {
+    margin-left: 50px;
+    color: black;
+}
 /* [18] NEW: fallback for browsers without backdrop-filter */
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
