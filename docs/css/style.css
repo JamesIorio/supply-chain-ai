@@ -881,6 +881,12 @@ ul {
 li {
     color: black;
 }
+.dataset ul {
+    padding-left: 20px;
+}
+.dataset li {
+    color: black;
+}
 /* [18] NEW: fallback for browsers without backdrop-filter */
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

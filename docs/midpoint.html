@@ -218,6 +218,82 @@
             training are consistent with the intended prediction timeframe.
         </p>
 
+        <h3>Feature Groups</h3>
+        <p>
+            Our experiments use different feature groups to evaluate which types of information 
+            are most useful for predicting shipment delays.
+        </p>
+
+        <div class="dataset">
+          <h4>BASELINE_FEATURES:</h4>
+          <ul>
+            <li>Days for shipment (scheduled): Days of scheduled delivery of the purchased product.</li>
+            <li>Shipping Mode: Standard Class , First Class , Second Class , Same Day</li>
+            <li>Category Name: Description of the product category</li>
+            <li>Department Name: Department name of store</li>
+            <li>Order Item Quantity: Number of products per order</li>
+            <li>Order Item Product Price: Price of products without discount</li>
+            <li>Order Country: Destination country of the order</li>
+            <li>
+                Order Region: Region of the world where the order is delivered: 
+                Southeast Asia, South Asia, Oceania, Eastern Asia, West Asia, 
+                West of USA, US Center, West Africa, Central Africa, North Africa,
+                Western Europe, Northern, Caribbean, South America, East Africa, 
+                Southern Europe, East of USA, Canada, Southern Africa, Central Asia,
+                Europe, Central America, Eastern Europe, South of USA
+            </li>
+            <li>Market: Market to where the order is delivered: Africa, Europe, LATAM, Pacific Asia, USCA</li>
+            <li>order_month:</li>
+            <li>order_day_of_week:</li>
+            <li>dispatch_month:</li>
+            <li>dispatch_day_of_week</li>
+            <li>order_to_dispatch_hours</li>
+          </ul>
+        </div>
+
+        <div class="dataset">
+            <h4>EXPERIMENTAL_FEATURE_GROUPS:</h4>
+            <ul>
+                <li>order_timing:</li>
+                <ul>
+                    <li>order_hour:</li>
+                </ul>
+                <li>destination:</li>
+                <ul>
+                    <li>Order State: State of the region where the order is delivered </li>
+                    <li>Order City: Destination city of the order</li>
+                </ul>
+
+                <li>customer_profile:</li>
+                <ul>
+                    <li>Customer Country: Country where the customer made the purchase</li>
+                    <li>Customer State: State to which the store where the purchase is registered belongs</li>
+                    <li>Customer City: City where the customer made the purchase</li>
+                    <li>Customer Segment: Types of Customers: Consumer , Corporate , Home Office</li>
+                </ul>
+
+                <li>transactions:</li>
+                <ul>
+                    <li>Order Item Discount Rate: Order item discount percentage</li>
+                    <li>Order Item Discount: Order item discount value</li>
+                    <li>Order Item Total: Total amount per order</li>
+                    <li>Sales: Value in sales</li>
+                </ul>
+
+                <li>type:</li>
+                <ul>
+                    <li>Category Id: Product category code</li>
+                    <li>Product Category Id: Product category code</li>
+                </ul>
+
+            </ul>
+        </div>
+        <p>
+           These feature groups allow us to compare model performance as additional 
+           information is introduced. All features used in the order-time experiments 
+           are intended to represent information available when an order is placed. 
+        </p>
+
 
 
 
