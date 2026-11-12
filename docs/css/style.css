@@ -905,6 +905,9 @@ h4 {
     max-width: 400px;
     height: auto;
 }
+ol {
+    padding-left: 100px;
+}
 /* [18] NEW: fallback for browsers without backdrop-filter */
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

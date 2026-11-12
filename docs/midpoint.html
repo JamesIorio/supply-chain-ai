@@ -947,9 +947,46 @@
           </tr>
 
         </table>
+        <p>
+            The metrics chart compares the performance of the implemented 
+            supervised learning models using accuracy, balanced accuracy, 
+            precision, recall, F1 score, and ROC-AUC where available.
+        </p>
+        <p>
+            This visualization will help identify which algorithms provide 
+            the best balance between predictive performance and the ability 
+            to identify late shipments.
+        </p>
 
+        <h3>Next Steps</h3>
+        <p>
+           Our next steps focus on improving the current baseline models and 
+           expanding the types of information used for prediction. 
+        </p>
+        <h4>Next Steps:</h4>
+        <ol>
+            <li>
+                Implement more advanced algorithms, particularly XGBoost 
+                and DBSCAN to evaluate whether they improve upon the existing models.
+            </li>
+            <li>Experiment with ensemble methods and model stacking to combine the strengths of different models.</li>
+            <li>
+                Experiment with classification threshold adjustments to improve recall while maintaining reasonable precision.
+            </li>
+            <li>
+                Evaluate whether incorporating NLP-derived information from GMRID improves prediction performance,
+                provided the information can be matched to the shipment dates and locations in DataCo.
+            </li>
+            <li>
+                Potentially explore regression models to predict the number of days an order will be delayed rather 
+                than just classification.
+            </li>
+            <li>
+                Potentially build a dashboard with our best model to allow users to enter their actual information 
+                to get late delivery warnings.
+            </li>
 
-
+        </ol>
 
         <h2>5. References</h2>
         <p id="ref-1">
@@ -1025,7 +1062,7 @@
             <td>James Iorio</td>
             <td>
               Research/Literature Review, Datasets, Website, Slides, Proposal
-              Writup
+              Writup, Random Forest, Logistic Regression, Data Preprocessing, Midpoint Writeup
             </td>
           </tr>
 
