@@ -891,6 +891,20 @@ h4 {
     margin-left: 50px;
     color: black;
 }
+.model-visualizations {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.model-visualizations img {
+    display: block;
+    flex: 1 1 320px;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+}
 /* [18] NEW: fallback for browsers without backdrop-filter */
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

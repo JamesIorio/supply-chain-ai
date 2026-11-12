@@ -683,11 +683,270 @@
         <p>
             The following visualizations are to better understand the model's performance and the characteristics of the dataset:
         </p>
-        <img src="../Supply-Chain-AI-Model/results/figures/baselines/random_forest_20261112T031651Z_cm.png" alt="Random Forest validation confusion matrix">
-        <img src="../Supply-Chain-AI-Model\results\figures\baselines\random_forest_20261112T031651Z_test_cm.png" alt="Random Forest test confusion matrix">
+        <h4>Order-Time Random Forest Confusion Matrix</h4>
+        <div class="model-visualizations">
+          <img src="../Supply-Chain-AI-Model/results/figures/baselines/random_forest_20261112T031651Z_cm.png" alt="Random Forest validation confusion matrix">
+          <img src="../Supply-Chain-AI-Model/results/figures/baselines/random_forest_20261112T031651Z_test_cm.png" alt="Random Forest test confusion matrix">
+        </div>
+
+        <p>
+            The confusion matrix illustrates the number of correctly and incorrectly classified shipments. It provides a direct representation of the model's 
+            false positives and false negatives, helping identify whether the model is more likely to miss late orders or incorrectly flag on-time orders.
+        </p>
+
+        <h4>Precision-Recall Curve</h4>
+        <div class="model-visualizations">
+            <img src="../Supply-Chain-AI-Model/results/figures/baselines/random_forest_20261112T031651Z_validation_precision_recall.png" alt="Random Forest validation precision-recall">
+            <img src="../Supply-Chain-AI-Model/results/figures/baselines/random_forest_20261112T031651Z_test_precision_recall.png" alt="Random Forest test precision-recall">
+        </div>
+        <p>
+            A precision-recall curve will illustrate the tradeoff between precision and recall at different classification thresholds. Average precision of 85.90% provides a summary measure of the curve's performance.
+        </p>
+        <p>
+            The late-class prevalence should also be displayed as a baseline for interpreting the curve. This will help determine whether the model provides useful predictive information beyond simply identifying the more common class.
+        </p>
+        <h4>Train, Validation, and Test Class Distribution</h4>
+        <div class="model-visualizations">
+            <img src="../Supply-Chain-AI-Model/results/figures/data/class_balanceorder_time_split.png" alt="Data Split">
+        </div>
+        <p>
+            A class-balance visualization compares the proportion of late and on-time shipments across the chronological training, validation, and test splits.
+        </p>
+        <p>
+            This will help determine whether the proportion of late shipments changes over time and provide context for interpreting the model's validation and test performance.
+        </p>
+        <h3>Metrics</h3>
+
+         <h2>Validation Performance</h2>
+        <table>
+          <tr>
+            <th>Metric</th>
+            <th>Order-Time Random Forest</th>
+          </tr>
+          <tr>
+            <td>Accuracy</td>
+            <td>
+              72.28%
+            </td>
+          </tr>
+          <tr>
+            <td>Balanced Accuracy</td>
+            <td>73.49%</td>
+          </tr>
+
+          <tr>
+            <td>Precision (Late Class)</td>
+            <td>82.80%</td>
+          </tr>
+
+          <tr>
+            <td>Average Precision</td>
+            <td>85.90%</td>
+          </tr>
+
+          <tr>
+            <td>Recall (Late Class)</td>
+            <td>64.90%</td>
+          </tr>
+
+          <tr>
+            <td>F1 Score (Late Class)</td>
+            <td>72.77%</td>
+          </tr>
+
+          <tr>
+            <td>ROC-AUC</td>
+            <td>0.7896</td>
+          </tr>
+
+        </table>
 
 
+         <h2>Test Performance</h2>
+        <table>
+          <tr>
+            <th>Metric</th>
+            <th>Order-Time Random Forest</th>
+          </tr>
+          <tr>
+            <td>Accuracy</td>
+            <td>
+              71.88%
+            </td>
+          </tr>
+          <tr>
+            <td>Balanced Accuracy</td>
+            <td>73.08%</td>
+          </tr>
 
+          <tr>
+            <td>Precision (Late Class)</td>
+            <td>82.30%</td>
+          </tr>
+
+          <tr>
+            <td>Average Precision</td>
+            <td>85.96%</td>
+          </tr>
+
+          <tr>
+            <td>Recall (Late Class)</td>
+            <td>64.76%</td>
+          </tr>
+
+          <tr>
+            <td>F1 Score (Late Class)</td>
+            <td>72.49%</td>
+          </tr>
+
+          <tr>
+            <td>ROC-AUC</td>
+            <td>0.7877</td>
+          </tr>
+
+        </table>
+
+        <h3>Validation Confusion Matrix.</h3>
+
+        <table>
+             <th>Actual/Predicted</th>
+            <th>Predicted On-Time</th>
+            <th>Predicted Late</th>
+          </tr>
+          <tr>
+            <td>Actual On-Time</td>
+            <td>9,942</td>
+            <td>2,171</td>
+          </tr>
+          <tr>
+            <td>Actual Late</td>
+            <td>5,650</td>
+            <td>10,448</td>
+          </tr>
+
+        </table>
+
+        <h3> Test Confusion Matrix</h3>
+
+        <table>
+             <th>Actual/Predicted</th>
+            <th>Predicted On-Time</th>
+            <th>Predicted Late</th>
+          </tr>
+          <tr>
+            <td>Actual On-Time</td>
+            <td>4,312</td>
+            <td>986</td>
+          </tr>
+          <tr>
+            <td>Actual Late</td>
+            <td>2,495</td>
+            <td>4,586</td>
+          </tr>
+
+        </table>
+        <h3>Why Did the Model Perform Well or Poorly?</h3>
+        <p>
+            The Random Forest Model achieved a relatively strong 
+            precision but lower recall for late shipments. Its ability 
+            to model non-linear relationships and interactions between shipment 
+            features likely contributes to its predictive performance.
+        </p>
+        <p>
+            However, the order-time prediction task is inherently more challenging 
+            than the original dispatch-time task. At order placement, information 
+            about actual transportation conditions and other events occurring after 
+            the order is placed is unavailable.
+        </p>
+        <p>
+            Additionally, shipment delays may depend on external factors that are not 
+            represented in the DataCo dataset. These limitations may prevent the model 
+            from accurately identifying certain late shipments.
+        </p>
+        <p>
+            The difference between the original dispatch-time accuracy 98.69% and the order-time 
+            accuracy of 72.28% also highlights the importance of prediction timing. A model 
+            with access to more information may achieve better accuracy, but that does not 
+            necessarily make it more useful for early-decision-making.
+        </p>
+        <h3>K-MEANS</h3>
+        <h4>Visualizations</h4>
+        <h4>Metrics</h4>
+        <h4>Why Did the Model Perform Well or Poorly?</h4>
+        
+
+        <h3>KNN</h3>
+        <h4>Visualizations</h4>
+        <h4>Metrics</h4>
+        <h4>Why Did the Model Perform Well or Poorly?</h4>
+        
+
+
+        <h3>Logistic Regression</h3>
+        <h4>Visualizations</h4>
+        <h4>Metrics</h4>
+        <h4>Why Did the Model Perform Well or Poorly?</h4>
+        
+        <h3>Test Metrics Model Comparison</h3>
+
+        <table>
+          <tr>
+            <th>Metric</th>
+            <th>Random Forest</th>
+            <th>Logistic Regression</th>
+            <th>KNN</th>
+          </tr>
+          <tr>
+            <td>Accuracy</td>
+            <td>
+              71.88%
+            </td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Balanced Accuracy</td>
+            <td>73.08%</td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <tr>
+            <td>Precision (Late Class)</td>
+            <td>82.30%</td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <tr>
+            <td>Average Precision</td>
+            <td>85.96%</td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <tr>
+            <td>Recall (Late Class)</td>
+            <td>64.76%</td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <tr>
+            <td>F1 Score (Late Class)</td>
+            <td>72.49%</td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <tr>
+            <td>ROC-AUC</td>
+            <td>0.7877</td>
+            <td></td>
+            <td></td>
+          </tr>
+
+        </table>
 
 
 
