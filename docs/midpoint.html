@@ -657,11 +657,38 @@
 
         <h3>Current Results and Discussion</h3>
 
+        <h4>Random Forest</h4>
+        <p>
+            Our order-time Random Forest achieved 72.28% accuracy and 73.49% balanced accuracy 
+            on the validation split. For the late class, precision was 82.80%, recall was 64.90%, 
+            and F1 score was 72.77%.
+        </p>
+
+        <p>
+            The test results were similar, with 71.88% accuracy, 73.08% balanced accuracy, and a 
+            late-class F1 score of 72.49%. This consistency suggests that the model maintains 
+            similar predictive performance on unseen chronological data.
+        </p>
+        <p>
+            The confusion matrix shows that the model correctly identified 10,448 late orders 
+            but missed 5,650. Although the model's predictions of late orders are generally 
+            reliable, it does not identify every shipment that will arrive late.
+        </p>
+        <p>
+            This suggests that the default classification threshold of 0.5 favors precision over 
+            identifying all late shipments. Future threshold tuning may provide a better balance 
+            depending on the relative costs of missed delays and unnecessary warnings.
+        </p>
+        <h4>Visualizations</h4>
+        <p>
+            The following visualizations are to better understand the model's performance and the characteristics of the dataset:
+        </p>
 
 
 
 
-        
+
+
 
         <h2>5. References</h2>
         <p id="ref-1">
