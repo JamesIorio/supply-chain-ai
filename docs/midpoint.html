@@ -143,6 +143,42 @@
           impractical for many small organizations. Thus, there is a need for an
           accurate, scalable, and reliable solution.
         </p>
+        <h3>Changes to Original Approach</h3>
+        <p>
+            Our original approach trained models using features available at dispatch 
+            time. The initial Random Forest Model achieved a validation accuracy of 
+            98.69%.However, this unusually high performance raised concerns that some 
+            of the features might contain information closely related to the eventual 
+            delivery outcome.
+        </p>
+        <p>
+            This led us to reconsider our approach and prediction timeframe. Rather 
+            than predicting delays using information available at dispatch, we shifted 
+            our primary objective to predicting delays using only information available 
+            at order placement.
+        </p>
+        <p>
+            This change makes the problem more challenging but also more useful from an 
+            operational perspective. Businesses could potentially use these predictions 
+            to identify at-risk orders before they are dispatched and take preventative 
+            action or react appropriately.
+        </p>
+        <p>
+            As a result of this change, we also removed the NOAA weather dataset from our 
+            current modeling approach. Weather information is more likely to be useful 
+            closer to dispatch or during transportation, when actual environmental conditions 
+            are known. Using future weather observations would introduce information that would 
+            not be available at order placement or would be probabilistic and thus less accurate.
+        </p>
+        <p>
+            The initial order-time Random Forest model achieved a validation accuracy of 72.28% 
+            which is substantially lower than the dispatch-time model but provides a more realistic 
+            baseline for early delay prediction.
+        </p>
+        <p>
+            We also decided not to use the Global Supply Chain Risk and Logistics dataset because 
+            it was originally intended as a backup to our primary DataCo dataset.
+        </p>
         <h2>3. Methods</h2>
         <p>
           Logistic Regression: Provides a simple, interpretable baseline for
