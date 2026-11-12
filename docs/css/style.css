@@ -875,6 +875,39 @@ a:focus-visible {
     outline: 3px solid var(--blue);
     outline-offset: 4px;
 }
+ul {
+    padding-left: 100px;
+}
+li {
+    color: black;
+}
+.dataset ul {
+    padding-left: 20px;
+}
+.dataset li {
+    color: black;
+}
+h4 {
+    margin-left: 50px;
+    color: black;
+}
+.model-visualizations {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.model-visualizations img {
+    display: block;
+    flex: 1 1 320px;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+}
+ol {
+    padding-left: 100px;
+}
 /* [18] NEW: fallback for browsers without backdrop-filter */
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

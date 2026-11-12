@@ -1,0 +1,3 @@
+run_id,experiment,model,feature_groups,threshold,validation_accuracy,validation_balanced_accuracy,validation_precision,validation_recall,validation_f1,validation_roc_auc,validation_average_precision
+d8c9e36a6ca0460a807dd4dbd966c5fb,dataco_baseline,logistic_regression,baseline,0.5,0.9717950535043584,0.9723443690994504,0.981870829661337,0.9684589593940146,0.9751187796949238,0.9984828710109162,0.9988721239407261
+539d475a25434f388dbed67fb73bd6df,dataco_baseline,majority,baseline,0.5,0.5706895329884487,0.5,0.5706895329884487,1.0,0.7266738855802202,0.5,0.5706895329884487

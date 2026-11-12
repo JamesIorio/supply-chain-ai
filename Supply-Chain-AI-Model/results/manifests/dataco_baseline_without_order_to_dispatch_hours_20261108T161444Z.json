@@ -1,0 +1,36 @@
+{
+  "dataset": "DataCo",
+  "input_file": "C:\\Personal\\School\\Georgia Tech\\Current Semester\\CS_4641_ML\\Project\\Supply-Chain-AI-Model\\data\\processed\\DataCo\\dataco_modeling_table.csv",
+  "input_sha256": "7a71bc08fc847995ae0abeee37420cd17a35877cf90de63a924510d6c715d50e",
+  "target": "is_late",
+  "positive_class": 1,
+  "prediction_time": "shipment dispatch",
+  "selected_groups": [
+    "baseline"
+  ],
+  "selected_features": [
+    "Days for shipment (scheduled)",
+    "Shipping Mode",
+    "Category Name",
+    "Department Name",
+    "Order Item Quantity",
+    "Order Item Product Price",
+    "Order Country",
+    "Order Region",
+    "Market",
+    "order_month",
+    "order_day_of_week",
+    "dispatch_month",
+    "dispatch_day_of_week"
+  ],
+  "threshold": 0.5,
+  "excluded_features": [
+    "order_to_dispatch_hours"
+  ],
+  "split_counts": {
+    "train": 132035,
+    "validation": 28222,
+    "test": 12508
+  },
+  "test_split_used_for_selection": false
+}

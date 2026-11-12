@@ -1,0 +1,89 @@
+{
+  "dataset": "DataCo",
+  "input_file": "/Users/keerthangorjala/Documents/Codex/2026-11-09/can-x20/work/Supply-Chain-AI-Model-main/data/processed/DataCo/dataco_modeling_table.csv",
+  "input_sha256": "6b9f585da09c97ee12064b76697635cf0ef9b93fd6aa7476f3996bab81e67e84",
+  "prediction_time": "order",
+  "split_column": "order_time_split",
+  "split_ranges": {
+    "train": {
+      "first_order_timestamp": "2015-01-01T00:00:00",
+      "last_order_timestamp": "2017-03-16T14:48:00",
+      "rows": 132175
+    },
+    "validation": {
+      "first_order_timestamp": "2017-03-16T15:09:00",
+      "last_order_timestamp": "2017-09-05T13:20:00",
+      "rows": 28211
+    },
+    "test": {
+      "first_order_timestamp": "2017-09-05T13:41:00",
+      "last_order_timestamp": "2018-01-31T23:38:00",
+      "rows": 12379
+    }
+  },
+  "external_data_used": false,
+  "test_split_used_for_selection": false,
+  "test_predictions_generated": false,
+  "python_version": "3.12.2",
+  "package_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.5.1",
+    "matplotlib": "3.9.2"
+  },
+  "run_id": "kmeans_order_20261109T201335Z",
+  "model": "kmeans",
+  "selected_features": [
+    "Order Item Quantity",
+    "Order Item Product Price",
+    "Order Item Discount Rate",
+    "Order Item Total"
+  ],
+  "candidate_clusters": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "selected_k": 2,
+  "selection_metric": "highest_training_sample_silhouette; smaller_k_breaks_ties",
+  "metric_sample_size": 3000,
+  "inertia_rows": 132175,
+  "metric_sample_random_state": 42,
+  "random_state": 42,
+  "n_init": 10,
+  "max_iter": 300,
+  "stability_seeds": [
+    42,
+    52,
+    62
+  ],
+  "label_used_for_fitting_or_selection": false,
+  "validation_prediction_seconds": 0.011164041003212333,
+  "validation_metrics": {
+    "silhouette_score": 0.3962560847431812,
+    "calinski_harabasz_score": 1483.4304092048117,
+    "davies_bouldin_score": 0.9933964551615446
+  },
+  "training_late_rate": 0.5734669945148477,
+  "validation_late_rate": 0.5706284782531637,
+  "artifacts": [
+    "results/diagnostics/kmeans_order_20261109T201335Z_scores.csv",
+    "results/diagnostics/kmeans_order_20261109T201335Z_stability.csv",
+    "results/diagnostics/kmeans_order_20261109T201335Z_train_assignments.csv",
+    "results/diagnostics/kmeans_order_20261109T201335Z_validation_assignments.csv",
+    "results/diagnostics/kmeans_order_20261109T201335Z_cluster_profiles.csv",
+    "results/diagnostics/kmeans_order_20261109T201335Z_centers.csv",
+    "results/diagnostics/kmeans_order_20261109T201335Z_validation_metrics.csv",
+    "results/figures/diagnostics/kmeans/kmeans_scores_kmeans_order_20261109T201335Z_scores.png",
+    "results/figures/diagnostics/kmeans/kmeans_labels_kmeans_order_20261109T201335Z_train_assignments.png",
+    "results/figures/diagnostics/kmeans/kmeans_order_20261109T201335Z_profiles.png",
+    "results/figures/diagnostics/kmeans/kmeans_order_20261109T201335Z_feature_means.png"
+  ],
+  "mlflow_logged": false,
+  "model_file": "trained_models/kmeans_order_20261109T201335Z.joblib"
+}

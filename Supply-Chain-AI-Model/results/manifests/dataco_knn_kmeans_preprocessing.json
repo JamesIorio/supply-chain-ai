@@ -1,0 +1,218 @@
+{
+  "preprocessing_manifest": {
+    "dataset": "DataCo",
+    "source_file": "data/raw/DataCo/DataCoSupplyChainDataset.csv",
+    "source_sha256": "fa6d022ed437155e1a2f0378710602848703c8a7f203f7ff5d77805bf8480aa6",
+    "encoding": "latin-1",
+    "prediction_times": [
+      "order placement",
+      "shipment dispatch"
+    ],
+    "target_definitions": {
+      "is_late": "1 when Days for shipping (real) > Days for shipment (scheduled); otherwise 0",
+      "delay_days": "Days for shipping (real) - Days for shipment (scheduled)",
+      "sample_eligibility": {
+        "excluded_delivery_status": [
+          "Shipping canceled"
+        ],
+        "reason": "Canceled Shipments have no arrival outcome."
+      }
+    },
+    "feature_groups": {
+      "baseline": [
+        "Days for shipment (scheduled)",
+        "Shipping Mode",
+        "Category Name",
+        "Department Name",
+        "Order Item Quantity",
+        "Order Item Product Price",
+        "Order Country",
+        "Order Region",
+        "Market",
+        "order_month",
+        "order_day_of_week",
+        "dispatch_month",
+        "dispatch_day_of_week",
+        "order_to_dispatch_hours"
+      ],
+      "order_timing": [
+        "order_hour"
+      ],
+      "destination": [
+        "Order State",
+        "Order City"
+      ],
+      "customer_profile": [
+        "Customer Country",
+        "Customer State",
+        "Customer City",
+        "Customer Segment"
+      ],
+      "transactions": [
+        "Order Item Discount Rate",
+        "Order Item Discount",
+        "Order Item Total",
+        "Sales"
+      ],
+      "type": [
+        "Category Id",
+        "Product Category Id"
+      ],
+      "weather": []
+    },
+    "metadata_columns": [
+      "order_id",
+      "source_row_id",
+      "order_timestamp",
+      "dispatch_timestamp",
+      "latitude",
+      "longitude"
+    ],
+    "split_strategy": "separate chronological order-time and dispatch-time splits, each grouped by Order Id",
+    "dispatch_split_cutoffs": {
+      "train_through": "2017-03-19T11:50:00",
+      "validation_through": "2017-09-08T08:26:00",
+      "test_after": "2017-09-08T08:26:00"
+    },
+    "order_time_split_cutoffs": {
+      "train_through": "2017-03-16T14:48:00",
+      "validation_through": "2017-09-05T13:20:00",
+      "test_after": "2017-09-05T13:20:00"
+    },
+    "python_version": "3.12.2",
+    "pandas_version": "2.2.2",
+    "scikit_learn_version": "1.5.1",
+    "output_file": "data/processed/DataCo/dataco_modeling_table.csv"
+  },
+  "data_quality_report": {
+    "cleaning": {
+      "rows_before_exact_deduplication": 180519,
+      "exact_duplicate_rows_removed": 0,
+      "rows_after_exact_deduplication": 180519,
+      "invalid_dates_by_column": {
+        "order date (DateOrders)": 0,
+        "Shipping date (DateOrders)": 0
+      },
+      "missing_dates_by_column": {
+        "order date (DateOrders)": 0,
+        "Shipping date (DateOrders)": 0
+      },
+      "invalid_numeric_values_by_column": {
+        "Late_delivery_risk": 0,
+        "Days for shipping (real)": 0,
+        "Days for shipment (scheduled)": 0,
+        "Order Item Quantity": 0,
+        "Order Item Product Price": 0,
+        "Product Price": 0,
+        "Order Item Discount Rate": 0,
+        "Order Item Discount": 0,
+        "Order Item Total": 0,
+        "Sales": 0,
+        "Latitude": 0,
+        "Longitude": 0
+      },
+      "negative_order_to_dispatch_intervals": 0,
+      "missing_values_by_column": {
+        "_source_row_id": 0,
+        "Type": 0,
+        "Days for shipping (real)": 0,
+        "Days for shipment (scheduled)": 0,
+        "Benefit per order": 0,
+        "Sales per customer": 0,
+        "Delivery Status": 0,
+        "Late_delivery_risk": 0,
+        "Category Id": 0,
+        "Category Name": 0,
+        "Customer City": 0,
+        "Customer Country": 0,
+        "Customer Email": 0,
+        "Customer Fname": 0,
+        "Customer Id": 0,
+        "Customer Lname": 8,
+        "Customer Password": 0,
+        "Customer Segment": 0,
+        "Customer State": 0,
+        "Customer Street": 0,
+        "Customer Zipcode": 3,
+        "Department Id": 0,
+        "Department Name": 0,
+        "Latitude": 0,
+        "Longitude": 0,
+        "Market": 0,
+        "Order City": 0,
+        "Order Country": 0,
+        "Order Customer Id": 0,
+        "order date (DateOrders)": 0,
+        "Order Id": 0,
+        "Order Item Cardprod Id": 0,
+        "Order Item Discount": 0,
+        "Order Item Discount Rate": 0,
+        "Order Item Id": 0,
+        "Order Item Product Price": 0,
+        "Order Item Profit Ratio": 0,
+        "Order Item Quantity": 0,
+        "Sales": 0,
+        "Order Item Total": 0,
+        "Order Profit Per Order": 0,
+        "Order Region": 0,
+        "Order State": 0,
+        "Order Status": 0,
+        "Order Zipcode": 155679,
+        "Product Card Id": 0,
+        "Product Category Id": 0,
+        "Product Description": 180519,
+        "Product Image": 0,
+        "Product Name": 0,
+        "Product Price": 0,
+        "Product Status": 0,
+        "Shipping date (DateOrders)": 0,
+        "Shipping Mode": 0
+      }
+    },
+    "targets": {
+      "rows_with_missing_target_components": 0,
+      "derived_is_late_counts": {
+        "0": 73788,
+        "1": 98977
+      },
+      "published_label_comparable_rows": 172765,
+      "published_label_mismatches": 0,
+      "derived_vs_published_label_crosstab": {
+        "0": {
+          "0": 73788,
+          "1": 0
+        },
+        "1": {
+          "0": 0,
+          "1": 98977
+        }
+      }
+    },
+    "row_filtering": {
+      "missing_or_invalid_dispatch_timestamp": 0,
+      "canceled_shipping_rows": 7754,
+      "missing_target_component": 0,
+      "usable_rows": 172765
+    },
+    "dispatch_split_counts": {
+      "train": 132035,
+      "validation": 28222,
+      "test": 12508
+    },
+    "order_time_split_counts": {
+      "train": 132175,
+      "validation": 28211,
+      "test": 12379
+    },
+    "dispatch_split_cutoffs": {
+      "train_through": "2017-03-19T11:50:00",
+      "validation_through": "2017-09-08T08:26:00",
+      "test_after": "2017-09-08T08:26:00"
+    },
+    "order_time_split_cutoffs": {
+      "train_through": "2017-03-16T14:48:00",
+      "validation_through": "2017-09-05T13:20:00",
+      "test_after": "2017-09-05T13:20:00"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "prediction_time": "order",
+  "split_column": "order_time_split",
+  "selected_groups": [
+    "baseline",
+    "order_timing",
+    "destination"
+  ],
+  "selected_features": [
+    "Days for shipment (scheduled)",
+    "Shipping Mode",
+    "Category Name",
+    "Department Name",
+    "Order Item Quantity",
+    "Order Item Product Price",
+    "Order Country",
+    "Order Region",
+    "Market",
+    "order_month",
+    "order_day_of_week",
+    "order_hour",
+    "Order State",
+    "Order City"
+  ],
+  "excluded_features": [
+    "dispatch_day_of_week",
+    "dispatch_month",
+    "order_to_dispatch_hours"
+  ],
+  "cv_folds": 5,
+  "scoring": "average_precision",
+  "n_estimators_candidates": [
+    75,
+    90,
+    100,
+    125
+  ],
+  "best_params": {
+    "classifier__n_estimators": 90
+  },
+  "best_mean_cv_score": 0.8503076488875856,
+  "test_split_used": false
+}

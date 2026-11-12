@@ -1,0 +1,55 @@
+# python
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# data
+data/raw/NOAA/*.csv
+data/raw/DataCo/tokenized_access_logs.csv
+data/raw/DataCo/DataCoSupplyChainDataset.csv
+
+# Experiments
+/mlruns/
+/trained_models/
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Tests and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Logs
+*.log
+
+# Local environment variants
+.env.*
+!.env.example
+
+# Generated processed data
+/data/processed/**
+
+# Downloaded dataset files
+/data/raw/**/*.zip
+/data/raw/DataCo/*.csv
+/data/raw/GMRID/*
+/data/raw/Global_Suppy_Chain/*.csv
+
+# Local MLflow database and artifacts
+/mlflow.db
+/mlflow.db-shm
+/mlflow.db-wal
+/mlartifacts/
+
+!/data/raw/DataCo/DescriptionDataCoSupplyChain.csv
