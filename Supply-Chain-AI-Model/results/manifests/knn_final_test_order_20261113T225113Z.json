@@ -1,0 +1,91 @@
+{
+  "run_id": "knn_final_test_order_20261113T225113Z",
+  "model": "knn",
+  "dataset": "DataCo",
+  "input_file": "/Users/keerthangorjala/Documents/Codex/2026-11-09/can-x20/work/latest-site/Supply-Chain-AI-Site-main/Supply-Chain-AI-Model/data/processed/DataCo/dataco_modeling_table.csv",
+  "input_sha256": "6b9f585da09c97ee12064b76697635cf0ef9b93fd6aa7476f3996bab81e67e84",
+  "selection_run_id": "knn_experiments_order_20261113T213936Z",
+  "selection_manifest": "/Users/keerthangorjala/Documents/Codex/2026-11-09/can-x20/work/latest-site/Supply-Chain-AI-Site-main/Supply-Chain-AI-Model/results/manifests/knn_experiments_order_20261113T213936Z.json",
+  "selection_manifest_sha256": "43d11ca51fe87dc6824ea5bed86bc9f4935562becb882a8b2a52c5951c987bc4",
+  "evaluation_script_sha256": "dc681855c17005b702af09fb6a13ac0f7315eb78aad78a8eb2b51dc3d2a334cb",
+  "prediction_time": "order",
+  "split_column": "order_time_split",
+  "selected_features": [
+    "Days for shipment (scheduled)",
+    "Shipping Mode",
+    "Category Name",
+    "Order Item Quantity",
+    "Order Item Product Price",
+    "Order Country",
+    "Order Region",
+    "Market",
+    "order_month",
+    "order_day_of_week",
+    "order_hour"
+  ],
+  "selected_groups": [
+    "baseline",
+    "order_timing"
+  ],
+  "excluded_features": [
+    "Department Name",
+    "dispatch_day_of_week",
+    "dispatch_month",
+    "order_to_dispatch_hours"
+  ],
+  "best_params": {
+    "classifier__n_neighbors": 31,
+    "classifier__weights": "distance"
+  },
+  "threshold": 0.5,
+  "threshold_rule": "y_score >= threshold",
+  "final_fit_partitions": [
+    "train",
+    "validation"
+  ],
+  "selection_validation_metrics": {
+    "accuracy": 0.6836340434582255,
+    "balanced_accuracy": 0.6886219674451879,
+    "precision": 0.7587475651107424,
+    "recall": 0.6533109703068705,
+    "f1": 0.7020928602423312,
+    "roc_auc": 0.7428460731269549,
+    "average_precision": 0.8097237676354357
+  },
+  "test_split_used_for_selection": false,
+  "test_predictions_generated": true,
+  "external_data_used": false,
+  "mlflow_logged": false,
+  "python_version": "3.12.2",
+  "package_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.5.1",
+    "matplotlib": "3.9.2"
+  },
+  "final_fit_rows": 160386,
+  "test_rows": 12379,
+  "final_fit_through": "2017-09-05T13:20:00",
+  "test_from": "2017-09-05T13:41:00",
+  "test_through": "2018-01-31T23:38:00",
+  "fit_seconds": 0.29976108399569057,
+  "prediction_seconds": 42.25648833400919,
+  "test_metrics": {
+    "accuracy": 0.6895548913482511,
+    "balanced_accuracy": 0.6939449616312221,
+    "precision": 0.762910035725885,
+    "recall": 0.6634656122016664,
+    "f1": 0.7097212780421482,
+    "roc_auc": 0.7460566984986167,
+    "average_precision": 0.8244406861568684
+  },
+  "model_file": "trained_models/knn_final_test_order_20261113T225113Z.joblib",
+  "artifacts": [
+    "results/diagnostics/knn_final_test_order_20261113T225113Z/frozen_configuration.json",
+    "results/metrics/dc_ord_knn_final_20261113T225113Z_test.csv",
+    "results/predictions/knn_20261113T225113Z_test_predictions.csv",
+    "results/figures/knn/knn_final_test_order_20261113T225113Z/test_confusion_matrix.png",
+    "results/figures/knn/knn_final_test_order_20261113T225113Z/test_precision_recall.png"
+  ]
+}

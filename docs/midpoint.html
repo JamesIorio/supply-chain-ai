@@ -562,18 +562,133 @@
           average of clusters of higher late deliveries differs from other clusters and
           make interpretations and associations based on such.
         </p>
-        <h3>K-Nearest Neighbors (KNN)</h3>
+        <h3 id="knn-methods">K-Nearest Neighbors (KNN)</h3>
         <h4>Why KNN was chosen</h4>
         <p>
-            KNN was selected because it provides a non-parametric approach to classification 
-            based on similarities between shipments. It predicts whether a shipment will be 
-            late by examining the outcomes of similar shipments in the training data. 
-            This provides a useful comparison with Random Forest because KNN relies on 
+            KNN was selected because it provides a non-parametric approach to classification
+            based on similarities between shipments. It predicts whether a shipment will be
+            late by examining the outcomes of similar shipments in the training data.
+            This provides a useful comparison with Random Forest because KNN relies on
             distance-based similarity rather than decision trees.
         </p>
         <h4>Results</h4>
+        <p>
+            The DataCo-only KNN experiments were updated on November 13, 2026. We compared
+            nine feature-group configurations and then removed each feature individually
+            from the best screened configuration. These initial comparisons used fixed,
+            reproducible samples of whole orders within three chronological training folds.
+            Each screening fold used 4,000 training orders and 1,500 forward-evaluation orders.
+            The shortlisted feature sets were then compared using all rows in the training folds.
+        </p>
+        <p>
+            The selected feature set uses the order-time baseline and order-timing features,
+            excluding Department Name. This leaves 11 predictors. The dispatch month,
+            dispatch day of week, and order-to-dispatch interval are excluded because they
+            are unavailable at order placement. Numerical inputs were imputed and scaled,
+            and categorical inputs were imputed and one-hot encoded within each training fold.
+        </p>
+        <p>
+            Hyperparameter tuning compared 15, 31, 61, and 101 neighbors with uniform and
+            distance weighting using three-fold chronological, order-grouped cross-validation
+            on the full training partition. Average precision was the selection metric.
+            The selected model used 31 neighbors, distance weighting, Euclidean distance,
+            and a classification threshold of 0.5. Its mean training cross-validation
+            average precision was 83.75%.
+        </p>
+        <p>
+            The selected pipeline was refitted on 132,175 training records and evaluated on
+            28,211 forward validation records. After freezing this feature set, neighbor count,
+            weighting, and threshold, a fresh pipeline was refitted on all 160,386 training
+            and validation records and evaluated on the 12,379 held-out test records.
+            Validation results below come from the training-only fit; test results come
+            from the final training-plus-validation fit.
+        </p>
+        <table>
+          <tr><th>Metric</th><th>Order-Time KNN (Validation)</th></tr>
+          <tr><td>Accuracy</td><td>68.36%</td></tr>
+          <tr><td>Balanced Accuracy</td><td>68.86%</td></tr>
+          <tr><td>Precision (Late Class)</td><td>75.87%</td></tr>
+          <tr><td>Average Precision</td><td>80.97%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>65.33%</td></tr>
+          <tr><td>F1 Score (Late Class)</td><td>70.21%</td></tr>
+          <tr><td>ROC-AUC</td><td>0.7428</td></tr>
+        </table>
+        <h4>Test Performance</h4>
+        <table>
+          <tr><th>Metric</th><th>Order-Time KNN (Held-out Test)</th></tr>
+          <tr><td>Accuracy</td><td>68.96%</td></tr>
+          <tr><td>Balanced Accuracy</td><td>69.39%</td></tr>
+          <tr><td>Precision (Late Class)</td><td>76.29%</td></tr>
+          <tr><td>Average Precision</td><td>82.44%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>66.35%</td></tr>
+          <tr><td>F1 Score (Late Class)</td><td>70.97%</td></tr>
+          <tr><td>ROC-AUC</td><td>0.7461</td></tr>
+        </table>
+        <p>
+            The final KNN achieved 68.96% test accuracy, 69.39% balanced accuracy,
+            76.29% late-class precision, 66.35% recall, 70.97% F1, and 82.44% average
+            precision. Its ROC-AUC was 0.7461. No features, parameters, or thresholds
+            were changed after inspecting these test results.
+        </p>
         <h4>Analysis</h4>
+        <p>
+            The selected KNN model achieved 68.36% validation accuracy and 68.86% balanced
+            accuracy. Its late-class precision of 75.87% indicates that most records it
+            flagged as late were actually late. Recall was 65.33%, so it identified roughly
+            two-thirds of the records labeled late while missing about one-third.
+        </p>
+        <p>
+            The basic order-time features performed better in the sampled screening stage
+            than the larger feature-group combinations. Removing Department Name improved
+            mean full-training cross-validation average precision from 83.50% to 83.75%
+            at the same 31-neighbor, distance-weighted setting. However, removing several
+            individually favorable-to-drop features together reduced performance. This shows
+            why feature exclusions need to be evaluated jointly rather than assuming that
+            their individual improvements will add together.
+        </p>
+        <p>
+            The stronger training cross-validation result did not translate into a higher
+            forward validation average precision than our earlier KNN configuration. The
+            staged feature search is not exhaustive, and repeated selection on the same
+            training folds may favor patterns that do not persist in the later period.
+            These results therefore provide evidence about the tested configurations,
+            rather than establishing a globally optimal KNN model.
+        </p>
         <h4>Comparison</h4>
+        <p>
+            The table below compares validation results on the same 28,211 records. The
+            earlier KNN used destination and transaction features with Sales excluded;
+            the new KNN uses the smaller order-time feature set with Department Name
+            excluded. Both selected 31 neighbors with distance weighting. Random Forest
+            uses its own selected feature set and parameters, so the comparison evaluates
+            complete model configurations rather than isolating one feature change.
+        </p>
+        <table>
+          <tr>
+            <th>Validation Metric</th><th>Earlier KNN</th><th>New KNN</th><th>Random Forest</th>
+          </tr>
+          <tr><td>Accuracy</td><td>68.09%</td><td>68.36%</td><td>72.28%</td></tr>
+          <tr><td>Average Precision</td><td>83.26%</td><td>80.97%</td><td>85.90%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>64.79%</td><td>65.33%</td><td>64.90%</td></tr>
+        </table>
+        <p>
+            The new KNN configuration improved accuracy by approximately 0.27 percentage
+            points, but average precision decreased by approximately 2.29 percentage points.
+            Since average precision was our primary selection metric, these experiments
+            do not establish an improvement over the earlier KNN configuration. Random
+            Forest achieved higher validation accuracy and average precision, while the
+            new KNN identified a slightly larger share of late records at the stated threshold.
+            K-Means remains a separate unsupervised analysis and should be compared using
+            cluster quality and interpretability rather than classifier accuracy.
+        </p>
+
+        <p>
+            On the same held-out test examples, Random Forest achieved 71.88% accuracy
+            and 85.96% average precision, compared with KNN's 68.96% and 82.44%.
+            KNN's recall of 66.35% was slightly higher than Random Forest's 64.76%,
+            but its precision was lower. The models therefore differ in their balance
+            of missed late shipments and unnecessary warnings at the 0.5 threshold.
+        </p>
 
         <h3>Logistic Regression</h3>
         <h4>Why Logistic Regression was chosen</h4>
@@ -1006,12 +1121,231 @@
           well.
         </p>
 
-        <h3>KNN</h3>
+        <h3 id="knn-results">KNN</h3>
         <h4>Visualizations</h4>
+        <h4>Feature-Group and Feature-Exclusion Comparisons</h4>
+        <div class="model-visualizations">
+            <img src="assets/knn-feature-group-comparison.png" alt="KNN feature-group comparison using sampled training-only chronological cross-validation">
+            <img src="assets/knn-feature-exclusion-comparison.png" alt="KNN individual and combined feature exclusions using sampled training-only chronological cross-validation">
+        </div>
+        <p>
+            These figures summarize the initial feature screening using the same sampled
+            whole orders in each chronological fold. The order-time baseline led the
+            feature-group comparison. Dropping department information helped slightly,
+            while dropping scheduled shipping days or shipping mode reduced the sampled
+            cross-validation score. These are screening scores, not validation-set results.
+            Error bars show variation across folds, not confidence intervals.
+        </p>
+        <h4>Full-Training Confirmation and Hyperparameter Tuning</h4>
+        <div class="model-visualizations">
+            <img src="assets/knn-full-training-confirmation.png" alt="KNN shortlisted feature configurations compared on complete chronological training folds">
+            <img src="assets/knn-hyperparameter-tuning.png" alt="KNN neighbor-count and weighting comparison on complete chronological training folds">
+        </div>
+        <p>
+            Full-training confirmation supported the single department exclusion and
+            rejected the combined exclusion. Tuning then selected 31 distance-weighted
+            neighbors. Uniform weighting and larger neighbor counts did not produce a
+            higher mean average precision than that setting on the selected features.
+        </p>
+        <!-- KNN complete experiment comparison tables -->
+        <p>
+            The following tables include every tested feature-group configuration,
+            individual exclusion, combined exclusion, full-training finalist, and
+            neighbor/weight setting from this experiment. The screening tables use
+            sampled whole orders; the confirmation and tuning tables use all rows
+            in the chronological training folds. These cross-validation scores are
+            distinct from the validation and test metrics reported below. Fold
+            standard deviations describe variation across three folds and are
+            not confidence intervals.
+        </p>
+        <h4>Feature-Group Screening Results</h4>
+        <table>
+          <tr><th>Configuration</th><th>Features</th><th>Mean CV Average Precision</th><th>Fold SD (Percentage Points)</th></tr>
+          <tr><td>Baseline + order timing</td><td>12</td><td>83.08%</td><td>0.99</td></tr>
+          <tr><td>Baseline + destination</td><td>14</td><td>82.91%</td><td>0.85</td></tr>
+          <tr><td>Baseline + category identifiers</td><td>14</td><td>82.79%</td><td>0.90</td></tr>
+          <tr><td>Baseline + customer profile</td><td>16</td><td>82.73%</td><td>0.94</td></tr>
+          <tr><td>Baseline + transactions</td><td>16</td><td>82.71%</td><td>0.95</td></tr>
+          <tr><td>Baseline + destination + customer profile</td><td>18</td><td>82.70%</td><td>0.84</td></tr>
+          <tr><td>Earlier KNN features (Sales excluded)</td><td>17</td><td>82.65%</td><td>0.93</td></tr>
+          <tr><td>Baseline + destination + transactions</td><td>18</td><td>82.60%</td><td>0.94</td></tr>
+          <tr><td>Baseline + all optional structured groups</td><td>24</td><td>81.30%</td><td>1.11</td></tr>
+        </table>
+        <h4>Feature-Exclusion Screening Results</h4>
+        <table>
+          <tr><th>Configuration</th><th>Features</th><th>Mean CV Average Precision</th><th>Fold SD (Percentage Points)</th></tr>
+          <tr><td>Exclude Department Name</td><td>11</td><td>83.40%</td><td>1.06</td></tr>
+          <tr><td>Exclude Category Name</td><td>11</td><td>83.39%</td><td>1.19</td></tr>
+          <tr><td>Exclude Order Region</td><td>11</td><td>83.26%</td><td>1.08</td></tr>
+          <tr><td>Exclude Order Country</td><td>11</td><td>83.24%</td><td>0.91</td></tr>
+          <tr><td>Exclude Market</td><td>11</td><td>83.19%</td><td>1.11</td></tr>
+          <tr><td>Exclude Order Item Product Price</td><td>11</td><td>83.11%</td><td>0.95</td></tr>
+          <tr><td>Baseline + order timing</td><td>12</td><td>83.08%</td><td>0.99</td></tr>
+          <tr><td>Exclude Order Item Quantity</td><td>11</td><td>83.07%</td><td>0.90</td></tr>
+          <tr><td>Exclude order day of week</td><td>11</td><td>82.81%</td><td>0.79</td></tr>
+          <tr><td>Exclude order month</td><td>11</td><td>82.16%</td><td>1.40</td></tr>
+          <tr><td>Exclude order hour</td><td>11</td><td>81.56%</td><td>0.38</td></tr>
+          <tr><td>Combined feature exclusions</td><td>7</td><td>81.28%</td><td>0.97</td></tr>
+          <tr><td>Exclude Days for shipment (scheduled)</td><td>11</td><td>80.65%</td><td>1.56</td></tr>
+          <tr><td>Exclude Shipping Mode</td><td>11</td><td>79.83%</td><td>0.78</td></tr>
+        </table>
+        <h4>Full-Training Feature Confirmation Results</h4>
+        <table>
+          <tr><th>Configuration</th><th>Features</th><th>Mean CV Average Precision</th><th>Fold SD (Percentage Points)</th></tr>
+          <tr><td>Exclude Department Name</td><td>11</td><td>83.75%</td><td>0.30</td></tr>
+          <tr><td>Baseline + order timing</td><td>12</td><td>83.50%</td><td>0.29</td></tr>
+          <tr><td>Combined feature exclusions</td><td>7</td><td>78.47%</td><td>2.38</td></tr>
+        </table>
+        <h4>Full-Training Hyperparameter Tuning Results</h4>
+        <table>
+          <tr><th>Neighbors</th><th>Weights</th><th>Mean CV Average Precision</th><th>Fold SD (Percentage Points)</th></tr>
+          <tr><td>31</td><td>Distance</td><td>83.75%</td><td>0.30</td></tr>
+          <tr><td>61</td><td>Distance</td><td>83.69%</td><td>0.33</td></tr>
+          <tr><td>101</td><td>Uniform</td><td>83.50%</td><td>0.14</td></tr>
+          <tr><td>61</td><td>Uniform</td><td>83.50%</td><td>0.08</td></tr>
+          <tr><td>101</td><td>Distance</td><td>83.46%</td><td>0.48</td></tr>
+          <tr><td>31</td><td>Uniform</td><td>83.24%</td><td>0.15</td></tr>
+          <tr><td>15</td><td>Distance</td><td>83.15%</td><td>0.32</td></tr>
+          <tr><td>15</td><td>Uniform</td><td>82.19%</td><td>0.23</td></tr>
+        </table>
+        <h4>Order-Time KNN Validation Confusion Matrix</h4>
+        <div class="model-visualizations">
+            <img src="assets/knn-validation-confusion-matrix.png" alt="KNN validation confusion matrix: 8769 true negatives, 3344 false positives, 5581 false negatives, and 10517 true positives">
+        </div>
+        <p>
+            The model correctly classified 8,769 on-time records and 10,517 late records.
+            It incorrectly flagged 3,344 on-time records as late and missed 5,581 late
+            records. This reflects the remaining tradeoff between useful warnings and
+            missed late shipments at the fixed threshold of 0.5.
+        </p>
+        <h4>Validation Precision-Recall Curve</h4>
+        <div class="model-visualizations">
+            <img src="assets/knn-validation-precision-recall.png" alt="KNN validation precision-recall curve with average precision 0.8097 and late-label prevalence 0.5706">
+        </div>
+        <p>
+            KNN achieved 80.97% validation average precision, above the late-label prevalence
+            baseline of 57.06%. This indicates useful ranking information beyond the
+            majority-class reference, although its average precision remains below the
+            earlier KNN and Random Forest validation results.
+        </p>
+        <h4>Held-out Test Confusion Matrix and Precision-Recall Curve</h4>
+        <div class="model-visualizations">
+            <img src="assets/knn-test-confusion-matrix.png" alt="KNN held-out test confusion matrix: 3838 true negatives, 1460 false positives, 2383 false negatives, and 4698 true positives">
+            <img src="assets/knn-test-precision-recall.png" alt="KNN held-out test precision-recall curve with average precision 0.8244">
+        </div>
+        <p>
+            The frozen KNN configuration was refitted on training plus validation before
+            this single final test evaluation. It correctly classified 3,838 on-time
+            records and 4,698 late records, incorrectly flagged 1,460 on-time records,
+            and missed 2,383 late records. Test average precision was 82.44%.
+        </p>
         <h4>Metrics</h4>
+        <p>
+            Validation metrics refer to the 28,211-record order-time validation partition.
+            The separate test table reports the final model on 12,379 held-out test records.
+            Neither feature selection nor hyperparameter tuning used the test scores.
+        </p>
+        <table>
+          <tr><th>Metric</th><th>Order-Time KNN (Validation)</th></tr>
+          <tr><td>Accuracy</td><td>68.36%</td></tr>
+          <tr><td>Balanced Accuracy</td><td>68.86%</td></tr>
+          <tr><td>Precision (Late Class)</td><td>75.87%</td></tr>
+          <tr><td>Average Precision</td><td>80.97%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>65.33%</td></tr>
+          <tr><td>F1 Score (Late Class)</td><td>70.21%</td></tr>
+          <tr><td>ROC-AUC</td><td>0.7428</td></tr>
+        </table>
+        <h4>Test Performance</h4>
+        <table>
+          <tr><th>Metric</th><th>Order-Time KNN (Held-out Test)</th></tr>
+          <tr><td>Accuracy</td><td>68.96%</td></tr>
+          <tr><td>Balanced Accuracy</td><td>69.39%</td></tr>
+          <tr><td>Precision (Late Class)</td><td>76.29%</td></tr>
+          <tr><td>Average Precision</td><td>82.44%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>66.35%</td></tr>
+          <tr><td>F1 Score (Late Class)</td><td>70.97%</td></tr>
+          <tr><td>ROC-AUC</td><td>0.7461</td></tr>
+        </table>
+        <h4>Validation Confusion Matrix</h4>
+        <table>
+          <tr><th>Actual/Predicted</th><th>Predicted On-Time</th><th>Predicted Late</th></tr>
+          <tr><td>Actual On-Time</td><td>8,769</td><td>3,344</td></tr>
+          <tr><td>Actual Late</td><td>5,581</td><td>10,517</td></tr>
+        </table>
+        <h4>Test Confusion Matrix</h4>
+        <table>
+          <tr><th>Actual/Predicted</th><th>Predicted On-Time</th><th>Predicted Late</th></tr>
+          <tr><td>Actual On-Time</td><td>3,838</td><td>1,460</td></tr>
+          <tr><td>Actual Late</td><td>2,383</td><td>4,698</td></tr>
+        </table>
+        <p>
+            Test accuracy of 68.96% and average precision of 82.44% were close to, and
+            slightly higher than, the earlier validation scores of 68.36% and 80.97%.
+            This comparison is descriptive: the final model was fitted on more records,
+            and validation and test cover different chronological periods. It does not
+            isolate the effect of adding training data or establish performance on all
+            future shipments.
+        </p>
         <h4>Why Did the Model Perform Well or Poorly?</h4>
-        
+        <p>
+            KNN can capture similarities among order-time records without fitting a tree
+            ensemble or assuming a linear decision boundary. Scaling numerical predictors
+            prevents large-valued fields from dominating distances, while distance
+            weighting gives closer records more influence over each prediction.
+        </p>
+        <p>
+            However, distance-based similarity can become less useful when many categorical
+            fields are one-hot encoded or when several predictors describe overlapping
+            information. Removing one redundant descriptor may help, but removing several
+            descriptors can also discard useful distinctions. Our combined-exclusion
+            experiment demonstrated that more exclusions did not necessarily improve performance.
+        </p>
+        <p>
+            The new configuration's accuracy increased slightly relative to the earlier
+            KNN, but its average precision fell from 83.26% to 80.97%. This mixed outcome
+            shows that a configuration selected on training cross-validation may not rank
+            future late records better. Temporal variation and changes in neighborhood
+            structure may contribute, but the experiments do not identify a single cause.
+            The earlier configuration therefore retains the stronger validation result
+            on the primary average-precision metric.
+        </p>
+        <p>
+            KNN's final refit took approximately 0.24 seconds, while predicting
+            the validation records took approximately 76.45 seconds in our
+            execution environment. Its low fitting time does not imply low prediction
+            cost because it retains training examples and searches for neighbors during
+            inference. These timings are hardware-dependent. Probability calibration was
+            not evaluated. The final held-out test results are reported separately above.
+        </p>
+        <p>
+            The experiment record is <code>knn_experiments_order_20261113T213936Z</code>. The saved
+            results include the feature comparisons, fold scores, selected parameters,
+            validation predictions, and reproducibility checks. Nineteen focused tests
+            passed, and the reported validation metrics were independently reproduced
+            from the saved predictions.
+        </p>
 
+        <p>
+            The final test record is <code>knn_final_test_order_20261113T225113Z</code>.
+            Its saved artifacts include the frozen configuration, final-fit record count,
+            all seven test metrics, test predictions, and test figures. The test metrics
+            were independently reproduced from the saved predictions.
+        </p>
+
+        <h4>Download KNN Experiment Results</h4>
+        <p>
+            Complete numerical comparison files, including the other recorded metrics,
+            are available below. Cross-validation, validation, and held-out test results
+            are provided as separate files.
+        </p>
+        <ul>
+            <li><a href="assets/knn-feature-group-results.csv" download>Feature-group screening results (CSV)</a></li>
+            <li><a href="assets/knn-feature-exclusion-results.csv" download>Feature-exclusion screening results (CSV)</a></li>
+            <li><a href="assets/knn-full-training-confirmation-results.csv" download>Full-training confirmation results (CSV)</a></li>
+            <li><a href="assets/knn-hyperparameter-results.csv" download>Full-training hyperparameter results (CSV)</a></li>
+            <li><a href="assets/knn-validation-results.csv" download>Validation results (CSV)</a></li>
+            <li><a href="assets/knn-test-results.csv" download>Held-out test results (CSV)</a></li>
+        </ul>
 
         <h3>Logistic Regression</h3>
         <h4>Visualizations</h4>
@@ -1033,51 +1367,59 @@
               71.88%
             </td>
             <td></td>
-            <td></td>
+            <td>68.96%</td>
           </tr>
           <tr>
             <td>Balanced Accuracy</td>
             <td>73.08%</td>
             <td></td>
-            <td></td>
+            <td>69.39%</td>
           </tr>
 
           <tr>
             <td>Precision (Late Class)</td>
             <td>82.30%</td>
             <td></td>
-            <td></td>
+            <td>76.29%</td>
           </tr>
 
           <tr>
             <td>Average Precision</td>
             <td>85.96%</td>
             <td></td>
-            <td></td>
+            <td>82.44%</td>
           </tr>
 
           <tr>
             <td>Recall (Late Class)</td>
             <td>64.76%</td>
             <td></td>
-            <td></td>
+            <td>66.35%</td>
           </tr>
 
           <tr>
             <td>F1 Score (Late Class)</td>
             <td>72.49%</td>
             <td></td>
-            <td></td>
+            <td>70.97%</td>
           </tr>
 
           <tr>
             <td>ROC-AUC</td>
             <td>0.7877</td>
             <td></td>
-            <td></td>
+            <td>0.7461</td>
           </tr>
 
         </table>
+        <p>
+            Random Forest and KNN are evaluated on the same 12,379 held-out test records.
+            Each final pipeline was refitted on training plus validation after its
+            configuration was selected. KNN uses 31 distance-weighted neighbors and
+            excludes Department Name. Its validation results are reported separately above.
+            Logistic Regression test results have not been added to this table.
+        </p>
+
         <p>
             The metrics chart compares the performance of the implemented 
             supervised learning models using accuracy, balanced accuracy, 
