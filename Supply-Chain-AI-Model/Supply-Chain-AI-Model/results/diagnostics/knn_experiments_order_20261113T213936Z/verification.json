@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "run_id": "knn_experiments_order_20261113T213936Z",
+  "checks": [
+    "All recorded model/preprocessing/runner source hashes match the delivered source",
+    "All seven validation metrics independently reproduced from saved probabilities and labels",
+    "Validation row IDs, order IDs, labels, fixed threshold, and probability bounds verified; no test predictions",
+    "Validation records and labels match both the November 9 KNN and latest saved Random Forest validation run",
+    "Every screening fold samples whole orders only, respects its chronological partition, and excludes test rows",
+    "Every screening/confirmation/tuning table mean and fold standard deviation independently reproduced",
+    "All referenced artifacts exist and the serialized model reloads and reproduces 20 predictions"
+  ],
+  "independently_recomputed_validation_metrics": {
+    "accuracy": 0.6836340434582255,
+    "balanced_accuracy": 0.6886219674451879,
+    "precision": 0.7587475651107424,
+    "recall": 0.6533109703068705,
+    "f1": 0.7020928602423312,
+    "roc_auc": 0.7428460731269549,
+    "average_precision": 0.8097237676354357
+  }
+}
