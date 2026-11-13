@@ -536,9 +536,32 @@
             such as location, shipping mode, and order information.
         </p>
         <h4>Results</h4>
+        <p>
+          By altering what features we used to determine the clusters in K-means,
+          we were able to identify that the scheduled shipping time had a major
+          association with late shippings, namely that clusters with lower average
+          scheduled shipping days were associated with higher ratios of late
+          deliveries.
+        </p>
         <h4>Analysis</h4>
+        <p>
+          The experiments we conducted showed that the features we utilized and
+          the maximum number of clusters we allowed for influenced cluster quality,
+          allowing for more distinct groups. However, the groups themselves devolved into
+          finer combinations of different transaction features. By observing the
+          attributes of the clusters, the common factor between clusters with high rates
+          of late deliveries was that they had a lower scheduled shipping time.
+        </p>
         <h4>Comparison</h4>
-
+        <p>
+          In comparison to the other models we used, K-Means allows us to explore
+          associations in our data. Unlike the supervised algorithms (KNN, Random Forest, and 
+          Logistic Regression), the unsupervised K-Means groups our data points into clusters
+          which we can then study to discover various associations in our dataset's features.
+          After clustering, we can observe the rates of late deliveries and inspect how the
+          average of clusters of higher late deliveries differs from other clusters and
+          make interpretations and associations based on such.
+        </p>
         <h3>K-Nearest Neighbors (KNN)</h3>
         <h4>Why KNN was chosen</h4>
         <p>
@@ -565,7 +588,7 @@
         <h4>Comparison</h4>
 
 
-        <h3>Term Frequency-Inverse Document Frequency (TF-IDF) and Natural Language Processing (NLP)</h3>
+        <!-- <h3>Term Frequency-Inverse Document Frequency (TF-IDF) and Natural Language Processing (NLP)</h3>
         <h4>Why TF-IDF was chosen</h4>
         <p>
             TF-IDF was selected as a method for converting text into numerical features that can be used by machine learning algorithms.
@@ -576,7 +599,7 @@
         </p>
         <h4>Results</h4>
         <h4>Analysis</h4>
-        <h4>Comparison</h4>
+        <h4>Comparison</h4> -->
 
 
         <h3>Principal Component Analysis (PCA)</h3>
@@ -685,8 +708,8 @@
         </p>
         <h4>Order-Time Random Forest Confusion Matrix</h4>
         <div class="model-visualizations">
-          <img src="assets/random-forest-validation-confusion-matrix.png" alt="Random Forest validation confusion matrix">
-          <img src="assets/random-forest-test-confusion-matrix.png" alt="Random Forest test confusion matrix">
+          <img src="../Supply-Chain-AI-Model/results/figures/baselines/random_forest_20261112T031651Z_cm.png" alt="Random Forest validation confusion matrix">
+          <img src="../Supply-Chain-AI-Model/results/figures/baselines/random_forest_20261112T031651Z_test_cm.png" alt="Random Forest test confusion matrix">
         </div>
 
         <p>
@@ -696,8 +719,8 @@
 
         <h4>Precision-Recall Curve</h4>
         <div class="model-visualizations">
-            <img src="assets/random-forest-validation-precision-recall.png" alt="Random Forest validation precision-recall">
-            <img src="assets/random-forest-test-precision-recall.png" alt="Random Forest test precision-recall">
+            <img src="../Supply-Chain-AI-Model/results/figures/baselines/random_forest_20261112T031651Z_validation_precision_recall.png" alt="Random Forest validation precision-recall">
+            <img src="../Supply-Chain-AI-Model/results/figures/baselines/random_forest_20261112T031651Z_test_precision_recall.png" alt="Random Forest test precision-recall">
         </div>
         <p>
             A precision-recall curve will illustrate the tradeoff between precision and recall at different classification thresholds. Average precision of 85.90% provides a summary measure of the curve's performance.
@@ -707,7 +730,7 @@
         </p>
         <h4>Train, Validation, and Test Class Distribution</h4>
         <div class="model-visualizations">
-            <img src="assets/order-time-class-balance.png" alt="Order-time class distribution across training, validation, and test splits">
+            <img src="../Supply-Chain-AI-Model/results/figures/data/class_balanceorder_time_split.png" alt="Data Split">
         </div>
         <p>
             A class-balance visualization compares the proportion of late and on-time shipments across the chronological training, validation, and test splits.
@@ -869,11 +892,119 @@
             with access to more information may achieve better accuracy, but that does not 
             necessarily make it more useful for early-decision-making.
         </p>
+
         <h3>K-MEANS</h3>
+
         <h4>Visualizations</h4>
+
+        <h4> Elbow Curve and Silhouette Scores </h4>
+        <div class="model-visualizations">
+            <img src="../Supply-Chain-AI-Model/results/figures/data/kmeans_32_elbow_curve.png" alt="Elbow Curve and Silhouette Scores">
+        </div>
+        <p>
+            A visualization of our K-Means, using the features of scheduled days for shipment, quantity, and product price.
+        </p>
+
+        <h4> Cluster Profiles and Late Shipment Share (Scheduled Shipping Days + Quantity + Product Price, k=6)</h4>
+        <div class="model-visualizations">
+            <img src="../Supply-Chain-AI-Model/results/figures/data/kmeans_6_cluster_profile.png" alt="Cluster Profiles">
+        </div>
+        <p>
+            A visualization of the 6 clusters and their cluster profiles, showing their mean scheduled shipping days, quantity, and product price.
+        </p>
+        <div class="model-visualizations">
+            <img src="../Supply-Chain-AI-Model/results/figures/data/kmeans_6_cluster_is_late.png" alt="Late Shipment Share">
+        </div>
+        <p>
+            A visualization of the 6 clusters and their ratio of late and on-time deliveries.
+        </p>
+
+        <h4> Cluster Profiles and Late Shipment Share (Scheduled Shipping Days + Quantity, k=8)</h4>
+        <div class="model-visualizations">
+            <img src="../Supply-Chain-AI-Model/results/figures/data/kmeans_8_cluster_profile.png" alt="Cluster Profiles">
+        </div>
+        <p>
+            A visualization of the 8 clusters and their cluster profiles, showing their mean scheduled shipping days and item quantity.
+        </p>
+        <div class="model-visualizations">
+            <img src="../Supply-Chain-AI-Model/results/figures/data/kmeans_8_cluster_is_late.png" alt="Late Shipment Share">
+        </div>
+        <p>
+            A visualization of the 8 clusters and their ratio of late and on-time deliveries.
+        </p>
+
+        <h4>Scheduled Shipping Days + Quantity + Product Price with k=32</h4>
+        <p>
+          Due to the high number of clusters, the visualization of this is rather unreadable.
+          Thus, for clarity's sake, we will be omitting this visualization as the earlier k=6 separates
+          the data set cleanly with the same features without nearly as much clutter. 
+
+        </p>
         <h4>Metrics</h4>
+        <table>
+          <tr>
+            <th>Metric</th>
+            <th>Shipping Days + Quantity (k=8)</th>
+            <th>Shipping Days + Quantity + Product Price (k=6)</th>
+            <th>Shipping Days + Quantity + Product Price (k=32)</th>
+          </tr>
+          <tr>
+            <td>Training Silhouette</td>
+            <td>0.7496</td>
+            <td>0.5495</td>
+            <td >0.8398</td>
+          </tr>
+          <tr>
+            <td>Validation Silhouette</td>
+            <td>0.7761</td>
+            <td>0.5624</td>
+            <td>0.8298</td>
+          </tr>
+          <tr>
+            <td>Validation Calinski-Harabasz</td>
+            <td>9363.65</td>
+            <td>3850.22</td>
+            <td>13315.75</td>
+          </tr>
+          <tr>
+            <td>Validation Davies-Bouldin</td>
+            <td>0.6242</td>
+            <td>0.6606</td>
+            <td>0.4063</td>
+          </tr>
+          <tr>
+            <td>Mean Stability ARI</td>
+            <td>0.9534</td>
+            <td>1.0000</td>
+            <td>0.9802</td>
+          </tr>
+        </table>
+
         <h4>Why Did the Model Perform Well or Poorly?</h4>
-        
+        <p>
+          Overall, K-Means allowed us to split the DataCo dataset into
+          distinct clusters, especially when scheduled shipping time was
+          incorporated into the selected features, achieving a silhouette
+          score of 0.7761 with two selected features (scheduled shipping time
+          and order quantity) and 0.8298 with three selected features (scheduled
+          shipping time, quantity, and product price). Furthermore, the stable
+          ARI score (>0.95 for our selected experiments) shows the clusters were
+          reproducible.
+        </p>
+        <p>
+          However, better scores were not necessarily indicative of better
+          interpretability. With k=32, the individual clusters became more granular
+          at the cost of our ability to interpret and compare clusters. In contrast,
+          the k=6 and k=8 clusters were more interpretable, and associations could
+          be easily made between the rate of late deliveries and their clusters'
+          attributes.
+        </p>
+        <p>
+          Across our experiments, the scheduled shipping time had a strong association
+          with higher rates of late deliveries. Overall, K-Means proved useful in 
+          determining associations between features and late-delivery rates and performed
+          well.
+        </p>
 
         <h3>KNN</h3>
         <h4>Visualizations</h4>
@@ -1078,7 +1209,10 @@
 
           <tr>
             <td>Trix Sunga</td>
-            <td>Research/Literature Review, Proposal Writup</td>
+            <td>
+              Research/Literature Review, Proposal Writup, 
+              Data Preprocessing, Midpoint Writeup, K-Means
+            </td>
           </tr>
 
           <tr>
