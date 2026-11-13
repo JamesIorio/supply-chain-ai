@@ -24,9 +24,9 @@ All feature selection and parameter selection used training rows only. The proto
 2. **Feature exclusions:** on the winning screened feature group, remove each predictor individually. Also test a combined exclusion of features whose individual removal improves sampled CV average precision by more than 0.001. This combination is evaluated explicitly; individual gains are not assumed to add together.
 3. **Full-data confirmation:** compare the baseline, winning feature group, best single exclusion, and combined exclusion after removing duplicates. All rows of the original three expanding training folds are used: training sizes 33,020, 65,979, and 98,968, with forward fold evaluation sizes 32,959, 32,989, and 33,207. Select features by highest mean full-training CV average precision.
 4. **Hyperparameter tuning:** for the selected feature list, compare 15, 31, 61, and 101 neighbors with uniform and distance weighting on the same full training folds. Distance is Euclidean. Exact nearest-neighbor queries are reused between the two weighting rules; the results are checked against scikit-learn on dense and sparse inputs, including exact-distance ties. A query is performed separately for each neighbor count, so truncating a larger neighbor pool does not alter tie handling. Full-fold 31-neighbor results are reused from confirmation.
-5. **Forward validation:** refit the selected configuration on all 132,175 training rows and evaluate it on the 28,211 saved validation rows at the fixed rule `score >= 0.5`. The test partition is not fitted, predicted, scored, or used to choose anything.
+5. **Forward validation:** refit the selected configuration on all 132,175 training rows and evaluate it on the 28,211 saved validation rows at the fixed rule `score >= 0.5`. The selection workflow does not fit, predict, score, or choose anything from test rows. A separate final evaluation is now recorded below.
 
-Average precision is the primary selection metric. Exact feature-score ties favor fewer features and then the configuration name. Exact parameter-score ties favor fewer neighbors and then weight name. Fold standard deviations are descriptive variation, not confidence intervals. The staged sample screening and greedy feature selection are bounded searches, not proof of a global optimum. Repeated selection on these training folds is exploratory, and validation was already used in the November 9 project run; only the reserved test set can provide the later final evaluation.
+Average precision is the primary selection metric. Exact feature-score ties favor fewer features and then the configuration name. Exact parameter-score ties favor fewer neighbors and then weight name. Fold standard deviations are descriptive variation, not confidence intervals. The staged sample screening and greedy feature selection are bounded searches, not proof of a global optimum. Repeated selection on these training folds is exploratory, and validation was already used in the November 9 project run; the separately frozen test evaluation below provides the final score for the selected configuration.
 
 ## Feature-group comparison — sampled training-only CV
 
@@ -104,7 +104,7 @@ Selected parameters: **31 neighbors, distance weights**, with mean training-CV A
 
 The selected KNN obtains **68.36% accuracy**, **75.87% precision**, **65.33% recall**, and **0.8097 average precision**. The previous November 9 KNN had 68.09% accuracy and 0.8326 AP on identical validation source rows and labels. The new AP change is -0.0229; accuracy changes by +0.27 percentage points. The selected neighbor count and weighting match the earlier run, but the feature configurations differ in several columns; this comparison does not isolate the effect of dropping department alone. The CV-selected candidate does not improve the primary validation metric, so these experiments do not justify replacing the earlier KNN configuration on average-precision grounds. The small accuracy gain and AP loss show why the full metric table matters. Repeated-CV selection, temporal variation, or sensitivity of neighborhood geometry may contribute, but these experiments do not identify a single cause.
 
-For context, the team's latest saved RF validation has 72.28% accuracy and 0.8590 AP on the same validation examples, using its own selected destination features and parameters. Its separately reported test score is not compared against KNN validation. KNN has no new test score in this contribution.
+For context, the team's latest saved RF validation has 72.28% accuracy and 0.8590 AP on the same validation examples, using its own selected destination features and parameters. Its separately reported test score is not compared against KNN validation. The separate final KNN test evaluation is recorded below; its test scores are not mixed into this validation comparison.
 
 The final refit takes 0.24 seconds and validation prediction 76.45 seconds in this environment. Two fold queries can execute concurrently. Fold query timing is shared by the two weighting rows and should not be summed twice. Timings depend on hardware and concurrency.
 
@@ -128,7 +128,7 @@ Excluded fields are `Department Name, dispatch_day_of_week, dispatch_month, orde
 
 We completed DataCo-only KNN feature-group comparisons, individual feature exclusions, full-training confirmation, and neighbor/weight tuning using chronological, order-grouped training folds. The basic order-time predictors performed better in the screening stage than the larger feature-group combinations, and full-data confirmation supported removing department information. Dropping several individually redundant descriptors together reduced performance, showing that exclusion effects interact.
 
-The selected model uses 31 neighbors with distance weighting over 11 predictors. It achieved 68.36% accuracy, 75.87% precision, 65.33% recall, and 0.8097 average precision on 28,211 forward validation records. Its results should be interpreted as prediction of DataCo's constructed lateness label. The staged search is not exhaustive, probability calibration was not evaluated, and final test evaluation remains separate.
+The selected model uses 31 neighbors with distance weighting over 11 predictors. It achieved 68.36% accuracy, 75.87% precision, 65.33% recall, and 0.8097 average precision on 28,211 forward validation records. Its results should be interpreted as prediction of DataCo's constructed lateness label. The staged search is not exhaustive, probability calibration was not evaluated, and the separate final held-out test evaluation is reported below.
 
 ## Reproduce and inspect
 
@@ -148,4 +148,30 @@ python -m src.pipelines.run_knn_experiments --resume results/diagnostics/knn_exp
 
 The runner rejects resumes with changed source/data/protocol fingerprints. The supplied artifact directory includes all group/exclusion/confirmation/tuning tables, per-fold metrics, screening source rows, fold boundaries, and the frozen protocol. Standard validation metrics, five-column predictions, and JSON manifests use the existing results folders. Figures show group/exclusion/confirmation comparisons, tuning, the confusion matrix, and precision-recall curve.
 
-Nineteen focused tests pass. Independent verification checks all seven validation metrics, sampled order grouping, chronology and source IDs, summary means/standard deviations, exact source hashes, artifact presence, and reload predictions. See `verification.json` and `tests.txt` in the run's diagnostic directory. The model is provided separately under `trained_models/` for local use; it need not be committed. This contribution does not publish or edit the website or a shared document; the analysis above is ready for that next step.
+Nineteen focused tests pass. Independent verification checks all seven validation metrics, sampled order grouping, chronology and source IDs, summary means/standard deviations, exact source hashes, artifact presence, and reload predictions. See `verification.json` and `tests.txt` in the run's diagnostic directory. The model is provided separately under `trained_models/` for local use; it need not be committed. The original experiment-run package did not edit the website or shared document. The separate final-test update now includes the full website HTML and figures; publication and the shared-document update remain manual steps.
+
+## Final held-out test evaluation
+
+At the user's request, the selected 11-feature configuration was frozen before accessing test outcomes: 31 neighbors, distance weighting, Euclidean distance, and threshold 0.5. A fresh pipeline, including preprocessing, was refitted on train plus validation (160,386 records), matching the existing Random Forest final-test procedure. It was evaluated once on all 12,379 reserved test records. No feature, parameter, or threshold changes were made from the test scores.
+
+| Metric | Earlier validation | Final test |
+| --- | --- | --- |
+| Accuracy | 68.36% | 68.96% |
+| Balanced Accuracy | 68.86% | 69.39% |
+| Precision (Late Class) | 75.87% | 76.29% |
+| Average Precision | 80.97% | 82.44% |
+| Recall (Late Class) | 65.33% | 66.35% |
+| F1 Score (Late Class) | 70.21% | 70.97% |
+| ROC-AUC | 0.7428 | 0.7461 |
+
+Test confusion matrix: true negatives 3,838; false positives 1,460; false negatives 2,383; true positives 4,698. The test records and labels match the team's saved Random Forest test evaluation. Random Forest's test accuracy (71.88%) and AP (85.96%) remain higher than KNN's; KNN has slightly higher recall (66.35% vs 64.76%) and lower precision (76.29% vs 82.30%). These are final run-specific results, not a basis for further test-driven tuning.
+
+Validation and test scores come from different chronological periods and different fitting sizes (train-only versus train-plus-validation). Their difference cannot be attributed solely to generalization or solely to additional training data. The original selection manifests remain unchanged to preserve their historical record.
+
+Final test run: `knn_final_test_order_20261113T225113Z`. Reproduce the fixed evaluation from the model-project root:
+
+```bash
+python -m src.pipelines.evaluate_knn_test --selection-manifest results/manifests/knn_experiments_order_20261113T213936Z.json
+```
+
+The separate final-test manifest records the selection-manifest hash, feature list, parameters, threshold, final-fit/test sizes, test metrics, and artifacts. `verification.json` independently checks all seven metrics, source/label alignment, matching RF test examples, frozen settings, and model reload predictions. MLflow was not used.
