@@ -1,0 +1,2 @@
+run_id,experiment,model,prediction_time,split_column,threshold,test_rows,accuracy,balanced_accuracy,precision,recall,f1,roc_auc,average_precision
+knn_final_test_order_20261113T225113Z,dc_ord_knn_final,knn,order,order_time_split,0.5,12379,0.6895548913482511,0.6939449616312221,0.762910035725885,0.6634656122016664,0.7097212780421482,0.7460566984986167,0.8244406861568684
