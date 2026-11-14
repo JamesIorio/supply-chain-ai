@@ -171,7 +171,7 @@
             not be available at order placement or would be probabilistic and thus less accurate.
         </p>
         <p>
-            The initial order-time Random Forest model achieved a validation accuracy of 72.28% 
+            The initial order-time Random Forest model achieved a validation accuracy of 72.28%
             which is substantially lower than the dispatch-time model but provides a more realistic 
             baseline for early delay prediction.
         </p>
@@ -585,7 +585,7 @@
         </p>
         <h4>Results</h4>
         <p>
-            The DataCo-only KNN experiments were updated on November 13, 2026. We compared
+            We compared
             nine feature-group configurations and then removed each feature individually
             from the best screened configuration. These initial comparisons used fixed,
             reproducible samples of whole orders within three chronological training folds.
@@ -711,8 +711,40 @@
             combination of its input features.
         </p>
         <h4>Results</h4>
+        <p>
+          Logistic Regression was trained on the order time task using the chronological order time split. It used scikit-learn defaults: L2 regularization with C = 1.0, max iterations = 2000, and standardized numeric features. There was no hyperparameter tuning done. We ran feature group selection and feature exclusion on the best set. The final feature set is baseline + order timing + destination + transactions with validation average precision 0.844519 against 0.839373 for the baseline.
+        </p>
+        <p>
+          The table below lists every Logistic Regression configuration we tested in the order they were run with validation metrics at the fixed threshold of 0.5. The first group of rows adds one feature group to the baseline and then combines groups. The later rows remove individual features from the final feature set like baseline + order timing + destination + transactions. These comparisons used the validation split only and the test split was not used. 
+        </p>
+        <style>.lr-exp{font-size:12px;border-collapse:collapse;}.lr-exp th,.lr-exp td{padding:3px 6px;}</style>
+        <div style="overflow-x:auto;">
+        <table class="lr-exp">
+          <tr><th>Run</th><th>Feature Groups</th><th>Excluded</th><th>Acc.</th><th>Bal. Acc.</th><th>Prec.</th><th>Recall</th><th>F1</th><th>ROC-AUC</th><th>Avg. Prec.</th></tr>
+          <tr><td>baseline</td><td>baseline, order timing</td><td>none</td><td>0.7089</td><td>0.7318</td><td>0.8773</td><td>0.5695</td><td>0.6907</td><td>0.7512</td><td>0.8394</td></tr>
+          <tr><td>baseline + destination</td><td>baseline, order timing, destination</td><td>none</td><td>0.6998</td><td>0.7089</td><td>0.7908</td><td>0.6444</td><td>0.7102</td><td>0.7648</td><td>0.8443</td></tr>
+          <tr><td>baseline + customer_profile</td><td>baseline, order timing, customer_profile</td><td>none</td><td>0.6964</td><td>0.7134</td><td>0.8258</td><td>0.5929</td><td>0.6903</td><td>0.7425</td><td>0.8341</td></tr>
+          <tr><td>baseline + transactions</td><td>baseline, order timing, transactions</td><td>none</td><td>0.7087</td><td>0.7315</td><td>0.8765</td><td>0.5698</td><td>0.6906</td><td>0.7514</td><td>0.8395</td></tr>
+          <tr><td>baseline + type</td><td>baseline, order timing, type</td><td>none</td><td>0.7088</td><td>0.7319</td><td>0.8782</td><td>0.5686</td><td>0.6903</td><td>0.7515</td><td>0.8396</td></tr>
+          <tr><td>baseline + destination + transactions</td><td>baseline, order timing, destination, transactions</td><td>none</td><td>0.7005</td><td>0.7097</td><td>0.7916</td><td>0.6450</td><td>0.7108</td><td>0.7651</td><td>0.8445</td></tr>
+          <tr><td>baseline + destination + type</td><td>baseline, order timing, destination, type</td><td>none</td><td>0.7010</td><td>0.7103</td><td>0.7927</td><td>0.6445</td><td>0.7110</td><td>0.7649</td><td>0.8444</td></tr>
+          <tr><td>exclude scheduled shipping days</td><td>baseline, order timing, destination, transactions</td><td>scheduled shipping days</td><td>0.7006</td><td>0.7097</td><td>0.7913</td><td>0.6455</td><td>0.7110</td><td>0.7650</td><td>0.8444</td></tr>
+          <tr><td>exclude order city</td><td>baseline, order timing, destination, transactions</td><td>order city</td><td>0.7047</td><td>0.7224</td><td>0.8392</td><td>0.5967</td><td>0.6975</td><td>0.7550</td><td>0.8402</td></tr>
+          <tr><td>exclude order region and market</td><td>baseline, order timing, destination, transactions</td><td>order region, market</td><td>0.7005</td><td>0.7095</td><td>0.7909</td><td>0.6460</td><td>0.7112</td><td>0.7652</td><td>0.8445</td></tr>
+          <tr><td>exclude department name</td><td>baseline, order timing, destination, transactions</td><td>department name</td><td>0.7006</td><td>0.7098</td><td>0.7919</td><td>0.6447</td><td>0.7108</td><td>0.7651</td><td>0.8444</td></tr>
+          <tr><td>exclude category name</td><td>baseline, order timing, destination, transactions</td><td>category name</td><td>0.7009</td><td>0.7099</td><td>0.7913</td><td>0.6464</td><td>0.7115</td><td>0.7651</td><td>0.8445</td></tr>
+          <tr><td>exclude order state</td><td>baseline, order timing, destination, transactions</td><td>order state</td><td>0.7009</td><td>0.7101</td><td>0.7924</td><td>0.6447</td><td>0.7109</td><td>0.7656</td><td>0.8447</td></tr>
+          <tr><td>baseline + destination + transactions + type</td><td>baseline, order timing, destination, transactions, type</td><td>none</td><td>0.7001</td><td>0.7095</td><td>0.7923</td><td>0.6430</td><td>0.7099</td><td>0.7650</td><td>0.8444</td></tr>
+        </table>
+        </div>
         <h4>Analysis</h4>
+        <p>
+          Destination was the only group that improved performance with +0.004961 average precision and +0.013662 AUC. The customer profile reduced the average precision though. Transactions and type added nothing beyond destination. Removing the order city lowered average precision by 0.0043; however, the removal of scheduled shipping days or order region and market changed average precision by less than 0.0001. This means the model does not depend on scheduled day assumptions. Destination shifted the model toward recall from 0.570 to 0.645 at the cost of precision from 0.877 to 0.791. Performance is limited by the linear decision boundary which cannot capture interactions between location, product/timing, and by the order time setup. We also tested excluding Department Name, Category Name and Order State individually, and adding the type group to the final set. None changed validation average precision by more than 0.0002 so these features add little for Logistic Regression and the final feature set is unchanged.
+        </p>
         <h4>Comparison</h4>
+        <p>
+          On the held out test split, Random Forest performs best (average precision 85.96%, ROC-AUC 0.7877), followed by Logistic Regression (84.39%, 0.7647) and KNN (82.44%, 0.7461). Logistic Regression is simple and fast to train. KNN fits quickly but is slow at prediction because it searches for neighbors for every row.
+        </p>
 
 
         <!-- <h3>Term Frequency-Inverse Document Frequency (TF-IDF) and Natural Language Processing (NLP)</h3>
@@ -729,7 +761,7 @@
         <h4>Comparison</h4> -->
 
 
-        <h3>Principal Component Analysis (PCA)</h3>
+        <!-- <h3>Principal Component Analysis (PCA)</h3>
         <h4>Why PCA was chosen</h4>
         <p>
             PCA was selected as a dimensionality reduction technique. It transforms the 
@@ -742,7 +774,7 @@
         </p>
         <h4>Results</h4>
         <h4>Analysis</h4>
-        <h4>Comparison</h4>
+        <h4>Comparison</h4> -->
 
 
 
@@ -783,8 +815,6 @@
             Using outputs of models as inputs to another model. We plan to experiment with model stacking to see if 
             results from models can be learned by another model to improve predictive performance.
         </p>
-
-
 
         <h2>4. Results and Discussion</h2>
         <h3>Initial Goals and Expectations</h3>
@@ -1361,9 +1391,60 @@
 
         <h3>Logistic Regression</h3>
         <h4>Visualizations</h4>
+        <h4>Order Time Logistic Regression Confusion Matrix</h4>
+        <div class="model-visualizations">
+          <img src="assets/logistic-regression-validation-confusion-matrix.png" alt="Logistic Regression validation confusion matrix">
+          <img src="assets/logistic-regression-test-confusion-matrix.png" alt="Logistic Regression test confusion matrix">
+        </div>
+
+        <p>The confusion matrices show how many on time and late orders the model classified correctly and incorrectly based on the validation and test splits. On the test split, Logistic Regression correctly identified 3,917 on time orders and 4,692 late orders. However, it incorrectly identified 1,381 on time orders as late and missed 2,389 late orders.</p>
+        <h4>Precision-Recall Curve</h4>
+        <div class="model-visualizations">
+          <img src="assets/logistic-regression-precision-recall.png" alt="Logistic Regression precision-recall">
+        </div>
+
+        <p>The curve shows the tradeoff between precision and recall at different classification thresholds. Both the validation and test curves are plotted together. The dotted line represents the late class prevalence at about 57% of orders. This is what a model that always predicts late would achieve. An average precision of 0.84 is well above that baseline. The validation and test curves are close to each other meaning the model generalizes to later orders. Precision falls as recall rises so catching more late orders means accepting more false alarms.</p>
         <h4>Metrics</h4>
+        <h4>Validation Performance</h4>
+        <table>
+          <tr><th>Metric</th><th>Order-Time Logistic Regression</th></tr>
+          <tr><td>Accuracy</td><td>70.05%</td></tr>
+          <tr><td>Balanced Accuracy</td><td>70.97%</td></tr>
+          <tr><td>Precision (Late Class)</td><td>79.16%</td></tr>
+          <tr><td>Average Precision</td><td>84.45%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>64.50%</td></tr>
+          <tr><td>F1 Score (Late Class)</td><td>71.08%</td></tr>
+          <tr><td>ROC-AUC</td><td>0.7651</td></tr>
+        </table>
+        <h4>Test Performance</h4>
+        <table>
+          <tr><th>Metric</th><th>Order-Time Logistic Regression</th></tr>
+          <tr><td>Accuracy</td><td>69.55%</td></tr>
+          <tr><td>Balanced Accuracy</td><td>70.10%</td></tr>
+          <tr><td>Precision (Late Class)</td><td>77.26%</td></tr>
+          <tr><td>Average Precision</td><td>84.39%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>66.26%</td></tr>
+          <tr><td>F1 Score (Late Class)</td><td>71.34%</td></tr>
+          <tr><td>ROC-AUC</td><td>0.7647</td></tr>
+        </table>
+
+        <h4>Validation Confusion Matrix</h4>
+        <table>
+          <tr><th>Actual/Predicted</th><th>Predicted On-Time</th><th>Predicted Late</th></tr>
+          <tr><td>Actual On-Time</td><td>9,379</td><td>2,734</td></tr>
+          <tr><td>Actual Late</td><td>5,714</td><td>10,384</td></tr>
+        </table>
+        <h4>Test Confusion Matrix</h4>
+        <table>
+          <tr><th>Actual/Predicted</th><th>Predicted On-Time</th><th>Predicted Late</th></tr>
+          <tr><td>Actual On-Time</td><td>3,917</td><td>1,381</td></tr>
+          <tr><td>Actual Late</td><td>2,389</td><td>4,692</td></tr>
+        </table>
+
         <h4>Why Did the Model Perform Well or Poorly?</h4>
-        
+        <p>
+          Logistic Regression reached 69.55% test accuracy and 84.39% average precision which is short of the 92.2% goal. Validation and test results are close. A linear decision boundary cannot capture interactions between destination, product, and timing. The order time setup removes the dispatch information that made the earlier model score 98.7%. Destination features trade precision for recall so the model catches more late orders but raises more false alarms. It still misses 2,389 late orders on the test.
+        </p>
         <h3>Test Metrics Model Comparison</h3>
 
         <table>
@@ -1378,48 +1459,50 @@
             <td>
               71.88%
             </td>
-            <td></td>
+            <td>
+              69.55%
+            </td>
             <td>68.96%</td>
           </tr>
           <tr>
             <td>Balanced Accuracy</td>
             <td>73.08%</td>
-            <td></td>
+            <td>70.10%</td>
             <td>69.39%</td>
           </tr>
 
           <tr>
             <td>Precision (Late Class)</td>
             <td>82.30%</td>
-            <td></td>
+            <td>77.26%</td>
             <td>76.29%</td>
           </tr>
 
           <tr>
             <td>Average Precision</td>
             <td>85.96%</td>
-            <td></td>
+            <td>84.39%</td>
             <td>82.44%</td>
           </tr>
 
           <tr>
             <td>Recall (Late Class)</td>
             <td>64.76%</td>
-            <td></td>
+            <td>66.26%</td>
             <td>66.35%</td>
           </tr>
 
           <tr>
             <td>F1 Score (Late Class)</td>
             <td>72.49%</td>
-            <td></td>
+            <td>71.34%</td>
             <td>70.97%</td>
           </tr>
 
           <tr>
             <td>ROC-AUC</td>
             <td>0.7877</td>
-            <td></td>
+            <td>0.7647</td>
             <td>0.7461</td>
           </tr>
 
@@ -1429,7 +1512,8 @@
             Each final pipeline was refitted on training plus validation after its
             configuration was selected. KNN uses 31 distance-weighted neighbors and
             excludes Department Name. Its validation results are reported separately above.
-            Logistic Regression test results have not been added to this table.
+            Logistic Regression uses the baseline, order timing, destination and transactions
+            features, and was fit on the training split only for its test evaluation.
         </p>
 
         <p>
@@ -1470,7 +1554,9 @@
                 Potentially build a dashboard with our best model to allow users to enter their actual information 
                 to get late delivery warnings.
             </li>
-
+            <li>
+                Evaluate PCA as a dimensionality reduction step with the current base models to determine if dimensionality reduction makes a difference in the metrics.
+            </li>
         </ol>
 
         <h2>5. References</h2>
@@ -1558,7 +1644,7 @@
 
           <tr>
             <td>Alex Salontai</td>
-            <td>Research/Literature Review, Proposal Writup</td>
+            <td>Research/Literature Review, Proposal Writup, PCA Pipeline, Logistic Regression Experiments</td>
           </tr>
 
           <tr>
