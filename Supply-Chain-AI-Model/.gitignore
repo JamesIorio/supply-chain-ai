@@ -53,3 +53,4 @@ dist/
 /mlartifacts/
 
 !/data/raw/DataCo/DescriptionDataCoSupplyChain.csv
+/results/dashboard_models/

@@ -1,0 +1,23 @@
+{
+  "model_name": "random_forest",
+  "target": "is_late",
+  "prediction_time": "order",
+  "threshold": 0.5,
+  "positive_class": 1,
+  "selected_features": [
+    "Days for shipment (scheduled)",
+    "Shipping Mode",
+    "Category Name",
+    "Department Name",
+    "Order Item Quantity",
+    "Order Item Product Price",
+    "Order Country",
+    "Order Region",
+    "Market",
+    "order_month",
+    "order_day_of_week",
+    "order_hour",
+    "Order State",
+    "Order City"
+  ]
+}
