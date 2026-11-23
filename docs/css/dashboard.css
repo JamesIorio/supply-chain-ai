@@ -1,0 +1,264 @@
+:root {
+    color-scheme: dark;
+    --background: #071415;
+    --panel: rgba(15, 37, 39, .92);
+    --border: rgba(119, 205, 190, .23);
+    --text: #e8f4f2;
+    --muted: #9ab2b0;
+    --teal: #18d6b1;
+    --red: #ff827c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font: 15px/1.5 system-ui, sans-serif;
+    background: radial-gradient(ellipse at 85% 20%, #104640 0, transparent 35%),
+    radial-gradient(ellipse at 5% 90%, #123a38 0, transparent 40%),
+    var(--background);
+}
+
+.layout {
+    width: min(1200px, 100%);
+    min-height: 100vh;
+    margin: auto;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 28px;
+}
+
+aside, .card {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--panel);
+    box-shadow: 0 16px 48px #0004;
+    backdrop-filter: blur(14px);
+}
+
+aside {
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.brand {
+    color: var(--teal);
+    font-weight: 750;
+    font-size: 18px;
+}
+
+aside nav {
+    display: grid;
+    gap: 8px;
+}
+
+aside nav a {
+    color: var(--muted);
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+aside nav a.active {
+    color: var(--text);
+    background: #117e6d55;
+}
+
+.tagline {
+    margin-top: auto;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+main {
+    min-width: 0;
+}
+
+header {
+    margin: 10px 0 22px;
+}
+
+.eyebrow {
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: 12px;
+}
+
+h1 { 
+    margin: 5px 0;
+    font-size: clamp(27px, 4vw, 40px);
+}
+
+h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+
+p {
+    color: var(--muted);
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, .85fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.card {
+    padding: 22px;
+}
+
+.card-heading {
+    margin-bottom: 18px;
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+label {
+    display: grid;
+    gap: 6px;
+    color: #c6d9d7;
+    font-size: 13px;
+}
+
+input, select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    background: #0c2022;
+    font: inherit;
+}
+
+input:focus, select:focus {
+    outline: 2px solid var(--teal);
+    outline-offset: 1px;
+}
+
+button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 13px 16px;
+    border: 0;
+    border-radius: 11px;
+    background: linear-gradient(100deg, #13a883, #20e1b5);
+    font: inherit;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.result {
+    min-height: 300px;
+}
+
+.result-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+}
+
+.badge {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #ffffff12;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.score {
+    --score: 0%;
+    width: 154px;
+    aspect-ratio: 1;
+    margin: 26px auto 16px;
+    padding: 10px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(var(--teal) var(--score), #294342 var(--score));
+}
+
+.score-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    background: #102526;
+}
+
+.score-value {
+    font-size: 32px;
+    font-weight: 750;
+}
+
+.score-caption, .fine-print {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.prediction {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.prediction.late, .error {
+    color: var(--red);
+}
+
+.prediction.ontime {
+    color: var(--teal);
+}
+
+.insight {
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    color: var(--muted);
+}
+
+.fine-print {
+    margin-top: 16px;
+}
+
+.notice {
+    margin-top: 14px;
+    font-size: 13px;
+}
+
+@media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; padding: 16px; }
+      aside { padding: 14px; }
+      aside nav { grid-template-columns: repeat(3, 1fr); }
+      .tagline { display: none; }
+      .columns { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .fields { grid-template-columns: 1fr; }
+      .card { padding: 17px; }
+    }
+

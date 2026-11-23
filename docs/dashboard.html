@@ -1,21 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <title>Supply Chain AI Dashboard</title>
-        <link rel="stylesheet" href="css/style.css">
-    </head>
+    <title>Supply Chain AI Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
 
-    <body>
+  <body>
 
-        <nav>
+    <nav>
             <div class="nav-container">
 
                 <a class="logo" href="index.html">
-                    <img src="assets/supply-chain-ai.svg" alt="Supply Chain AI"/>
+                    <img src="assets/supply-chain-ai.svg" alt="Supply Chain AI">
                 </a>
 
                 <div class="nav-links">
@@ -28,18 +29,153 @@
 
             </div>
         </nav>
+    <div class="layout">
+      <aside>
+        <div class="brand">Supply Chain AI</div>
+        <nav aria-label="Dashboard navigation">
+          <a class="active" href="#shipment-details">Predict shipment</a>
+          <a href="#shipment-details">Shipment details</a>
+          <a href="#prediction-result">Prediction result</a>
+        </nav>
+        <div class="tagline">Data-informed shipment planning.</div>
+      </aside>
+      <main>
+        <header>
+          <div class="eyebrow">Late-delivery model</div>
+          <h1>Shipment prediction</h1>
+          <p>Enter order details</p>
+        </header>
 
-        <main>
-            <section class="page-header">
-                <p class="eyebrow">CS 4641 Fall 2026 Team 51</p>
-                <h2>Dashboard</h2>
-                <h3>Please check back later.</h3>
-            </section>
-        </main>
+        <div class="columns">
+          <section class="card" id="shipment-details">
+            <div class="card-heading">
+              <h2>Shipment details</h2>
+              <p>Enter information</p>
+            </div>
+            <form id="prediction-form">
+              <div class="fields">
+                <label>
+                  Scheduled shipping days
+                  <input
+                    name="scheduled_shipping_days"
+                    type="number"
+                    min="1"
+                    step="1"
+                    required
+                  />
+                </label>
+                <label>
+                  Shipping mode
+                  <select name="shipping_mode" required>
+                    <option value="">Select mode</option>
+                    <option>Standard Class</option>
+                    <option>First Class</option>
+                    <option>Second Class</option>
+                    <option>Same Day</option>
+                  </select>
+                </label>
 
-        <footer>
-            <p>CS 4641 Team 51 Supply Chain AI</p>
-        </footer>
+                <label>
+                  Product category
+                  <input name="category_name" required />
+                </label>
 
-    </body>
+                <label>
+                  Department
+                  <input name="department_name" required />
+                </label>
+
+                <label>
+                  Item quantity
+                  <input
+                    name="quantity"
+                    type="number"
+                    min="1"
+                    step="1"
+                    required
+                  />
+                </label>
+
+                <label>
+                  Product price
+                  <input
+                    name="product_price"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    required
+                  />
+                </label>
+
+                <label>
+                  Order country
+                  <input name="order_country" required />
+                </label>
+
+                <label>
+                  Order region
+                  <input name="order_region" required />
+                </label>
+                <label>
+                  Market
+                  <input name="market" required />
+                </label>
+
+                <label>
+                  Order date and time
+                  <input name="order_datetime" type="datetime-local" required />
+                </label>
+
+                <label>
+                  Order state
+                  <input name="order_state" required />
+                </label>
+
+                <label>
+                  Order city
+                  <input name="order_city" required />
+                </label>
+              </div>
+
+              <button id="submit-button" type="submit">Run Prediction</button>
+              <div
+                id="form-message"
+                class="notice"
+                role="status"
+                aria-live="polite"
+              ></div>
+            </form>
+          </section>
+
+          <section
+            class="card result"
+            id="prediction-result"
+            aria-live="polite"
+          >
+            <div class="result-top">
+              <h2>Prediction result</h2>
+              <span class="badge">Prediction</span>
+            </div>
+            <div class="score" id="score-ring" style="--score: 0%">
+              <div class="score-inner">
+                <div class="score-value" id="probability">-</div>
+                <div class="score-caption">Late-label probability</div>
+              </div>
+            </div>
+
+            <div class="prediction" id="prediction-label">
+              Enter shipment details
+            </div>
+            <p class="insight" id="insight">
+              The model's prediction will appear here.
+            </p>
+            <p class="fine-print">
+              This prediction is an estimate and can make mistakes.
+            </p>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="dashboard.js" defer></script>
+  </body>
 </html>

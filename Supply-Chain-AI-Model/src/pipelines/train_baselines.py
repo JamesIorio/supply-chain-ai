@@ -5,6 +5,7 @@ import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+import joblib
 
 import mlflow
 
@@ -503,6 +504,28 @@ def main() -> None:
                     "scipy.sparse._csr.csr_matrix",
                 ],
             )
+
+            dashboard_model_dir = (
+                RESULTS_DIR
+                / "dashboard_models"
+                / f"{experiment_name}_{model_name}_{timestamp}"
+            )
+            dashboard_model_dir.mkdir(parents=True, exist_ok=True)
+            joblib.dump(model, dashboard_model_dir / "model.joblib")
+
+            dashboard_model_info = {
+                "model_name": model_name,
+                "target": "is_late",
+                "prediction_time": args.prediction_time,
+                "threshold": args.threshold,
+                "positive_class": 1,
+                "selected_features": selected_features,
+            }
+            (dashboard_model_dir / "model_info.json").write_text(
+                json.dumps(dashboard_model_info, indent=2),
+                encoding="utf-8",
+            )
+            print(f"Saved dashboard model: {dashboard_model_dir}")
 
             predictions = validation_df[
                 ["source_row_id", "order_id"]
