@@ -189,6 +189,7 @@ button:disabled {
 
 .score {
     --score: 0%;
+    --score-color: hsl(120 78% 50%);
     width: 154px;
     aspect-ratio: 1;
     margin: 26px auto 16px;
@@ -196,7 +197,7 @@ button:disabled {
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: conic-gradient(var(--teal) var(--score), #294342 var(--score));
+    background: conic-gradient(var(--score-color) var(--score), #294342 var(--score));
 }
 
 .score-inner {
@@ -429,6 +430,161 @@ body.dashboard-page .layout > main {
     body.dashboard-page > nav .nav-links a {
         text-align: center;
         white-space: normal;
+    }
+}
+
+/* Restore readable foreground colors over the dark dashboard panels. */
+body.dashboard-page .card h2 {
+    color: var(--text);
+}
+
+body.dashboard-page .card p,
+body.dashboard-page .card .score-caption,
+body.dashboard-page .card .fine-print,
+body.dashboard-page .card .insight {
+    color: var(--muted);
+}
+
+body.dashboard-page input::placeholder {
+    color: #a9bfbd;
+    opacity: 1;
+}
+
+body.dashboard-page select option {
+    color: var(--text);
+    background: #0c2022;
+}
+
+body.dashboard-page button {
+    color: #03221e;
+}
+
+.risk-scale {
+    width: min(240px, 90%);
+    margin: -2px auto 20px;
+}
+
+.risk-gradient {
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2dcc77 0%, #f0cf43 50%, #f15b55 100%);
+}
+
+.risk-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.history {
+    margin-top: 18px;
+}
+
+.history-heading,
+.history-item-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.history-heading {
+    margin-bottom: 16px;
+}
+
+.history-heading p,
+.history-item p {
+    margin: 6px 0 0;
+}
+
+body.dashboard-page button.clear-history {
+    width: auto;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+body.dashboard-page button.clear-history:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.history-list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.history-item {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(7, 20, 21, 0.48);
+}
+
+.history-item-heading time {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: right;
+}
+
+.history-outcome.late {
+    color: var(--red);
+}
+
+.history-outcome.ontime {
+    color: #55df91;
+}
+
+.history-item details {
+    margin-top: 10px;
+}
+
+.history-item summary {
+    color: var(--teal);
+    cursor: pointer;
+}
+
+.history-details {
+    display: grid;
+    grid-template-columns: minmax(130px, 0.4fr) minmax(0, 1fr);
+    gap: 5px 12px;
+    margin: 10px 0 0;
+    font-size: 13px;
+}
+
+.history-details dt {
+    color: var(--muted);
+}
+
+.history-details dd {
+    min-width: 0;
+    margin: 0;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.notice.success {
+    color: #55df91;
+}
+
+@media (max-width: 550px) {
+    .history-heading,
+    .history-item-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .history-item-heading time {
+        text-align: left;
     }
 }
 

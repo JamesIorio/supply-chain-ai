@@ -1,6 +1,120 @@
 const form = document.querySelector("#prediction-form");
 const button = document.querySelector("#submit-button");
 const message = document.querySelector("#form-message");
+const historyList = document.querySelector("#history-list");
+const historyEmpty = document.querySelector("#history-empty");
+const clearHistoryButton = document.querySelector("#clear-history-button");
+const HISTORY_STORAGE_KEY = "supply-chain-ai-dashboard-predictions-v1";
+const MAX_SAVED_PREDICTIONS = 25;
+
+const detailLabels = {
+  scheduled_shipping_days: "Scheduled shipping days",
+  shipping_mode: "Shipping mode",
+  category_name: "Product category",
+  department_name: "Department",
+  quantity: "Item quantity",
+  product_price: "Product price",
+  order_country: "Order country",
+  order_region: "Order region",
+  market: "Market",
+  order_datetime: "Order date and time",
+  order_state: "Order state",
+  order_city: "Order city"
+};
+
+function readSavedPredictions() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
+function renderHistory() {
+  const predictions = readSavedPredictions();
+  historyList.replaceChildren();
+  historyEmpty.hidden = predictions.length > 0;
+
+  for (const prediction of predictions) {
+    const item = document.createElement("li");
+    item.className = "history-item";
+
+    const heading = document.createElement("div");
+    heading.className = "history-item-heading";
+
+    const outcome = document.createElement("strong");
+    outcome.className = prediction.predicted_is_late
+      ? "history-outcome late"
+      : "history-outcome ontime";
+    outcome.textContent = prediction.predicted_is_late
+      ? `Likely late (${(prediction.late_probability * 100).toFixed(1)}%)`
+      : `Likely on time (${(prediction.late_probability * 100).toFixed(1)}%)`;
+
+    const savedAt = document.createElement("time");
+    savedAt.dateTime = prediction.created_at;
+    savedAt.textContent = new Intl.DateTimeFormat(undefined, {
+      dateStyle: "medium",
+      timeStyle: "short"
+    }).format(new Date(prediction.created_at));
+    heading.append(outcome, savedAt);
+
+    const detailsSummary = document.createElement("p");
+    const order = prediction.features;
+    detailsSummary.textContent = [
+      order.shipping_mode,
+      order.category_name,
+      `${order.quantity} item${order.quantity === 1 ? "" : "s"}`,
+      `${order.order_city}, ${order.order_state}`
+    ].join(" · ");
+
+    const details = document.createElement("details");
+    const detailsToggle = document.createElement("summary");
+    detailsToggle.textContent = "View order details";
+    const definitionList = document.createElement("dl");
+    definitionList.className = "history-details";
+
+    for (const [key, label] of Object.entries(detailLabels)) {
+      const term = document.createElement("dt");
+      term.textContent = label;
+      const value = document.createElement("dd");
+      value.textContent = String(order[key]);
+      definitionList.append(term, value);
+    }
+
+    details.append(detailsToggle, definitionList);
+    item.append(heading, detailsSummary, details);
+    historyList.append(item);
+  }
+}
+
+function savePrediction(features, predictedIsLate, lateProbability) {
+  const predictions = readSavedPredictions();
+  predictions.unshift({
+    created_at: new Date().toISOString(),
+    features,
+    predicted_is_late: predictedIsLate,
+    late_probability: lateProbability
+  });
+  localStorage.setItem(
+    HISTORY_STORAGE_KEY,
+    JSON.stringify(predictions.slice(0, MAX_SAVED_PREDICTIONS))
+  );
+}
+
+clearHistoryButton.addEventListener("click", () => {
+  try {
+    localStorage.removeItem(HISTORY_STORAGE_KEY);
+    renderHistory();
+    message.textContent = "Past predictions cleared from this browser.";
+    message.className = "notice success";
+  } catch {
+    message.textContent = "This browser could not clear the saved history.";
+    message.className = "notice error";
+  }
+});
+
+renderHistory();
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -37,13 +151,20 @@ form.addEventListener("submit", async (event) => {
       throw new Error(result.detail || `Prediction failed (${response.status})`);
     }
 
-    const probability = Number(result.late_probability);
+    const rawProbability = Number(result.late_probability);
+    if (!Number.isFinite(rawProbability)) {
+      throw new Error("The prediction API returned an invalid probability.");
+    }
+    const probability = Math.min(1, Math.max(0, rawProbability));
     const percent = (probability * 100).toFixed(1);
+    const scoreRing = document.querySelector("#score-ring");
+    const colorHue = 120 * (1 - probability);
 
     document.querySelector("#probability").textContent = `${percent}%`;
-    document.querySelector("#score-ring").style.setProperty(
-      "--score",
-      `${probability * 100}%`
+    scoreRing.style.setProperty("--score", `${probability * 100}%`);
+    scoreRing.style.setProperty(
+      "--score-color",
+      `hsl(${colorHue} 78% 50%)`
     );
 
     const predictionLabel = document.querySelector("#prediction-label");
@@ -56,6 +177,17 @@ form.addEventListener("submit", async (event) => {
 
     document.querySelector("#insight").textContent =
       "Prediction based on the shipment details you entered.";
+
+    try {
+      savePrediction(features, result.predicted_is_late, probability);
+      renderHistory();
+      message.textContent = "Prediction saved in this browser.";
+      message.className = "notice success";
+    } catch {
+      message.textContent =
+        "Prediction completed, but this browser could not save it to history.";
+      message.className = "notice error";
+    }
   } catch (error) {
     message.textContent = error.message.includes("Failed to fetch")
       ? "The prediction API could not be reached. Make sure the backend is running."

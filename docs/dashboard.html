@@ -196,6 +196,13 @@
                 <div class="score-caption">Late-label probability</div>
               </div>
             </div>
+            <div class="risk-scale" aria-label="Color scale from lower to higher likelihood of late delivery">
+              <div class="risk-gradient"></div>
+              <div class="risk-labels">
+                <span>Less likely late</span>
+                <span>More likely late</span>
+              </div>
+            </div>
 
             <div class="prediction" id="prediction-label">
               Enter shipment details
@@ -208,6 +215,20 @@
             </p>
           </section>
         </div>
+
+        <section class="card history" id="prediction-history" aria-live="polite">
+          <div class="history-heading">
+            <div>
+              <h2>Past predictions</h2>
+              <p>Saved in this browser on this device.</p>
+            </div>
+            <button class="clear-history" id="clear-history-button" type="button">
+              Clear history
+            </button>
+          </div>
+          <p id="history-empty">No saved predictions yet.</p>
+          <ol class="history-list" id="history-list"></ol>
+        </section>
       </main>
     </div>
     <script src="dashboard.js" defer></script>
