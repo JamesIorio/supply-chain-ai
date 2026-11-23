@@ -61,6 +61,7 @@
                     type="number"
                     min="1"
                     step="1"
+                    placeholder="e.g., 4"
                     required
                   />
                 </label>
@@ -77,12 +78,20 @@
 
                 <label>
                   Product category
-                  <input name="category_name" required />
+                  <input
+                    name="category_name"
+                    placeholder="e.g., Sporting Goods"
+                    required
+                  />
                 </label>
 
                 <label>
                   Department
-                  <input name="department_name" required />
+                  <input
+                    name="department_name"
+                    placeholder="e.g., Fitness"
+                    required
+                  />
                 </label>
 
                 <label>
@@ -92,6 +101,7 @@
                     type="number"
                     min="1"
                     step="1"
+                    placeholder="e.g., 1"
                     required
                   />
                 </label>
@@ -103,22 +113,38 @@
                     type="number"
                     min="0"
                     step="0.01"
+                    placeholder="e.g., 327.75"
                     required
                   />
                 </label>
 
                 <label>
                   Order country
-                  <input name="order_country" required />
+                  <input
+                    name="order_country"
+                    placeholder="e.g., Indonesia"
+                    required
+                  />
                 </label>
 
                 <label>
                   Order region
-                  <input name="order_region" required />
+                  <input
+                    name="order_region"
+                    placeholder="e.g., Southeast Asia"
+                    required
+                  />
                 </label>
                 <label>
                   Market
-                  <input name="market" required />
+                  <select name="market" required>
+                    <option value="">Select market</option>
+                    <option>Africa</option>
+                    <option>Europe</option>
+                    <option>LATAM</option>
+                    <option>Pacific Asia</option>
+                    <option>USCA</option>
+                  </select>
                 </label>
 
                 <label>
@@ -128,12 +154,20 @@
 
                 <label>
                   Order state
-                  <input name="order_state" required />
+                  <input
+                    name="order_state"
+                    placeholder="e.g., Java Occidental"
+                    required
+                  />
                 </label>
 
                 <label>
                   Order city
-                  <input name="order_city" required />
+                  <input
+                    name="order_city"
+                    placeholder="e.g., Bekasi"
+                    required
+                  />
                 </label>
               </div>
 
