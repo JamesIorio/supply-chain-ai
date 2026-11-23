@@ -262,3 +262,173 @@ button:disabled {
       .card { padding: 17px; }
     }
 
+/* Dashboard-only top navigation overrides shared site styles. */
+body.dashboard-page > nav {
+    position: sticky;
+    top: 8px;
+    width: min(1300px, calc(100% - 24px));
+    margin: 8px auto 0;
+    border: 1px solid rgba(119, 205, 190, 0.28);
+    border-radius: 18px;
+    background: rgba(7, 20, 21, 0.94);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+body.dashboard-page > nav .nav-container {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    min-height: 88px;
+    height: auto;
+    padding: 8px 22px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+body.dashboard-page > nav .logo {
+    position: static;
+    flex: 0 0 auto;
+}
+
+body.dashboard-page > nav .logo img {
+    width: 72px;
+}
+
+body.dashboard-page > nav .nav-links {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+}
+
+body.dashboard-page > nav .nav-links a {
+    padding: 8px 0;
+    border: 0;
+    color: var(--teal);
+    background: transparent;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+body.dashboard-page > nav .nav-links a:hover,
+body.dashboard-page > nav .nav-links a.active {
+    color: #8fffe9;
+}
+
+body.dashboard-page > nav .nav-links a.active {
+    font-weight: 700;
+}
+
+body.dashboard-page aside nav {
+    position: static;
+    width: auto;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+body.dashboard-page .layout > main {
+    width: auto;
+    max-width: none;
+    margin: 0;
+}
+
+@media (max-width: 800px) {
+    body.dashboard-page > nav .nav-container {
+        min-height: 0;
+    }
+
+    body.dashboard-page > nav .nav-links {
+        gap: 14px;
+    }
+
+    body.dashboard-page > nav .nav-links a {
+        font-size: 15px;
+    }
+}
+
+@media (min-width: 551px) and (max-width: 980px) {
+    body.dashboard-page > nav .nav-container {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr);
+        align-items: center;
+        gap: 12px;
+    }
+
+    body.dashboard-page > nav .logo {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: center;
+    }
+
+    body.dashboard-page > nav .nav-links {
+        position: static;
+        transform: none;
+        grid-column: 2;
+        grid-row: 1;
+        width: auto;
+        margin: 0;
+        gap: clamp(6px, 1.6vw, 14px);
+    }
+
+    body.dashboard-page > nav .nav-links a {
+        padding: 6px 0;
+        font-size: clamp(12px, 1.8vw, 15px);
+    }
+}
+
+@media (max-width: 550px) {
+    body.dashboard-page > nav .nav-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body.dashboard-page > nav .logo {
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 550px) {
+    body.dashboard-page > nav .nav-container {
+        gap: 8px;
+    }
+
+    body.dashboard-page > nav .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 8px 16px;
+    }
+
+    body.dashboard-page .layout {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    body.dashboard-page > nav .nav-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    body.dashboard-page > nav .nav-links a {
+        text-align: center;
+        white-space: normal;
+    }
+}
+
