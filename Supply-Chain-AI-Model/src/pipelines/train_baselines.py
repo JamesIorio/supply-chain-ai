@@ -139,7 +139,10 @@ def parse_args() -> argparse.Namespace:
         nargs="+",
         choices=sorted(MODEL_BUILDERS),
         default=None,
-        help="Models to run. Defaults to allregistered classifiers",
+        help=(
+            "Models to run. Defaults to the built-in classifiers; "
+            "XGBoost must be requested explicitly."
+        ),
     )
     parser.add_argument(
         "--rf-n-estimators",
