@@ -44,6 +44,7 @@ from src.models.baseline.knn import build_knn_pipeline
 
 from src.models.advanced.xgboost import build_xgboost_pipeline
 from src.models.advanced.catboost import build_catboost_pipeline
+from src.models.advanced.ensemble import build_xgboost_logistic_ensemble
 
 DISPATCH_TIME_FEATURES = {
     "dispatch_month",
@@ -95,10 +96,12 @@ MODEL_BUILDERS = {
     "pca_random_forest": build_pca_random_forest_pipeline,
     "xgboost": build_xgboost_pipeline,
     "catboost": build_catboost_pipeline,
+    "xgboost_logistic_ensemble": build_xgboost_logistic_ensemble,
 }
 
 DEFAULT_MODEL_NAMES = tuple(
-    name for name in MODEL_BUILDERS if name not in {"xgboost", "catboost"}
+    name for name in MODEL_BUILDERS
+    if name not in {"xgboost", "catboost", "xgboost_logistic_ensemble"}
 )
 
 def parse_args() -> argparse.Namespace:
@@ -509,7 +512,7 @@ def main() -> None:
             mlflow.log_metrics(validation_metrics)
             mlflow.log_dict(manifest, "feature_manifest.json")
 
-            if model_name in {"xgboost", "catboost"}:
+            if model_name in {"xgboost", "catboost", "xgboost_logistic_ensemble"}:
 
                 mlflow.sklearn.log_model(
                     model, 

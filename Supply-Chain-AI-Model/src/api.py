@@ -21,6 +21,7 @@ SUPPORTED_DASHBOARD_MODELS = {
     "logistic-regression": "logistic_regression",
     "xgboost": "xgboost",
     "catboost": "catboost",
+    "xgboost-logistic-ensemble": "xgboost_logistic_ensemble",
 }
 
 app = FastAPI(title="Supply Chain AI Dashboard")
