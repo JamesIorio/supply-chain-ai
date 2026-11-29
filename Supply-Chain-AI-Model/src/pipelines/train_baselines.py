@@ -368,6 +368,7 @@ def main() -> None:
         "type": "type",
         "weather": "wx",
         "order_timing": "ot",
+        "engineered": "eng"
     }
     TIME_SLUGS = {"order": "ord", "dispatch": "dsp"}
     group_slugs = ["base", *(GROUP_SLUGS[group] for group in args.add_groups)]

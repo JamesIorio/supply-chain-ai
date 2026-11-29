@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 from datetime import datetime
 from pathlib import Path
@@ -125,6 +126,12 @@ def health() -> dict[str, str]:
 def predict(request: PredictRequest) -> dict[str, object]:
     shipment = request.features
     order_time = shipment.order_datetime
+    month_angle = 2 * math.pi * (order_time.month - 1) / 12
+    shipping_mode = shipment.shipping_mode.strip().casefold()
+    fast_mode = shipping_mode in {"same day", "first class"}
+    shipping_urgency = (
+        fast_mode and shipment.scheduled_shipping_days <= 2
+    )
 
     available_features: dict[str, object] = {
         "Days for shipment (scheduled)": shipment.scheduled_shipping_days,
@@ -133,6 +140,10 @@ def predict(request: PredictRequest) -> dict[str, object]:
         "Department Name": shipment.department_name,
         "Order Item Quantity": shipment.quantity,
         "Order Item Product Price": shipment.product_price,
+        "order_value": shipment.quantity * shipment.product_price,
+        "shipping_urgency": int(shipping_urgency),
+        "order_month_sin": math.sin(month_angle),
+        "order_month_cos": math.cos(month_angle),
         "Order Country": shipment.order_country,
         "Order Region": shipment.order_region,
         "Market": shipment.market,
