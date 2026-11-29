@@ -65,3 +65,10 @@ Use [model_docs/commands.md](model_docs/commands.md) for current commands. Use [
 The November 13 DataCo-only KNN workflow compares feature groups, runs single-feature exclusions, confirms finalists with full-training chronological CV, and tunes neighbor count and weighting. See [the experiment analysis](model_docs/knn_experiments.md) for the protocol, measured results, and exact commands. This workflow does not evaluate the test split.
 
 The selected KNN configuration also has a separate final held-out test evaluation, refitted on training plus validation. See the final-test section of [the KNN analysis](model_docs/knn_experiments.md) and run `python -m src.pipelines.evaluate_knn_test` to reproduce the frozen configuration evaluation.
+
+
+```powershell
+$env:DASHBOARD_MODEL = "xgboost"
+python -m uvicorn src.api:app --reload
+
+```
