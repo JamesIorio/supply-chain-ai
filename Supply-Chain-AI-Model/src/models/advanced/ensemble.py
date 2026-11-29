@@ -11,8 +11,8 @@ from src.models.baseline.logistic_regression import (
 def build_xgboost_logistic_ensemble(
     feature_columns: list[str],
     *,
-    xgboost_weight: float = 0.7,
-    logistic_regression_weight: float = 0.3,
+    xgboost_weight: float = 0.5,
+    logistic_regression_weight: float = 0.5,
 ) -> VotingClassifier:
     """Build a soft-voting ensemble of XGBoost and logistic regression."""
     if xgboost_weight < 0 or logistic_regression_weight < 0:
