@@ -42,6 +42,8 @@ from src.models.baseline.pca import (
 from src.models.baseline.random_forest import build_random_forest_pipeline
 from src.models.baseline.knn import build_knn_pipeline
 
+from src.models.advanced.xgboost import build_xgboost_pipeline
+
 DISPATCH_TIME_FEATURES = {
     "dispatch_month",
     "dispatch_day_of_week",
@@ -90,7 +92,12 @@ MODEL_BUILDERS = {
     "pca_logistic_regression": build_pca_logistic_regression_pipeline,
     "pca_knn": build_pca_knn_pipeline,
     "pca_random_forest": build_pca_random_forest_pipeline,
+    "xgboost": build_xgboost_pipeline,
 }
+
+DEFAULT_MODEL_NAMES = tuple(
+    name for name in MODEL_BUILDERS if name != "xgboost"
+)
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -254,7 +261,7 @@ def main() -> None:
         ).astype(int)
 
     selected_model_names = list(
-        dict.fromkeys(args.models or MODEL_BUILDERS.keys())
+        dict.fromkeys(args.models or DEFAULT_MODEL_NAMES)
     )
     if args.rf_n_estimators is not None:
         if "random_forest" not in selected_model_names:
@@ -495,15 +502,25 @@ def main() -> None:
 
             mlflow.log_metrics(validation_metrics)
             mlflow.log_dict(manifest, "feature_manifest.json")
-            mlflow.sklearn.log_model(
-                model, 
-                name="model",
-                skops_trusted_types=[
-                    "numpy.dtype",
-                    "sklearn.tree._tree.Tree",
-                    "scipy.sparse._csr.csr_matrix",
-                ],
-            )
+
+            if model_name == "xgboost":
+
+                mlflow.sklearn.log_model(
+                    model, 
+                    name="model",
+                    serialization_format="cloudpickle",
+                )
+
+            else:
+                mlflow.sklearn.log_model(
+                    model, 
+                    name="model",
+                    skops_trusted_types=[
+                        "numpy.dtype",
+                        "sklearn.tree._tree.Tree",
+                        "scipy.sparse._csr.csr_matrix",
+                    ],
+                )
 
             dashboard_model_dir = (
                 RESULTS_DIR
