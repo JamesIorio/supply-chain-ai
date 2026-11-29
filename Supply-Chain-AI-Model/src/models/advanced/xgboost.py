@@ -7,7 +7,7 @@ from src.models.baseline.preprocessing import build_preprocessor
 def build_xgboost_pipeline(
         feature_columns: list[str],
         *,
-        n_estimators: int = 400,
+        n_estimators: int = 600,
         max_depth: int = 4,
         learning_rate: float = 0.05,
         min_child_weight: float = 5.0,
@@ -42,3 +42,8 @@ def build_xgboost_pipeline(
             ),
         ]
     )
+
+
+
+
+
