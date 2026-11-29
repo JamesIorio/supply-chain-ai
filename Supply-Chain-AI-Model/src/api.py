@@ -20,6 +20,7 @@ SUPPORTED_DASHBOARD_MODELS = {
     "random-forest": "random_forest",
     "logistic-regression": "logistic_regression",
     "xgboost": "xgboost",
+    "catboost": "catboost",
 }
 
 app = FastAPI(title="Supply Chain AI Dashboard")
@@ -31,6 +32,10 @@ class ShipmentFeatures(BaseModel):
     department_name: str = Field(min_length=1)
     quantity: int = Field(gt=0)
     product_price: float = Field(ge=0)
+    discount_rate: float | None = Field(default=None, ge=0)
+    discount: float | None = Field(default=None, ge=0)
+    order_item_total: float | None = Field(default=None, ge=0)
+    sales: float | None = Field(default=None, ge=0)
     order_country: str = Field(min_length=1)
     order_region: str = Field(min_length=1)
     market: str = Field(min_length=1)
@@ -52,7 +57,7 @@ def find_model_directory() -> Path:
             )
         return model_directory
 
-    configured_model = os.getenv("DASHBOARD_MODEL", "random-forest")
+    configured_model = os.getenv("DASHBOARD_MODEL", "xgboost")
     model_key = configured_model.strip().casefold().replace("_", "-")
     if model_key not in SUPPORTED_DASHBOARD_MODELS:
         supported_models = ", ".join(SUPPORTED_DASHBOARD_MODELS)
@@ -140,6 +145,10 @@ def predict(request: PredictRequest) -> dict[str, object]:
         "Department Name": shipment.department_name,
         "Order Item Quantity": shipment.quantity,
         "Order Item Product Price": shipment.product_price,
+        "Order Item Discount Rate": shipment.discount_rate,
+        "Order Item Discount": shipment.discount,
+        "Order Item Total": shipment.order_item_total,
+        "Sales": shipment.sales,
         "order_value": shipment.quantity * shipment.product_price,
         "shipping_urgency": int(shipping_urgency),
         "order_month_sin": math.sin(month_angle),
@@ -157,15 +166,15 @@ def predict(request: PredictRequest) -> dict[str, object]:
     unsupported_features = [
         feature
         for feature in SELECTED_FEATURES
-        if feature not in available_features
+        if feature not in available_features or available_features[feature] is None
     ]
 
     if unsupported_features:
         raise HTTPException(
             status_code=503,
             detail=(
-                "The loaded model requires features that this form does not "
-                "collect: " + ", ".join(unsupported_features)
+                "The loaded model requires features that are missing from "
+                "this submission: " + ", ".join(unsupported_features)
             ),
         )
 

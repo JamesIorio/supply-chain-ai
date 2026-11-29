@@ -14,6 +14,10 @@ const detailLabels = {
   department_name: "Department",
   quantity: "Item quantity",
   product_price: "Product price",
+  discount_rate: "Discount rate",
+  discount: "Discount amount",
+  order_item_total: "Order item total",
+  sales: "Sales",
   order_country: "Order country",
   order_region: "Order region",
   market: "Market",
@@ -78,7 +82,7 @@ function renderHistory() {
       const term = document.createElement("dt");
       term.textContent = label;
       const value = document.createElement("dd");
-      value.textContent = String(order[key]);
+      value.textContent = String(order[key] ?? "Not provided");
       definitionList.append(term, value);
     }
 
@@ -131,6 +135,10 @@ form.addEventListener("submit", async (event) => {
     department_name: values.department_name.trim(),
     quantity: Number(values.quantity),
     product_price: Number(values.product_price),
+    discount_rate: values.discount_rate === "" ? null : Number(values.discount_rate),
+    discount: values.discount === "" ? null : Number(values.discount),
+    order_item_total: values.order_item_total === "" ? null : Number(values.order_item_total),
+    sales: values.sales === "" ? null : Number(values.sales),
     order_country: values.order_country.trim(),
     order_region: values.order_region.trim(),
     market: values.market.trim(),

@@ -8,12 +8,12 @@ def build_xgboost_pipeline(
         feature_columns: list[str],
         *,
         n_estimators: int = 600,
-        max_depth: int = 4,
-        learning_rate: float = 0.05,
+        max_depth: int = 6,
+        learning_rate: float = 0.08,
         min_child_weight: float = 5.0,
-        subsample: float = 0.8,
+        subsample: float = 0.7,
         colsample_bytree: float = 0.8,
-        reg_lambda: float = 1.0,
+        reg_lambda: float = 0.5,
 ) -> Pipeline:
     """Build an order-time late-delivery classifier with train-fitted preprocessing."""
 
