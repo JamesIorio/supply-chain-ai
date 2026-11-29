@@ -1,45 +1,1670 @@
-<!DOCTYPE html>
+<!doctype html>
 
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <title>Final - Supply Chain AI</title>
-        <link rel="stylesheet" href="css/style.css">
-    </head>
+    <title>Final Report - Supply Chain AI</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
 
-    <body>
+  <body class="glass-site">
+    <nav>
+      <div class="nav-container">
+        <a class="logo" href="index.html">
+          <img src="assets/supply-chain-ai.svg" alt="Supply Chain AI" />
+        </a>
 
-        <nav>
-            <div class="nav-container">
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="proposal.html">Proposal</a>
+          <a href="midpoint.html">Midpoint</a>
+          <a href="final.html">Final Project</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+      </div>
+    </nav>
 
-                <a class="logo" href="index.html">
-                    <img src="assets/supply-chain-ai.svg" alt="Supply Chain AI">
-                </a>
+    <main>
+      <section class="page-header">
+        <p class="eyebrow">CS 4641 Fall 2026 Team 51</p>
+        <h2>Midpoint Report</h2>
+        <h3>Date: November 11, 2026</h3>
+      </section>
 
-                <div class="nav-links">
-                    <a href="index.html">Home</a>
-                    <a href="proposal.html">Proposal</a>
-                    <a href="midpoint.html">Midpoint</a>
-                    <a href="final.html">Final Project</a>
-                    <a href="dashboard.html">Dashboard</a>
-                </div>
+      <section class="proposal-content">
+        <h2>1. Introduction & Background</h2>
+        <p>
+          The supply chain is the backbone of modern economics and disruptions
+          can have ripple effects far beyond a late delivery. Many industry
+          projects follow a sequential process, meaning any disruptions to their
+          supply flow could severely delay project deadlines
+          <a href="proposal.html#ref-4">[4]</a>. These disruptions also cause
+          significant financial losses, with manufacturing companies losing an
+          average of $1.2 million from disruptions in 2023.
+        </p>
+        <p>
+          Therefore, accurate disruption prediction is important for improving
+          decision-making, mitigating losses, and reducing delays. Machine
+          Learning (ML) offers a potential solution by analyzing large data to
+          identify patterns that can predict when disruptions may occur. Recent
+          research has explored ML techniques for supply chain disruption
+          prediction, providing insights into effective models, features, and
+          data sources.
+        </p>
+        <p>
+          Tan et al. <a href="proposal.html#ref-1">[1]</a> study supply chain
+          disruption forecasting using historical supply chain performance data
+          and external factors such as weather, global events, and market
+          fluctuations. They evaluate Random Forest, Gradient Boosting, and
+          Neural Network models while emphasizing the importance of feature
+          engineering. Their study finds that data availability and quality are
+          important limitations. Their Neural Networks achieved 92.1% accuracy,
+          followed by Random Forest at 89.6%. However, they identify
+          computational complexity of neural networks as a limitation for
+          smaller companies thus highlighting the need for a scalable solution.
+          These findings demonstrate the importance of high-quality data,
+          feature engineering, and scalable ML solutions.
+        </p>
+        <p>
+          Wang et al. <a href="proposal.html#ref-2">[2]</a> propose an
+          Interpretable ML framework that combines a feature-attention mechanism
+          with a gradient-boosted decision tree ensemble for early warning of
+          supply chain disruptions. Their dataset includes origin and
+          destination ports, transportation mode, product category, distance,
+          weight, fuel price, geopolitical risk, weather conditions, carrier
+          reliability, lead time, and date-related features. Their
+          Feature-Enhanced Gradient Boosting model achieved 72.8% accuracy with
+          a precision of 0.770, recall of 0.793, F1 score of 0.781, and AUC of
+          0.8213. Their framework also provides feature importance and
+          interpretability while maintaining predictive performance comparable
+          to standard gradient boosting, demonstrating that understanding the
+          factors behind predictions is important alongside predictive
+          performance.
+        </p>
+        <p>
+          Alimohammadi et al. <a href="proposal.html#ref-3">[3]</a> conduct a
+          systematic literature review examining ML methods, influential
+          features, industries, and data sources used for supply chain
+          disruption management. They find that supervised learning can provide
+          strong predictive performance, while unsupervised learning can provide
+          valuable insights when data is limited. They also identify the use of
+          external and unstructured sources, including news articles and social
+          media, with some studies applying Natural Language Processing (NLP)
+          and sentiment analysis. Their findings demonstrate that ML
+          effectiveness depends heavily on the available data and supply chain
+          context.
+        </p>
+        <p>
+          These studies demonstrate the potential of ML for supply chain
+          disruption prediction while highlighting the importance of quality
+          data, external factors, and interpretability. Tan et al. and Wang et
+          al. demonstrate the value of incorporating external information such
+          as weather, while Alimohammadi et al. highlights the potential of
+          unstructured textual data through NLP. These findings support our
+          approach of combining structured supply chain data with external
+          information and textual data.
+        </p>
+        <h2>Datasets</h2>
+        <div class="dataset">
+          <h4>DataCo <a href="proposal.html#ref-5">[5]</a></h4>
+          <p>
+            Primary shipment dataset for late-delivery prediction including:
+            Order/Shipping, dates, location, shipping mode, product category,
+            quantity, price, sales, discounts, profit, late delivery risk.
+          </p>
+        </div>
+        <div class="dataset">
+          <h4>GMRID <a href="proposal.html#ref-7">[7]</a></h4>
+          <p>
+            NLP dataset containing disruption-related: Headlines, incident
+            details, severity, region, timestamp, coordinates, ports, event
+            category.
+          </p>
+        </div>
+        <div class="dataset">
+          <h4>NCEI Global Hourly <a href="proposal.html#ref-8">[8]</a></h4>
+          <p>
+            External weather dataset used to enrich shipment records with time
+            and location-matched environmental conditions.
+          </p>
+        </div>
+        <h2>2. Problem Definition</h2>
+        <p>
+          The problem we set to solve is creating a scalable and reliable
+          solution for predicting supply chain disruptions.
+        </p>
+        <h3>Motivation</h3>
+        <p>
+          Supply chain disruptions can cause significant financial loss or delay
+          projects. While neural networks have demonstrated strong performance
+          for disruption prediction, their computational complexity makes them
+          impractical for many small organizations. Thus, there is a need for an
+          accurate, scalable, and reliable solution.
+        </p>
+        <h3>Changes to Original Approach</h3>
+        <p>
+            Our original approach trained models using features available at dispatch 
+            time. The initial Random Forest Model achieved a validation accuracy of 
+            98.69%.However, this unusually high performance raised concerns that some 
+            of the features might contain information closely related to the eventual 
+            delivery outcome.
+        </p>
+        <p>
+            This led us to reconsider our approach and prediction timeframe. Rather 
+            than predicting delays using information available at dispatch, we shifted 
+            our primary objective to predicting delays using only information available 
+            at order placement.
+        </p>
+        <p>
+            This change makes the problem more challenging but also more useful from an 
+            operational perspective. Businesses could potentially use these predictions 
+            to identify at-risk orders before they are dispatched and take preventative 
+            action or react appropriately.
+        </p>
+        <p>
+            As a result of this change, we also removed the NOAA weather dataset from our 
+            current modeling approach. Weather information is more likely to be useful 
+            closer to dispatch or during transportation, when actual environmental conditions 
+            are known. Using future weather observations would introduce information that would 
+            not be available at order placement or would be probabilistic and thus less accurate.
+        </p>
+        <p>
+            The initial order-time Random Forest model achieved a validation accuracy of 72.28%
+            which is substantially lower than the dispatch-time model but provides a more realistic 
+            baseline for early delay prediction.
+        </p>
+        <p>
+            We also decided not to use the Global Supply Chain Risk and Logistics dataset because 
+            it was originally intended as a backup to our primary DataCo dataset.
+        </p>
+        <h2>3. Methods</h2>
+        <h3>Data Processing</h3>
+        <p>
+            Data preprocessing was performed on the DataCo dataset to prepare it for machine learning 
+            and reduce potential sources of data leakage.
+        </p>
 
-            </div>
-        </nav>
+        <p>The preprocessing steps included:</p>
+        <ul>
+            <li>Removing exact duplicate rows</li>
+            <li>Parsing date and numeric columns into appropriate data types</li>
+            <li>Treating unparseable values as missing and reporting them</li>
+            <li>Excluding canceled shipments</li>
+            <li>Excluding rows without a valid dispatch timestamp</li>
+            <li>Excluding rows missing the information required to construct the target variable</li>
+            <li>
+                Imputing missing feature values within the model pipeline using the median for 
+                numerical features and the most-frequent value for categorical features
+            </li>
+            <li>Applying one-hot encoding to categorical variables</li>
+            <li>Applying numerical scaling for Logistic Regression and KNN models</li>
+        </ul>
+        <p>
+            We also performed feature engineering to extract calendar-based information and calculate the 
+            number of hours between order placement and dispatch. Negative order-to-dispatch intervals were 
+            treated as missing values.
+        </p>
+        <p>
+            To reduce information leakage, we used chronological data splits and ensured that 
+            rows belonging to the same order remained together. Separate order-time and 
+            dispatch-time splits were created to support the comparison between the original and 
+            revised prediction objectives.
+        </p>
+        <p>
+            These preprocessing decisions were made to reduce data leakage, prevent overly 
+            optimistic evaluation results, and ensure that the features used during 
+            training are consistent with the intended prediction timeframe.
+        </p>
 
-        <main>
-            <section class="page-header">
-                <p class="eyebrow">CS 4641 Fall 2026 Team 51</p>
-                <h2>Final Report</h2>
-                <h3>Please check back later.</h3>
-            </section>
-        </main>
+        <h3>Feature Groups</h3>
+        <p>
+            Our experiments use different feature groups to evaluate which types of information 
+            are most useful for predicting shipment delays.
+        </p>
 
-        <footer>
-            <p>CS 4641 Team 51 Supply Chain AI</p>
-        </footer>
+        <div class="dataset">
+          <h4>BASELINE_FEATURES:</h4>
+          <ul>
+            <li>Days for shipment (scheduled): Days of scheduled delivery of the purchased product.</li>
+            <li>Shipping Mode: Standard Class , First Class , Second Class , Same Day</li>
+            <li>Category Name: Description of the product category</li>
+            <li>Department Name: Department name of store</li>
+            <li>Order Item Quantity: Number of products per order</li>
+            <li>Order Item Product Price: Price of products without discount</li>
+            <li>Order Country: Destination country of the order</li>
+            <li>
+                Order Region: Region of the world where the order is delivered: 
+                Southeast Asia, South Asia, Oceania, Eastern Asia, West Asia, 
+                West of USA, US Center, West Africa, Central Africa, North Africa,
+                Western Europe, Northern, Caribbean, South America, East Africa, 
+                Southern Europe, East of USA, Canada, Southern Africa, Central Asia,
+                Europe, Central America, Eastern Europe, South of USA
+            </li>
+            <li>Market: Market to where the order is delivered: Africa, Europe, LATAM, Pacific Asia, USCA</li>
+            <li>order_month:</li>
+            <li>order_day_of_week:</li>
+            <li>dispatch_month:</li>
+            <li>dispatch_day_of_week</li>
+            <li>order_to_dispatch_hours</li>
+          </ul>
+        </div>
 
-    </body>
+        <div class="dataset">
+            <h4>EXPERIMENTAL_FEATURE_GROUPS:</h4>
+            <ul>
+                <li>order_timing:</li>
+                <ul>
+                    <li>order_hour:</li>
+                </ul>
+                <li>destination:</li>
+                <ul>
+                    <li>Order State: State of the region where the order is delivered </li>
+                    <li>Order City: Destination city of the order</li>
+                </ul>
+
+                <li>customer_profile:</li>
+                <ul>
+                    <li>Customer Country: Country where the customer made the purchase</li>
+                    <li>Customer State: State to which the store where the purchase is registered belongs</li>
+                    <li>Customer City: City where the customer made the purchase</li>
+                    <li>Customer Segment: Types of Customers: Consumer , Corporate , Home Office</li>
+                </ul>
+
+                <li>transactions:</li>
+                <ul>
+                    <li>Order Item Discount Rate: Order item discount percentage</li>
+                    <li>Order Item Discount: Order item discount value</li>
+                    <li>Order Item Total: Total amount per order</li>
+                    <li>Sales: Value in sales</li>
+                </ul>
+
+                <li>type:</li>
+                <ul>
+                    <li>Category Id: Product category code</li>
+                    <li>Product Category Id: Product category code</li>
+                </ul>
+
+            </ul>
+        </div>
+        <p>
+           These feature groups allow us to compare model performance as additional 
+           information is introduced. All features used in the order-time experiments 
+           are intended to represent information available when an order is placed. 
+        </p>
+
+        <h3>Important Assumptions and Target Definition:</h3>
+        <p>
+            Several assumptions were made during preprocessing and model development that are listed here.
+        </p>
+        <ul>
+            <li>
+                The order-time model uses the DataCo variable Days for shipment (scheduled). 
+                We assume this scheduled shipping duration is available when an order is placed.
+            </li>
+            <li>
+                The timestamps for order placement and arrival do not explicitly establish 
+                wheather they are recorded in UTC or local time. We assume local time for 
+                our date-based feature-engineering.
+            </li>
+            <li>
+                The target variable is defined using the dataset’s recorded shipping durations.
+            </li>
+        </ul>
+        <p>Specifically, our target is the DataCo-defined late-delivery label:</p>
+        <p>is_late = 1 when Days for shipping (real) > Days for shipment (scheduled).</p>
+        <p>Otherwise, the order is classified as on time.</p>
+        <p>
+            An important distinction is that our model predicts this dataset-defined label, 
+            rather than the initial idea of predicting every possibly type of supply chain disruption.
+        </p>
+
+        <h3>Machine Learning Algorithms Implemented</h3>
+        <h3>Random Forest</h3>
+        <h4>Why Random Forest was chosen</h4>
+        <p>
+            Random Forest was selected because it can capture non-linear relationships and 
+            interactions between features while providing feature importance estimates that 
+            help identify variables associated with shipment delays.
+        </p>
+        <p>
+            It also works well with one-hot encoded categorical variables and does not require 
+            numerical feature scaling. These properties make it a suitable model for our 
+            structured DataCo dataset.
+        </p>
+        <h4>Results</h4>
+        <p>
+            The order-time Random Forest model was trained using baseline, order-timing, 
+            and destination feature groups as these provided the best metrics. Hyperparameter 
+            tuning was performed using five-fold cross-validation. The best tuned model used 
+            85 estimators and a classification threshold of 0.5.
+        </p>
+        <p>
+            The following are results from the order-time Random Forest experiments:
+        </p>
+         <h2>Validation Performance</h2>
+        <table>
+          <tr>
+            <th>Metric</th>
+            <th>Order-Time Random Forest</th>
+          </tr>
+          <tr>
+            <td>Accuracy</td>
+            <td>
+              72.28%
+            </td>
+          </tr>
+          <tr>
+            <td>Balanced Accuracy</td>
+            <td>73.49%</td>
+          </tr>
+
+          <tr>
+            <td>Precision (Late Class)</td>
+            <td>82.80%</td>
+          </tr>
+
+          <tr>
+            <td>Average Precision</td>
+            <td>85.90%</td>
+          </tr>
+
+          <tr>
+            <td>Recall (Late Class)</td>
+            <td>64.90%</td>
+          </tr>
+
+          <tr>
+            <td>F1 Score (Late Class)</td>
+            <td>72.77%</td>
+          </tr>
+
+          <tr>
+            <td>ROC-AUC</td>
+            <td>0.7896</td>
+          </tr>
+
+        </table>
+
+
+         <h2>Test Performance</h2>
+        <table>
+          <tr>
+            <th>Metric</th>
+            <th>Order-Time Random Forest</th>
+          </tr>
+          <tr>
+            <td>Accuracy</td>
+            <td>
+              71.88%
+            </td>
+          </tr>
+          <tr>
+            <td>Balanced Accuracy</td>
+            <td>73.08%</td>
+          </tr>
+
+          <tr>
+            <td>Precision (Late Class)</td>
+            <td>82.30%</td>
+          </tr>
+
+          <tr>
+            <td>Average Precision</td>
+            <td>85.96%</td>
+          </tr>
+
+          <tr>
+            <td>Recall (Late Class)</td>
+            <td>64.76%</td>
+          </tr>
+
+          <tr>
+            <td>F1 Score (Late Class)</td>
+            <td>72.49%</td>
+          </tr>
+
+          <tr>
+            <td>ROC-AUC</td>
+            <td>0.7877</td>
+          </tr>
+
+        </table>
+
+        <p>Metric Key:</p>
+        <ul>
+            <li>Accuracy: Proportion of all predictions that are correct.</li>
+            <li>Balanced Accuracy: Average of recall for the on-time and late classes.</li>
+            <li>Precision (Late Class): The proportion of the orders predicted late that were actually late.</li>
+            <li>Average Precision: Summary of precision across different classification thresholds.</li>
+            <li>Recall (Late Class): The proportion of all actually late orders the model correctly identified.</li>
+            <li>F1 Score: Harmonic mean of late-class precision and recall.</li>
+            <li>ROC-AUC: How well the model ranks late orders above on-time orders across thresholds.</li>
+        </ul>
+
+        <p>
+            The validation and test results are relatively close across all reported metrics. This suggests that 
+            the model generalizes reasonably well to the held-out chronological test data, with no substantial 
+            decline in predictive performance.
+        </p>
+        <h4>Analysis</h4>
+        <p>
+            The order-time Random  Forest model achieved 72.28% validation accuracy and 73.49% balanced accuracy. 
+            The balanced accuracy is particularly useful because it accounts for performance across both classes 
+            rather than allowing the more frequent class to dominate the evaluation.
+        </p>
+
+        <p>
+            For late orders, the model achieved 82.80% precision, meaning that most orders predicted to be 
+            late were actually late. However, its recall was 64.90%, indicating that it identified approximately 
+            two-thirds of the actual late orders. The resulting F1 Score of 72.77% reflects the balance between 
+            precision and recall.
+        </p>
+
+        <p>The validation confusion matrix provides additional insight into these results.</p>
+
+        <table>
+             <th>Actual/Predicted</th>
+            <th>Predicted On-Time</th>
+            <th>Predicted Late</th>
+          </tr>
+          <tr>
+            <td>Actual On-Time</td>
+            <td>9,942</td>
+            <td>2,171</td>
+          </tr>
+          <tr>
+            <td>Actual Late</td>
+            <td>5,650</td>
+            <td>10,448</td>
+          </tr>
+
+        </table>
+
+        <p> Test Confusion Matrix</p>
+
+        <table>
+             <th>Actual/Predicted</th>
+            <th>Predicted On-Time</th>
+            <th>Predicted Late</th>
+          </tr>
+          <tr>
+            <td>Actual On-Time</td>
+            <td>4,312</td>
+            <td>986</td>
+          </tr>
+          <tr>
+            <td>Actual Late</td>
+            <td>2,495</td>
+            <td>4,586</td>
+          </tr>
+
+        </table>
+
+        <p>
+            The model correctly classified 9,942 on-time orders and 10,448 late orders. 
+            However, it also incorrectly classified 2,171 on-time orders as late and 
+            failed to identify 5,650 orders that were actually late.
+        </p>
+
+        <p>
+            This indicates that the model is relatively reliable when it predicts 
+            an order will be late, but it still misses a considerable portion of 
+            actual late orders. Its current classification threshold, therefore, 
+            favors precision over recall.
+        </p>
+
+        <p>
+            Whether this is desirable depends on the intended application. 
+            If incorrectly identifying an order as late creates significant 
+            operational costs, higher precision may be preferred. However, 
+            if missing a potentially delayed shipment is more costly, 
+            increasing recall may be more important.
+        </p>
+
+        <h4>Comparison</h4>
+
+        <p>
+            Compared with Logistic Regression and K-Nearest Neighbors 
+            (KNN) on the same validation set, Random Forest achieved the 
+            highest accuracy (72.36%), balanced accuracy (73.78%), precision 
+            (83.95%), F1 score (72.47%), and average precision (0.8590). Logistic 
+            Regression and KNN had slightly higher recall (64.51% and 64.79%, respectively) 
+            than Random Forest (63.75%), so they identified a slightly larger share of late orders 
+            at the 0.5 threshold. Overall, Random Forest performed best on most measured classification metrics, 
+            while the other models offered a small recall advantage. K-Means is discussed separately 
+            because it is an unsupervised clustering method, not a classifier.
+        </p>
+
+
+        <h3>K-Means</h3>
+        <h4>Why K-Means was chosen</h4>
+        <p>
+            K-Means was selected as an unsupervised learning approach to 
+            identify natural groupings among shipments. Unlike supervised classification, 
+            it does not require labeled examples during training. This allows us to 
+            explore whether shipments naturally form groups based on characteristics 
+            such as location, shipping mode, and order information.
+        </p>
+        <h4>Results</h4>
+        <p>
+          By altering what features we used to determine the clusters in K-means,
+          we were able to identify that the scheduled shipping time had a major
+          association with late shippings, namely that clusters with lower average
+          scheduled shipping days were associated with higher ratios of late
+          deliveries.
+        </p>
+        <h4>Analysis</h4>
+        <p>
+          The experiments we conducted showed that the features we utilized and
+          the maximum number of clusters we allowed for influenced cluster quality,
+          allowing for more distinct groups. However, the groups themselves devolved into
+          finer combinations of different transaction features. By observing the
+          attributes of the clusters, the common factor between clusters with high rates
+          of late deliveries was that they had a lower scheduled shipping time.
+        </p>
+        <h4>Comparison</h4>
+        <p>
+          In comparison to the other models we used, K-Means allows us to explore
+          associations in our data. Unlike the supervised algorithms (KNN, Random Forest, and 
+          Logistic Regression), the unsupervised K-Means groups our data points into clusters
+          which we can then study to discover various associations in our dataset's features.
+          After clustering, we can observe the rates of late deliveries and inspect how the
+          average of clusters of higher late deliveries differs from other clusters and
+          make interpretations and associations based on such.
+        </p>
+        <h3 id="knn-methods">K-Nearest Neighbors (KNN)</h3>
+        <h4>Why KNN was chosen</h4>
+        <p>
+            KNN was selected because it provides a non-parametric approach to classification
+            based on similarities between shipments. It predicts whether a shipment will be
+            late by examining the outcomes of similar shipments in the training data.
+            This provides a useful comparison with Random Forest because KNN relies on
+            distance-based similarity rather than decision trees.
+        </p>
+        <h4>Results</h4>
+        <p>
+            We compared
+            nine feature-group configurations and then removed each feature individually
+            from the best screened configuration. These initial comparisons used fixed,
+            reproducible samples of whole orders within three chronological training folds.
+            Each screening fold used 4,000 training orders and 1,500 forward-evaluation orders.
+            The shortlisted feature sets were then compared using all rows in the training folds.
+        </p>
+        <p>
+            The selected feature set uses the order-time baseline and order-timing features,
+            excluding Department Name. This leaves 11 predictors. The dispatch month,
+            dispatch day of week, and order-to-dispatch interval are excluded because they
+            are unavailable at order placement. Numerical inputs were imputed and scaled,
+            and categorical inputs were imputed and one-hot encoded within each training fold.
+        </p>
+        <p>
+            Hyperparameter tuning compared 15, 31, 61, and 101 neighbors with uniform and
+            distance weighting using three-fold chronological, order-grouped cross-validation
+            on the full training partition. Average precision was the selection metric.
+            The selected model used 31 neighbors, distance weighting, Euclidean distance,
+            and a classification threshold of 0.5. Its mean training cross-validation
+            average precision was 83.75%.
+        </p>
+        <p>
+            The selected pipeline was refitted on 132,175 training records and evaluated on
+            28,211 forward validation records. After freezing this feature set, neighbor count,
+            weighting, and threshold, a fresh pipeline was refitted on all 160,386 training
+            and validation records and evaluated on the 12,379 held-out test records.
+            Validation results below come from the training-only fit; test results come
+            from the final training-plus-validation fit.
+        </p>
+        <table>
+          <tr><th>Metric</th><th>Order-Time KNN (Validation)</th></tr>
+          <tr><td>Accuracy</td><td>68.36%</td></tr>
+          <tr><td>Balanced Accuracy</td><td>68.86%</td></tr>
+          <tr><td>Precision (Late Class)</td><td>75.87%</td></tr>
+          <tr><td>Average Precision</td><td>80.97%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>65.33%</td></tr>
+          <tr><td>F1 Score (Late Class)</td><td>70.21%</td></tr>
+          <tr><td>ROC-AUC</td><td>0.7428</td></tr>
+        </table>
+        <h4>Test Performance</h4>
+        <table>
+          <tr><th>Metric</th><th>Order-Time KNN (Held-out Test)</th></tr>
+          <tr><td>Accuracy</td><td>68.96%</td></tr>
+          <tr><td>Balanced Accuracy</td><td>69.39%</td></tr>
+          <tr><td>Precision (Late Class)</td><td>76.29%</td></tr>
+          <tr><td>Average Precision</td><td>82.44%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>66.35%</td></tr>
+          <tr><td>F1 Score (Late Class)</td><td>70.97%</td></tr>
+          <tr><td>ROC-AUC</td><td>0.7461</td></tr>
+        </table>
+        <p>
+            The final KNN achieved 68.96% test accuracy, 69.39% balanced accuracy,
+            76.29% late-class precision, 66.35% recall, 70.97% F1, and 82.44% average
+            precision. Its ROC-AUC was 0.7461. No features, parameters, or thresholds
+            were changed after inspecting these test results.
+        </p>
+        <h4>Analysis</h4>
+        <p>
+            The selected KNN model achieved 68.36% validation accuracy and 68.86% balanced
+            accuracy. Its late-class precision of 75.87% indicates that most records it
+            flagged as late were actually late. Recall was 65.33%, so it identified roughly
+            two-thirds of the records labeled late while missing about one-third.
+        </p>
+        <p>
+            The basic order-time features performed better in the sampled screening stage
+            than the larger feature-group combinations. Removing Department Name improved
+            mean full-training cross-validation average precision from 83.50% to 83.75%
+            at the same 31-neighbor, distance-weighted setting. However, removing several
+            individually favorable-to-drop features together reduced performance. This shows
+            why feature exclusions need to be evaluated jointly rather than assuming that
+            their individual improvements will add together.
+        </p>
+        <p>
+            The stronger training cross-validation result did not translate into a higher
+            forward validation average precision than our earlier KNN configuration. The
+            staged feature search is not exhaustive, and repeated selection on the same
+            training folds may favor patterns that do not persist in the later period.
+            These results therefore provide evidence about the tested configurations,
+            rather than establishing a globally optimal KNN model.
+        </p>
+        <h4>Comparison</h4>
+        <p>
+            The table below compares validation results on the same 28,211 records. The
+            earlier KNN used destination and transaction features with Sales excluded;
+            the new KNN uses the smaller order-time feature set with Department Name
+            excluded. Both selected 31 neighbors with distance weighting. Random Forest
+            uses its own selected feature set and parameters, so the comparison evaluates
+            complete model configurations rather than isolating one feature change.
+        </p>
+        <table>
+          <tr>
+            <th>Validation Metric</th><th>Earlier KNN</th><th>New KNN</th><th>Random Forest</th>
+          </tr>
+          <tr><td>Accuracy</td><td>68.09%</td><td>68.36%</td><td>72.28%</td></tr>
+          <tr><td>Average Precision</td><td>83.26%</td><td>80.97%</td><td>85.90%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>64.79%</td><td>65.33%</td><td>64.90%</td></tr>
+        </table>
+        <p>
+            The new KNN configuration improved accuracy by approximately 0.27 percentage
+            points, but average precision decreased by approximately 2.29 percentage points.
+            Since average precision was our primary selection metric, these experiments
+            do not establish an improvement over the earlier KNN configuration. Random
+            Forest achieved higher validation accuracy and average precision, while the
+            new KNN identified a slightly larger share of late records at the stated threshold.
+            K-Means remains a separate unsupervised analysis and should be compared using
+            cluster quality and interpretability rather than classifier accuracy.
+        </p>
+
+        <p>
+            On the same held-out test examples, Random Forest achieved 71.88% accuracy
+            and 85.96% average precision, compared with KNN's 68.96% and 82.44%.
+            KNN's recall of 66.35% was slightly higher than Random Forest's 64.76%,
+            but its precision was lower. The models therefore differ in their balance
+            of missed late shipments and unnecessary warnings at the 0.5 threshold.
+        </p>
+
+        <h3>Logistic Regression</h3>
+        <h4>Why Logistic Regression was chosen</h4>
+        <p>
+            Logistic Regression was selected as a simple and interpretable baseline for 
+            predicting whether a shipment will arrive late. It estimates the probability 
+            of an order belonging to the late-delivery class based on a weighted 
+            combination of its input features.
+        </p>
+        <h4>Results</h4>
+        <p>
+          Logistic Regression was trained on the order time task using the chronological order time split. It used scikit-learn defaults: L2 regularization with C = 1.0, max iterations = 2000, and standardized numeric features. There was no hyperparameter tuning done. We ran feature group selection and feature exclusion on the best set. The final feature set is baseline + order timing + destination + transactions with validation average precision 0.844519 against 0.839373 for the baseline.
+        </p>
+        <p>
+          The table below lists every Logistic Regression configuration we tested in the order they were run with validation metrics at the fixed threshold of 0.5. The first group of rows adds one feature group to the baseline and then combines groups. The later rows remove individual features from the final feature set like baseline + order timing + destination + transactions. These comparisons used the validation split only and the test split was not used. 
+        </p>
+        <style>.lr-exp{font-size:12px;border-collapse:collapse;}.lr-exp th,.lr-exp td{padding:3px 6px;}</style>
+        <div style="overflow-x:auto;">
+        <table class="lr-exp">
+          <tr><th>Run</th><th>Feature Groups</th><th>Excluded</th><th>Acc.</th><th>Bal. Acc.</th><th>Prec.</th><th>Recall</th><th>F1</th><th>ROC-AUC</th><th>Avg. Prec.</th></tr>
+          <tr><td>baseline</td><td>baseline, order timing</td><td>none</td><td>0.7089</td><td>0.7318</td><td>0.8773</td><td>0.5695</td><td>0.6907</td><td>0.7512</td><td>0.8394</td></tr>
+          <tr><td>baseline + destination</td><td>baseline, order timing, destination</td><td>none</td><td>0.6998</td><td>0.7089</td><td>0.7908</td><td>0.6444</td><td>0.7102</td><td>0.7648</td><td>0.8443</td></tr>
+          <tr><td>baseline + customer_profile</td><td>baseline, order timing, customer_profile</td><td>none</td><td>0.6964</td><td>0.7134</td><td>0.8258</td><td>0.5929</td><td>0.6903</td><td>0.7425</td><td>0.8341</td></tr>
+          <tr><td>baseline + transactions</td><td>baseline, order timing, transactions</td><td>none</td><td>0.7087</td><td>0.7315</td><td>0.8765</td><td>0.5698</td><td>0.6906</td><td>0.7514</td><td>0.8395</td></tr>
+          <tr><td>baseline + type</td><td>baseline, order timing, type</td><td>none</td><td>0.7088</td><td>0.7319</td><td>0.8782</td><td>0.5686</td><td>0.6903</td><td>0.7515</td><td>0.8396</td></tr>
+          <tr><td>baseline + destination + transactions</td><td>baseline, order timing, destination, transactions</td><td>none</td><td>0.7005</td><td>0.7097</td><td>0.7916</td><td>0.6450</td><td>0.7108</td><td>0.7651</td><td>0.8445</td></tr>
+          <tr><td>baseline + destination + type</td><td>baseline, order timing, destination, type</td><td>none</td><td>0.7010</td><td>0.7103</td><td>0.7927</td><td>0.6445</td><td>0.7110</td><td>0.7649</td><td>0.8444</td></tr>
+          <tr><td>exclude scheduled shipping days</td><td>baseline, order timing, destination, transactions</td><td>scheduled shipping days</td><td>0.7006</td><td>0.7097</td><td>0.7913</td><td>0.6455</td><td>0.7110</td><td>0.7650</td><td>0.8444</td></tr>
+          <tr><td>exclude order city</td><td>baseline, order timing, destination, transactions</td><td>order city</td><td>0.7047</td><td>0.7224</td><td>0.8392</td><td>0.5967</td><td>0.6975</td><td>0.7550</td><td>0.8402</td></tr>
+          <tr><td>exclude order region and market</td><td>baseline, order timing, destination, transactions</td><td>order region, market</td><td>0.7005</td><td>0.7095</td><td>0.7909</td><td>0.6460</td><td>0.7112</td><td>0.7652</td><td>0.8445</td></tr>
+          <tr><td>exclude department name</td><td>baseline, order timing, destination, transactions</td><td>department name</td><td>0.7006</td><td>0.7098</td><td>0.7919</td><td>0.6447</td><td>0.7108</td><td>0.7651</td><td>0.8444</td></tr>
+          <tr><td>exclude category name</td><td>baseline, order timing, destination, transactions</td><td>category name</td><td>0.7009</td><td>0.7099</td><td>0.7913</td><td>0.6464</td><td>0.7115</td><td>0.7651</td><td>0.8445</td></tr>
+          <tr><td>exclude order state</td><td>baseline, order timing, destination, transactions</td><td>order state</td><td>0.7009</td><td>0.7101</td><td>0.7924</td><td>0.6447</td><td>0.7109</td><td>0.7656</td><td>0.8447</td></tr>
+          <tr><td>baseline + destination + transactions + type</td><td>baseline, order timing, destination, transactions, type</td><td>none</td><td>0.7001</td><td>0.7095</td><td>0.7923</td><td>0.6430</td><td>0.7099</td><td>0.7650</td><td>0.8444</td></tr>
+        </table>
+        </div>
+        <h4>Analysis</h4>
+        <p>
+          Destination was the only group that improved performance with +0.004961 average precision and +0.013662 AUC. The customer profile reduced the average precision though. Transactions and type added nothing beyond destination. Removing the order city lowered average precision by 0.0043; however, the removal of scheduled shipping days or order region and market changed average precision by less than 0.0001. This means the model does not depend on scheduled day assumptions. Destination shifted the model toward recall from 0.570 to 0.645 at the cost of precision from 0.877 to 0.791. Performance is limited by the linear decision boundary which cannot capture interactions between location, product/timing, and by the order time setup. We also tested excluding Department Name, Category Name and Order State individually, and adding the type group to the final set. None changed validation average precision by more than 0.0002 so these features add little for Logistic Regression and the final feature set is unchanged.
+        </p>
+        <h4>Comparison</h4>
+        <p>
+          On the held out test split, Random Forest performs best (average precision 85.96%, ROC-AUC 0.7877), followed by Logistic Regression (84.39%, 0.7647) and KNN (82.44%, 0.7461). Logistic Regression is simple and fast to train. KNN fits quickly but is slow at prediction because it searches for neighbors for every row.
+        </p>
+
+
+        <!-- <h3>Term Frequency-Inverse Document Frequency (TF-IDF) and Natural Language Processing (NLP)</h3>
+        <h4>Why TF-IDF was chosen</h4>
+        <p>
+            TF-IDF was selected as a method for converting text into numerical features that can be used by machine learning algorithms.
+        </p>
+        <p>
+            We plan to apply TF-IDF to the GMRID dataset to identify patterns in disruption-related news headlines and incident descriptions. 
+            This will allow us to investigate whether information from unstructured text can provide additional context about supply chain risks.
+        </p>
+        <h4>Results</h4>
+        <h4>Analysis</h4>
+        <h4>Comparison</h4> -->
+
+
+        <!-- <h3>Principal Component Analysis (PCA)</h3>
+        <h4>Why PCA was chosen</h4>
+        <p>
+            PCA was selected as a dimensionality reduction technique. It transforms the 
+            original feature space into a smaller set of principal components that capture 
+            as much of the original variance as possible.
+        </p>
+        <p>
+            This may reduce computational requirements and help identify whether a smaller 
+            feature representation can maintain useful predictive information.
+        </p>
+        <h4>Results</h4>
+        <h4>Analysis</h4>
+        <h4>Comparison</h4> -->
+
+
+
+        <h3>Future Methods</h3>
+        <p>
+            In addition to the implemented methods, we plan to experiment with several more 
+            advanced algorithms and techniques to beat the baseline models.
+        </p>
+        <h4>Extreme Gradient Boosted Trees (XGBoost)</h4>
+        <p>
+            An efficient gradient boosting algorithm capable of capturing complex non-linear 
+            relationships. Prior research has demonstrated strong performance using gradient-boosted 
+            models for supply chain prediction.
+        </p>
+
+        <h4>Density Based Spatial Clustering of Application with Noise (DBSCAN)</h4>
+        <p>
+            A density-based clustering algorithm that can identify groups of shipments with similar 
+            characteristics while also identifying outliers. Unlike K-Means, it does not require 
+            specifying the number of clusters prior.
+        </p>
+
+        <h4>Isolation Forest</h4>
+        <p>
+            An anomaly detection algorithm that identifies unusual observations. It may help detect shipments 
+            or conditions that differ significantly from normal supply chain behavior.
+        </p>
+
+        <h4>Ensembele Methods</h4>
+        <p>
+            Combining predictions from multiple models may help to improve predictive performance by taking advantage 
+            of their different strengths. We plan to experiment whether combining models such as Random Forest, 
+            Logistic Regression, and XGBoost provides improvements over the individual models.
+        </p>
+
+        <h4>Model Stacking</h4>
+        <p>
+            Using outputs of models as inputs to another model. We plan to experiment with model stacking to see if 
+            results from models can be learned by another model to improve predictive performance.
+        </p>
+
+        <h2>4. Results and Discussion</h2>
+        <h3>Initial Goals and Expectations</h3>
+        <p>
+          We will evaluate our models using Accuracy, Precision, Recall, F1
+          Score, and ROC-AUC. Our primary goal is to develop a scalable
+          disruption prediction model achieving at least 92.2% accuracy, with an
+          F1 Score and recall above 0.8 to ensure reliable disruptions detection
+          rather than maximizing accuracy alone. Our secondary goal is to
+          determine whether incorporating NLP and external factors improves
+          prediction performance.
+        </p>
+        <p>
+          We expect Random Forest and XGBoost to outperform the other models and
+          that incorporating weather and NLP features will further improve their
+          performance. We aim to achieve strong predictive performance while
+          requiring significantly fewer computational resources than neural
+          network approaches.
+        </p>
+
+        <h3>Current Results and Discussion</h3>
+
+        <h4>Random Forest</h4>
+        <p>
+            Our order-time Random Forest achieved 72.28% accuracy and 73.49% balanced accuracy 
+            on the validation split. For the late class, precision was 82.80%, recall was 64.90%, 
+            and F1 score was 72.77%.
+        </p>
+
+        <p>
+            The test results were similar, with 71.88% accuracy, 73.08% balanced accuracy, and a 
+            late-class F1 score of 72.49%. This consistency suggests that the model maintains 
+            similar predictive performance on unseen chronological data.
+        </p>
+        <p>
+            The confusion matrix shows that the model correctly identified 10,448 late orders 
+            but missed 5,650. Although the model's predictions of late orders are generally 
+            reliable, it does not identify every shipment that will arrive late.
+        </p>
+        <p>
+            This suggests that the default classification threshold of 0.5 favors precision over 
+            identifying all late shipments. Future threshold tuning may provide a better balance 
+            depending on the relative costs of missed delays and unnecessary warnings.
+        </p>
+        <h4>Visualizations</h4>
+        <p>
+            The following visualizations are to better understand the model's performance and the characteristics of the dataset:
+        </p>
+        <h4>Order-Time Random Forest Confusion Matrix</h4>
+        <div class="model-visualizations">
+          <img src="assets/random-forest-validation-confusion-matrix.png" alt="Random Forest validation confusion matrix">
+          <img src="assets/random-forest-test-confusion-matrix.png" alt="Random Forest test confusion matrix">
+        </div>
+
+        <p>
+            The confusion matrix illustrates the number of correctly and incorrectly classified shipments. It provides a direct representation of the model's 
+            false positives and false negatives, helping identify whether the model is more likely to miss late orders or incorrectly flag on-time orders.
+        </p>
+
+        <h4>Precision-Recall Curve</h4>
+        <div class="model-visualizations">
+            <img src="assets/random-forest-validation-precision-recall.png" alt="Random Forest validation precision-recall">
+            <img src="assets/random-forest-test-precision-recall.png" alt="Random Forest test precision-recall">
+        </div>
+        <p>
+            A precision-recall curve will illustrate the tradeoff between precision and recall at different classification thresholds. Average precision of 85.90% provides a summary measure of the curve's performance.
+        </p>
+        <p>
+            The late-class prevalence should also be displayed as a baseline for interpreting the curve. This will help determine whether the model provides useful predictive information beyond simply identifying the more common class.
+        </p>
+        <h4>Train, Validation, and Test Class Distribution</h4>
+        <div class="model-visualizations">
+            <img src="assets/order-time-class-balance.png" alt="Order-time class distribution across training, validation, and test splits">
+        </div>
+        <p>
+            The figure compares late and on-time shipment proportions across the chronological training, validation, and test splits.
+        </p>
+        <p>
+            The similar class proportions provide context for interpreting the validation and test performance.
+        </p>
+        <h3>Metrics</h3>
+
+         <h2>Validation Performance</h2>
+        <table>
+          <tr>
+            <th>Metric</th>
+            <th>Order-Time Random Forest</th>
+          </tr>
+          <tr>
+            <td>Accuracy</td>
+            <td>
+              72.28%
+            </td>
+          </tr>
+          <tr>
+            <td>Balanced Accuracy</td>
+            <td>73.49%</td>
+          </tr>
+
+          <tr>
+            <td>Precision (Late Class)</td>
+            <td>82.80%</td>
+          </tr>
+
+          <tr>
+            <td>Average Precision</td>
+            <td>85.90%</td>
+          </tr>
+
+          <tr>
+            <td>Recall (Late Class)</td>
+            <td>64.90%</td>
+          </tr>
+
+          <tr>
+            <td>F1 Score (Late Class)</td>
+            <td>72.77%</td>
+          </tr>
+
+          <tr>
+            <td>ROC-AUC</td>
+            <td>0.7896</td>
+          </tr>
+
+        </table>
+
+
+         <h2>Test Performance</h2>
+        <table>
+          <tr>
+            <th>Metric</th>
+            <th>Order-Time Random Forest</th>
+          </tr>
+          <tr>
+            <td>Accuracy</td>
+            <td>
+              71.88%
+            </td>
+          </tr>
+          <tr>
+            <td>Balanced Accuracy</td>
+            <td>73.08%</td>
+          </tr>
+
+          <tr>
+            <td>Precision (Late Class)</td>
+            <td>82.30%</td>
+          </tr>
+
+          <tr>
+            <td>Average Precision</td>
+            <td>85.96%</td>
+          </tr>
+
+          <tr>
+            <td>Recall (Late Class)</td>
+            <td>64.76%</td>
+          </tr>
+
+          <tr>
+            <td>F1 Score (Late Class)</td>
+            <td>72.49%</td>
+          </tr>
+
+          <tr>
+            <td>ROC-AUC</td>
+            <td>0.7877</td>
+          </tr>
+
+        </table>
+
+        <h3>Validation Confusion Matrix.</h3>
+
+        <table>
+             <th>Actual/Predicted</th>
+            <th>Predicted On-Time</th>
+            <th>Predicted Late</th>
+          </tr>
+          <tr>
+            <td>Actual On-Time</td>
+            <td>9,942</td>
+            <td>2,171</td>
+          </tr>
+          <tr>
+            <td>Actual Late</td>
+            <td>5,650</td>
+            <td>10,448</td>
+          </tr>
+
+        </table>
+
+        <h3> Test Confusion Matrix</h3>
+
+        <table>
+             <th>Actual/Predicted</th>
+            <th>Predicted On-Time</th>
+            <th>Predicted Late</th>
+          </tr>
+          <tr>
+            <td>Actual On-Time</td>
+            <td>4,312</td>
+            <td>986</td>
+          </tr>
+          <tr>
+            <td>Actual Late</td>
+            <td>2,495</td>
+            <td>4,586</td>
+          </tr>
+
+        </table>
+        <h3>Why Did the Model Perform Well or Poorly?</h3>
+        <p>
+            The Random Forest Model achieved a relatively strong 
+            precision but lower recall for late shipments. Its ability 
+            to model non-linear relationships and interactions between shipment 
+            features likely contributes to its predictive performance.
+        </p>
+        <p>
+            However, the order-time prediction task is inherently more challenging 
+            than the original dispatch-time task. At order placement, information 
+            about actual transportation conditions and other events occurring after 
+            the order is placed is unavailable.
+        </p>
+        <p>
+            Additionally, shipment delays may depend on external factors that are not 
+            represented in the DataCo dataset. These limitations may prevent the model 
+            from accurately identifying certain late shipments.
+        </p>
+        <p>
+            The difference between the original dispatch-time accuracy 98.69% and the order-time 
+            accuracy of 72.28% also highlights the importance of prediction timing. A model 
+            with access to more information may achieve better accuracy, but that does not 
+            necessarily make it more useful for early-decision-making.
+        </p>
+
+        <h3>K-MEANS</h3>
+
+        <h4>Visualizations</h4>
+
+        <h4> Elbow Curve and Silhouette Scores </h4>
+        <div class="model-visualizations">
+            <img src="assets/kmeans_32_elbow_curve.png" alt="Elbow Curve and Silhouette Scores">
+        </div>
+        <p>
+            A visualization of our K-Means, using the features of scheduled days for shipment, quantity, and product price.
+        </p>
+
+        <h4> Cluster Profiles and Late Shipment Share (Scheduled Shipping Days + Quantity + Product Price, k=6)</h4>
+        <div class="model-visualizations">
+            <img src="assets/kmeans_6_cluster_profile.png" alt="Cluster Profiles">
+        </div>
+        <p>
+            A visualization of the 6 clusters and their cluster profiles, showing their mean scheduled shipping days, quantity, and product price.
+        </p>
+        <div class="model-visualizations">
+            <img src="assets/kmeans_6_cluster_is_late.png" alt="Late Shipment Share">
+        </div>
+        <p>
+            A visualization of the 6 clusters and their ratio of late and on-time deliveries.
+        </p>
+
+        <h4> Cluster Profiles and Late Shipment Share (Scheduled Shipping Days + Quantity, k=8)</h4>
+        <div class="model-visualizations">
+            <img src="assets/kmeans_8_cluster_profile.png" alt="Cluster Profiles">
+        </div>
+        <p>
+            A visualization of the 8 clusters and their cluster profiles, showing their mean scheduled shipping days and item quantity.
+        </p>
+        <div class="model-visualizations">
+            <img src="assets/kmeans_8_cluster_is_late.png" alt="Late Shipment Share">
+        </div>
+        <p>
+            A visualization of the 8 clusters and their ratio of late and on-time deliveries.
+        </p>
+
+        <h4>Scheduled Shipping Days + Quantity + Product Price with k=32</h4>
+        <p>
+          Due to the high number of clusters, the visualization of this is rather unreadable.
+          Thus, for clarity's sake, we will be omitting this visualization as the earlier k=6 separates
+          the data set cleanly with the same features without nearly as much clutter. 
+
+        </p>
+        <h4>Metrics</h4>
+        <table>
+          <tr>
+            <th>Metric</th>
+            <th>Shipping Days + Quantity (k=8)</th>
+            <th>Shipping Days + Quantity + Product Price (k=6)</th>
+            <th>Shipping Days + Quantity + Product Price (k=32)</th>
+          </tr>
+          <tr>
+            <td>Training Silhouette</td>
+            <td>0.7496</td>
+            <td>0.5495</td>
+            <td >0.8398</td>
+          </tr>
+          <tr>
+            <td>Validation Silhouette</td>
+            <td>0.7761</td>
+            <td>0.5624</td>
+            <td>0.8298</td>
+          </tr>
+          <tr>
+            <td>Validation Calinski-Harabasz</td>
+            <td>9363.65</td>
+            <td>3850.22</td>
+            <td>13315.75</td>
+          </tr>
+          <tr>
+            <td>Validation Davies-Bouldin</td>
+            <td>0.6242</td>
+            <td>0.6606</td>
+            <td>0.4063</td>
+          </tr>
+          <tr>
+            <td>Mean Stability ARI</td>
+            <td>0.9534</td>
+            <td>1.0000</td>
+            <td>0.9802</td>
+          </tr>
+        </table>
+
+        <h4>Why Did the Model Perform Well or Poorly?</h4>
+        <p>
+          Overall, K-Means allowed us to split the DataCo dataset into
+          distinct clusters, especially when scheduled shipping time was
+          incorporated into the selected features, achieving a silhouette
+          score of 0.7761 with two selected features (scheduled shipping time
+          and order quantity) and 0.8298 with three selected features (scheduled
+          shipping time, quantity, and product price). Furthermore, the stable
+          ARI score (>0.95 for our selected experiments) shows the clusters were
+          reproducible.
+        </p>
+        <p>
+          However, better scores were not necessarily indicative of better
+          interpretability. With k=32, the individual clusters became more granular
+          at the cost of our ability to interpret and compare clusters. In contrast,
+          the k=6 and k=8 clusters were more interpretable, and associations could
+          be easily made between the rate of late deliveries and their clusters'
+          attributes.
+        </p>
+        <p>
+          Across our experiments, the scheduled shipping time had a strong association
+          with higher rates of late deliveries. Overall, K-Means proved useful in 
+          determining associations between features and late-delivery rates and performed
+          well.
+        </p>
+
+        <h3 id="knn-results">KNN</h3>
+        <h4>Visualizations</h4>
+        <h4>Feature-Group and Feature-Exclusion Comparisons</h4>
+        <div class="model-visualizations">
+            <img src="assets/knn-feature-group-comparison.png" alt="KNN feature-group comparison using sampled training-only chronological cross-validation">
+            <img src="assets/knn-feature-exclusion-comparison.png" alt="KNN individual and combined feature exclusions using sampled training-only chronological cross-validation">
+        </div>
+        <p>
+            These figures summarize the initial feature screening using the same sampled
+            whole orders in each chronological fold. The order-time baseline led the
+            feature-group comparison. Dropping department information helped slightly,
+            while dropping scheduled shipping days or shipping mode reduced the sampled
+            cross-validation score. These are screening scores, not validation-set results.
+            Error bars show variation across folds, not confidence intervals.
+        </p>
+        <h4>Full-Training Confirmation and Hyperparameter Tuning</h4>
+        <div class="model-visualizations">
+            <img src="assets/knn-full-training-confirmation.png" alt="KNN shortlisted feature configurations compared on complete chronological training folds">
+            <img src="assets/knn-hyperparameter-tuning.png" alt="KNN neighbor-count and weighting comparison on complete chronological training folds">
+        </div>
+        <p>
+            Full-training confirmation supported the single department exclusion and
+            rejected the combined exclusion. Tuning then selected 31 distance-weighted
+            neighbors. Uniform weighting and larger neighbor counts did not produce a
+            higher mean average precision than that setting on the selected features.
+        </p>
+        <!-- KNN complete experiment comparison tables -->
+        <p>
+            The following tables include every tested feature-group configuration,
+            individual exclusion, combined exclusion, full-training finalist, and
+            neighbor/weight setting from this experiment. The screening tables use
+            sampled whole orders; the confirmation and tuning tables use all rows
+            in the chronological training folds. These cross-validation scores are
+            distinct from the validation and test metrics reported below. Fold
+            standard deviations describe variation across three folds and are
+            not confidence intervals.
+        </p>
+        <h4>Feature-Group Screening Results</h4>
+        <table>
+          <tr><th>Configuration</th><th>Features</th><th>Mean CV Average Precision</th><th>Fold SD (Percentage Points)</th></tr>
+          <tr><td>Baseline + order timing</td><td>12</td><td>83.08%</td><td>0.99</td></tr>
+          <tr><td>Baseline + destination</td><td>14</td><td>82.91%</td><td>0.85</td></tr>
+          <tr><td>Baseline + category identifiers</td><td>14</td><td>82.79%</td><td>0.90</td></tr>
+          <tr><td>Baseline + customer profile</td><td>16</td><td>82.73%</td><td>0.94</td></tr>
+          <tr><td>Baseline + transactions</td><td>16</td><td>82.71%</td><td>0.95</td></tr>
+          <tr><td>Baseline + destination + customer profile</td><td>18</td><td>82.70%</td><td>0.84</td></tr>
+          <tr><td>Earlier KNN features (Sales excluded)</td><td>17</td><td>82.65%</td><td>0.93</td></tr>
+          <tr><td>Baseline + destination + transactions</td><td>18</td><td>82.60%</td><td>0.94</td></tr>
+          <tr><td>Baseline + all optional structured groups</td><td>24</td><td>81.30%</td><td>1.11</td></tr>
+        </table>
+        <h4>Feature-Exclusion Screening Results</h4>
+        <table>
+          <tr><th>Configuration</th><th>Features</th><th>Mean CV Average Precision</th><th>Fold SD (Percentage Points)</th></tr>
+          <tr><td>Exclude Department Name</td><td>11</td><td>83.40%</td><td>1.06</td></tr>
+          <tr><td>Exclude Category Name</td><td>11</td><td>83.39%</td><td>1.19</td></tr>
+          <tr><td>Exclude Order Region</td><td>11</td><td>83.26%</td><td>1.08</td></tr>
+          <tr><td>Exclude Order Country</td><td>11</td><td>83.24%</td><td>0.91</td></tr>
+          <tr><td>Exclude Market</td><td>11</td><td>83.19%</td><td>1.11</td></tr>
+          <tr><td>Exclude Order Item Product Price</td><td>11</td><td>83.11%</td><td>0.95</td></tr>
+          <tr><td>Baseline + order timing</td><td>12</td><td>83.08%</td><td>0.99</td></tr>
+          <tr><td>Exclude Order Item Quantity</td><td>11</td><td>83.07%</td><td>0.90</td></tr>
+          <tr><td>Exclude order day of week</td><td>11</td><td>82.81%</td><td>0.79</td></tr>
+          <tr><td>Exclude order month</td><td>11</td><td>82.16%</td><td>1.40</td></tr>
+          <tr><td>Exclude order hour</td><td>11</td><td>81.56%</td><td>0.38</td></tr>
+          <tr><td>Combined feature exclusions</td><td>7</td><td>81.28%</td><td>0.97</td></tr>
+          <tr><td>Exclude Days for shipment (scheduled)</td><td>11</td><td>80.65%</td><td>1.56</td></tr>
+          <tr><td>Exclude Shipping Mode</td><td>11</td><td>79.83%</td><td>0.78</td></tr>
+        </table>
+        <h4>Full-Training Feature Confirmation Results</h4>
+        <table>
+          <tr><th>Configuration</th><th>Features</th><th>Mean CV Average Precision</th><th>Fold SD (Percentage Points)</th></tr>
+          <tr><td>Exclude Department Name</td><td>11</td><td>83.75%</td><td>0.30</td></tr>
+          <tr><td>Baseline + order timing</td><td>12</td><td>83.50%</td><td>0.29</td></tr>
+          <tr><td>Combined feature exclusions</td><td>7</td><td>78.47%</td><td>2.38</td></tr>
+        </table>
+        <h4>Full-Training Hyperparameter Tuning Results</h4>
+        <table>
+          <tr><th>Neighbors</th><th>Weights</th><th>Mean CV Average Precision</th><th>Fold SD (Percentage Points)</th></tr>
+          <tr><td>31</td><td>Distance</td><td>83.75%</td><td>0.30</td></tr>
+          <tr><td>61</td><td>Distance</td><td>83.69%</td><td>0.33</td></tr>
+          <tr><td>101</td><td>Uniform</td><td>83.50%</td><td>0.14</td></tr>
+          <tr><td>61</td><td>Uniform</td><td>83.50%</td><td>0.08</td></tr>
+          <tr><td>101</td><td>Distance</td><td>83.46%</td><td>0.48</td></tr>
+          <tr><td>31</td><td>Uniform</td><td>83.24%</td><td>0.15</td></tr>
+          <tr><td>15</td><td>Distance</td><td>83.15%</td><td>0.32</td></tr>
+          <tr><td>15</td><td>Uniform</td><td>82.19%</td><td>0.23</td></tr>
+        </table>
+        <h4>Order-Time KNN Validation Confusion Matrix</h4>
+        <div class="model-visualizations">
+            <img src="assets/knn-validation-confusion-matrix.png" alt="KNN validation confusion matrix: 8769 true negatives, 3344 false positives, 5581 false negatives, and 10517 true positives">
+        </div>
+        <p>
+            The model correctly classified 8,769 on-time records and 10,517 late records.
+            It incorrectly flagged 3,344 on-time records as late and missed 5,581 late
+            records. This reflects the remaining tradeoff between useful warnings and
+            missed late shipments at the fixed threshold of 0.5.
+        </p>
+        <h4>Validation Precision-Recall Curve</h4>
+        <div class="model-visualizations">
+            <img src="assets/knn-validation-precision-recall.png" alt="KNN validation precision-recall curve with average precision 0.8097 and late-label prevalence 0.5706">
+        </div>
+        <p>
+            KNN achieved 80.97% validation average precision, above the late-label prevalence
+            baseline of 57.06%. This indicates useful ranking information beyond the
+            majority-class reference, although its average precision remains below the
+            earlier KNN and Random Forest validation results.
+        </p>
+        <h4>Held-out Test Confusion Matrix and Precision-Recall Curve</h4>
+        <div class="model-visualizations">
+            <img src="assets/knn-test-confusion-matrix.png" alt="KNN held-out test confusion matrix: 3838 true negatives, 1460 false positives, 2383 false negatives, and 4698 true positives">
+            <img src="assets/knn-test-precision-recall.png" alt="KNN held-out test precision-recall curve with average precision 0.8244">
+        </div>
+        <p>
+            The frozen KNN configuration was refitted on training plus validation before
+            this single final test evaluation. It correctly classified 3,838 on-time
+            records and 4,698 late records, incorrectly flagged 1,460 on-time records,
+            and missed 2,383 late records. Test average precision was 82.44%.
+        </p>
+        <h4>Metrics</h4>
+        <p>
+            Validation metrics refer to the 28,211-record order-time validation partition.
+            The separate test table reports the final model on 12,379 held-out test records.
+            Neither feature selection nor hyperparameter tuning used the test scores.
+        </p>
+        <table>
+          <tr><th>Metric</th><th>Order-Time KNN (Validation)</th></tr>
+          <tr><td>Accuracy</td><td>68.36%</td></tr>
+          <tr><td>Balanced Accuracy</td><td>68.86%</td></tr>
+          <tr><td>Precision (Late Class)</td><td>75.87%</td></tr>
+          <tr><td>Average Precision</td><td>80.97%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>65.33%</td></tr>
+          <tr><td>F1 Score (Late Class)</td><td>70.21%</td></tr>
+          <tr><td>ROC-AUC</td><td>0.7428</td></tr>
+        </table>
+        <h4>Test Performance</h4>
+        <table>
+          <tr><th>Metric</th><th>Order-Time KNN (Held-out Test)</th></tr>
+          <tr><td>Accuracy</td><td>68.96%</td></tr>
+          <tr><td>Balanced Accuracy</td><td>69.39%</td></tr>
+          <tr><td>Precision (Late Class)</td><td>76.29%</td></tr>
+          <tr><td>Average Precision</td><td>82.44%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>66.35%</td></tr>
+          <tr><td>F1 Score (Late Class)</td><td>70.97%</td></tr>
+          <tr><td>ROC-AUC</td><td>0.7461</td></tr>
+        </table>
+        <h4>Validation Confusion Matrix</h4>
+        <table>
+          <tr><th>Actual/Predicted</th><th>Predicted On-Time</th><th>Predicted Late</th></tr>
+          <tr><td>Actual On-Time</td><td>8,769</td><td>3,344</td></tr>
+          <tr><td>Actual Late</td><td>5,581</td><td>10,517</td></tr>
+        </table>
+        <h4>Test Confusion Matrix</h4>
+        <table>
+          <tr><th>Actual/Predicted</th><th>Predicted On-Time</th><th>Predicted Late</th></tr>
+          <tr><td>Actual On-Time</td><td>3,838</td><td>1,460</td></tr>
+          <tr><td>Actual Late</td><td>2,383</td><td>4,698</td></tr>
+        </table>
+        <p>
+            Test accuracy of 68.96% and average precision of 82.44% were close to, and
+            slightly higher than, the earlier validation scores of 68.36% and 80.97%.
+            This comparison is descriptive: the final model was fitted on more records,
+            and validation and test cover different chronological periods. It does not
+            isolate the effect of adding training data or establish performance on all
+            future shipments.
+        </p>
+        <h4>Why Did the Model Perform Well or Poorly?</h4>
+        <p>
+            KNN can capture similarities among order-time records without fitting a tree
+            ensemble or assuming a linear decision boundary. Scaling numerical predictors
+            prevents large-valued fields from dominating distances, while distance
+            weighting gives closer records more influence over each prediction.
+        </p>
+        <p>
+            However, distance-based similarity can become less useful when many categorical
+            fields are one-hot encoded or when several predictors describe overlapping
+            information. Removing one redundant descriptor may help, but removing several
+            descriptors can also discard useful distinctions. Our combined-exclusion
+            experiment demonstrated that more exclusions did not necessarily improve performance.
+        </p>
+        <p>
+            The new configuration's accuracy increased slightly relative to the earlier
+            KNN, but its average precision fell from 83.26% to 80.97%. This mixed outcome
+            shows that a configuration selected on training cross-validation may not rank
+            future late records better. Temporal variation and changes in neighborhood
+            structure may contribute, but the experiments do not identify a single cause.
+            The earlier configuration therefore retains the stronger validation result
+            on the primary average-precision metric.
+        </p>
+        <p>
+            KNN's final refit took approximately 0.24 seconds, while predicting
+            the validation records took approximately 76.45 seconds in our
+            execution environment. Its low fitting time does not imply low prediction
+            cost because it retains training examples and searches for neighbors during
+            inference. These timings are hardware-dependent. Probability calibration was
+            not evaluated. The final held-out test results are reported separately above.
+        </p>
+        <p>
+            The experiment record is <code>knn_experiments_order_20261113T213936Z</code>. The saved
+            results include the feature comparisons, fold scores, selected parameters,
+            validation predictions, and reproducibility checks. Nineteen focused tests
+            passed, and the reported validation metrics were independently reproduced
+            from the saved predictions.
+        </p>
+
+        <p>
+            The final test record is <code>knn_final_test_order_20261113T225113Z</code>.
+            Its saved artifacts include the frozen configuration, final-fit record count,
+            all seven test metrics, test predictions, and test figures. The test metrics
+            were independently reproduced from the saved predictions.
+        </p>
+
+        <h4>Download KNN Experiment Results</h4>
+        <p>
+            Complete numerical comparison files, including the other recorded metrics,
+            are available below. Cross-validation, validation, and held-out test results
+            are provided as separate files.
+        </p>
+        <ul>
+            <li><a href="assets/knn-feature-group-results.csv" download>Feature-group screening results (CSV)</a></li>
+            <li><a href="assets/knn-feature-exclusion-results.csv" download>Feature-exclusion screening results (CSV)</a></li>
+            <li><a href="assets/knn-full-training-confirmation-results.csv" download>Full-training confirmation results (CSV)</a></li>
+            <li><a href="assets/knn-hyperparameter-results.csv" download>Full-training hyperparameter results (CSV)</a></li>
+            <li><a href="assets/knn-validation-results.csv" download>Validation results (CSV)</a></li>
+            <li><a href="assets/knn-test-results.csv" download>Held-out test results (CSV)</a></li>
+        </ul>
+
+        <h3>Logistic Regression</h3>
+        <h4>Visualizations</h4>
+        <h4>Order Time Logistic Regression Confusion Matrix</h4>
+        <div class="model-visualizations">
+          <img src="assets/logistic-regression-validation-confusion-matrix.png" alt="Logistic Regression validation confusion matrix">
+          <img src="assets/logistic-regression-test-confusion-matrix.png" alt="Logistic Regression test confusion matrix">
+        </div>
+
+        <p>The confusion matrices show how many on time and late orders the model classified correctly and incorrectly based on the validation and test splits. On the test split, Logistic Regression correctly identified 3,917 on time orders and 4,692 late orders. However, it incorrectly identified 1,381 on time orders as late and missed 2,389 late orders.</p>
+        <h4>Precision-Recall Curve</h4>
+        <div class="model-visualizations">
+          <img src="assets/logistic-regression-precision-recall.png" alt="Logistic Regression precision-recall">
+        </div>
+
+        <p>The curve shows the tradeoff between precision and recall at different classification thresholds. Both the validation and test curves are plotted together. The dotted line represents the late class prevalence at about 57% of orders. This is what a model that always predicts late would achieve. An average precision of 0.84 is well above that baseline. The validation and test curves are close to each other meaning the model generalizes to later orders. Precision falls as recall rises so catching more late orders means accepting more false alarms.</p>
+        <h4>Metrics</h4>
+        <h4>Validation Performance</h4>
+        <table>
+          <tr><th>Metric</th><th>Order-Time Logistic Regression</th></tr>
+          <tr><td>Accuracy</td><td>70.05%</td></tr>
+          <tr><td>Balanced Accuracy</td><td>70.97%</td></tr>
+          <tr><td>Precision (Late Class)</td><td>79.16%</td></tr>
+          <tr><td>Average Precision</td><td>84.45%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>64.50%</td></tr>
+          <tr><td>F1 Score (Late Class)</td><td>71.08%</td></tr>
+          <tr><td>ROC-AUC</td><td>0.7651</td></tr>
+        </table>
+        <h4>Test Performance</h4>
+        <table>
+          <tr><th>Metric</th><th>Order-Time Logistic Regression</th></tr>
+          <tr><td>Accuracy</td><td>69.55%</td></tr>
+          <tr><td>Balanced Accuracy</td><td>70.10%</td></tr>
+          <tr><td>Precision (Late Class)</td><td>77.26%</td></tr>
+          <tr><td>Average Precision</td><td>84.39%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>66.26%</td></tr>
+          <tr><td>F1 Score (Late Class)</td><td>71.34%</td></tr>
+          <tr><td>ROC-AUC</td><td>0.7647</td></tr>
+        </table>
+
+        <h4>Validation Confusion Matrix</h4>
+        <table>
+          <tr><th>Actual/Predicted</th><th>Predicted On-Time</th><th>Predicted Late</th></tr>
+          <tr><td>Actual On-Time</td><td>9,379</td><td>2,734</td></tr>
+          <tr><td>Actual Late</td><td>5,714</td><td>10,384</td></tr>
+        </table>
+        <h4>Test Confusion Matrix</h4>
+        <table>
+          <tr><th>Actual/Predicted</th><th>Predicted On-Time</th><th>Predicted Late</th></tr>
+          <tr><td>Actual On-Time</td><td>3,917</td><td>1,381</td></tr>
+          <tr><td>Actual Late</td><td>2,389</td><td>4,692</td></tr>
+        </table>
+
+        <h4>Why Did the Model Perform Well or Poorly?</h4>
+        <p>
+          Logistic Regression reached 69.55% test accuracy and 84.39% average precision which is short of the 92.2% goal. Validation and test results are close. A linear decision boundary cannot capture interactions between destination, product, and timing. The order time setup removes the dispatch information that made the earlier model score 98.7%. Destination features trade precision for recall so the model catches more late orders but raises more false alarms. It still misses 2,389 late orders on the test.
+        </p>
+        <h3>Test Metrics Model Comparison</h3>
+
+        <table>
+          <tr>
+            <th>Metric</th>
+            <th>Random Forest</th>
+            <th>Logistic Regression</th>
+            <th>KNN</th>
+          </tr>
+          <tr>
+            <td>Accuracy</td>
+            <td>
+              71.88%
+            </td>
+            <td>
+              69.55%
+            </td>
+            <td>68.96%</td>
+          </tr>
+          <tr>
+            <td>Balanced Accuracy</td>
+            <td>73.08%</td>
+            <td>70.10%</td>
+            <td>69.39%</td>
+          </tr>
+
+          <tr>
+            <td>Precision (Late Class)</td>
+            <td>82.30%</td>
+            <td>77.26%</td>
+            <td>76.29%</td>
+          </tr>
+
+          <tr>
+            <td>Average Precision</td>
+            <td>85.96%</td>
+            <td>84.39%</td>
+            <td>82.44%</td>
+          </tr>
+
+          <tr>
+            <td>Recall (Late Class)</td>
+            <td>64.76%</td>
+            <td>66.26%</td>
+            <td>66.35%</td>
+          </tr>
+
+          <tr>
+            <td>F1 Score (Late Class)</td>
+            <td>72.49%</td>
+            <td>71.34%</td>
+            <td>70.97%</td>
+          </tr>
+
+          <tr>
+            <td>ROC-AUC</td>
+            <td>0.7877</td>
+            <td>0.7647</td>
+            <td>0.7461</td>
+          </tr>
+
+        </table>
+        <p>
+            Random Forest and KNN are evaluated on the same 12,379 held-out test records.
+            Each final pipeline was refitted on training plus validation after its
+            configuration was selected. KNN uses 31 distance-weighted neighbors and
+            excludes Department Name. Its validation results are reported separately above.
+            Logistic Regression uses the baseline, order timing, destination and transactions
+            features, and was fit on the training split only for its test evaluation.
+        </p>
+
+        <p>
+            The metrics chart compares the performance of the implemented 
+            supervised learning models using accuracy, balanced accuracy, 
+            precision, recall, F1 score, and ROC-AUC where available.
+        </p>
+        <p>
+            This visualization will help identify which algorithms provide 
+            the best balance between predictive performance and the ability 
+            to identify late shipments.
+        </p>
+
+        <h3>Next Steps</h3>
+        <p>
+           Our next steps focus on improving the current baseline models and 
+           expanding the types of information used for prediction. 
+        </p>
+        <h4>Next Steps:</h4>
+        <ol>
+            <li>
+                Implement more advanced algorithms, particularly XGBoost 
+                and DBSCAN to evaluate whether they improve upon the existing models.
+            </li>
+            <li>Experiment with ensemble methods and model stacking to combine the strengths of different models.</li>
+            <li>
+                Experiment with classification threshold adjustments to improve recall while maintaining reasonable precision.
+            </li>
+            <li>
+                Evaluate whether incorporating NLP-derived information from GMRID improves prediction performance,
+                provided the information can be matched to the shipment dates and locations in DataCo.
+            </li>
+            <li>
+                Potentially explore regression models to predict the number of days an order will be delayed rather 
+                than just classification.
+            </li>
+            <li>
+                Potentially build a dashboard with our best model to allow users to enter their actual information 
+                to get late delivery warnings.
+            </li>
+            <li>
+                Evaluate PCA as a dimensionality reduction step with the current base models to determine if dimensionality reduction makes a difference in the metrics.
+            </li>
+        </ol>
+
+        <h2>5. References</h2>
+        <p id="ref-1">
+          [1] C. L. Tan, H. M. Alzoubi, R. Yanamandra, S. Barakat, and F.
+          Shwedeh, “Supply Chain Disruption Prediction Using Machine Learning,”
+          2025 International Conference on Business Intelligence for Technology
+          Innovation, ICBITI 2025, Dubai, UAE, April 16-18, 2025, pp. 1-8, doi:
+          10.1109/ICBITI65527.2025.11501113.
+        </p>
+        <p id="ref-2">
+          [2] C. Wang, Z. Guo, and F. Shi, “Tipping Point or False Alarm? An
+          Interpretable Machine Learning Framework for Early Warning of Supply
+          Chain Disruptions Under Multi-Source Uncertainty,” Applied Sciences,
+          vol 16, no. 13, Art. No 6457 June 2026, doi: 10.3390/app16136457.
+        </p>
+        <p id="ref-3">
+          [3] M. Alimohammadi, S. Raad, A. Amiri, and R. Kavianizadeh,
+          “Leveraging machine learning for supply chain disruption management:
+          Insights from recent research,” Journal of Future Sustainability, vol
+          5, no. 3, pp 195-204, 2025, doi: 10.5267/j.jfs.2025.9.003
+        </p>
+        <p id="ref-4">
+          [4] G. Fletcher, “Supply chain disruption statistics,” Worldmetrics,
+          Feb, 12, 2026. [Online]. Available:
+          https://worldmetrics.org/supply-chain-disruption-statistics/.
+        </p>
+        <p id="ref-5">
+          [5] DataCo SMART SUPPLY CHAIN FOR BIG DATA ANALYSIS, Kaggle, [Online].
+          Available:
+          https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis.
+          Accessed: Oct. 5, 2026.
+        </p>
+        <p id="ref-6">
+          [6] Global Supply Chain Risk & Logistics (2025-2026), Kaggle,
+          [Online]. Available:
+          https://www.kaggle.com/datasets/nudratabbas/global-supply-chain-risk-and-logistics-2024-2026.
+          Accessed: Oct. 5, 2026.
+        </p>
+        <p id="ref-7">
+          [7] GMRID v3: Global Maritime and Supply-Chain Risk Intelligence
+          Dataset, Huggingface, [Online]. Available:
+          https://huggingface.co/datasets/windchimeran/GMRID. Accessed: Oct 5,
+          2026.
+        </p>
+        <p id="ref-8">
+          [8] National Centers for Environmental Information Global Hourly,
+          National Oceanic and Atmospheric Administration, [Online]. Available:
+          https://www.ncei.noaa.gov/access/search/datasets/global-hourly/.
+          Accessed: Oct. 5, 2026.
+        </p>
+      </section>
+
+      <section class="charts">
+        <h2>Gantt Chart</h2>
+        <a href="assets/gantt-chart.xlsx" download>
+          <img
+            src="assets/gantt-chart.png"
+            target="blank"
+            class="gnatt-chart"
+            alt="Gantt Chart"
+          />
+          <p>Download the Gantt Chart</p>
+        </a>
+
+        <h2>Contributions Table</h2>
+        <table>
+          <tr>
+            <th>Name</th>
+            <th>Contribution</th>
+          </tr>
+
+          <tr>
+            <td>James Iorio</td>
+            <td>
+              Research/Literature Review, Datasets, Website, Slides, Proposal
+              Writup, Random Forest, Logistic Regression, Data Preprocessing, Midpoint Writeup
+            </td>
+          </tr>
+
+          <tr>
+            <td>Matthew Bender</td>
+            <td>Proposal Writup, Video Presentation</td>
+          </tr>
+
+          <tr>
+            <td>Alex Salontai</td>
+            <td>Research/Literature Review, Proposal Writup, PCA Pipeline, Logistic Regression Experiments</td>
+          </tr>
+
+          <tr>
+            <td>Trix Sunga</td>
+            <td>
+              Research/Literature Review, Proposal Writup, 
+              Data Preprocessing, Midpoint Writeup, K-Means
+            </td>
+          </tr>
+
+          <tr>
+            <td>Keerthan Gorjala</td>
+            <td>Gantt Chart, Proposal Writup</td>
+          </tr>
+        </table>
+      </section>
+    </main>
+
+    <footer>
+      <p>CS 4641 Team 51 Supply Chain AI</p>
+    </footer>
+  </body>
 </html>
