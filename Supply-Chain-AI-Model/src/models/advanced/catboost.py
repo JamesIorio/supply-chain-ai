@@ -25,7 +25,7 @@ CATEGORICAL_FEATURES = {
 
 
 class CatBoostInputPreprocessor(BaseEstimator, TransformerMixin):
-    """Preserve categorical columns and replace missing categories explicitly."""
+    """Keep categorical columns as strings and make missing values explicit."""
 
     def __init__(self, categorical_features: list[str]):
         self.categorical_features = categorical_features
@@ -34,20 +34,19 @@ class CatBoostInputPreprocessor(BaseEstimator, TransformerMixin):
         return self
 
     def transform(self, X: pd.DataFrame) -> pd.DataFrame:
-        transformed = X.copy()
+        X = X.copy()
         for column in self.categorical_features:
-            if column in transformed.columns:
-                transformed[column] = (
-                    transformed[column]
+            if column in X.columns:
+                X[column] = (
+                    X[column]
                     .astype("string")
                     .fillna("__MISSING__")
                     .astype(str)
                 )
-        return transformed
+        return X
 
 
 def build_catboost_pipeline(feature_columns: list[str]) -> Pipeline:
-    """Build CatBoost classifier with native handling for categorical inputs."""
     categorical_features = [
         column for column in feature_columns
         if column in CATEGORICAL_FEATURES
