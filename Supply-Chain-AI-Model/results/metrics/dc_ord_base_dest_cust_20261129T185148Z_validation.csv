@@ -1,0 +1,2 @@
+run_id,experiment,model,feature_groups,prediction_time,split_column,excluded_features,threshold,validation_accuracy,validation_balanced_accuracy,validation_precision,validation_recall,validation_f1,validation_roc_auc,validation_average_precision
+4661e67ac7b040b8812e2cb3f4ab7c57,dc_ord_base_dest_cust,xgboost,"baseline,order_timing,destination,customer_profile",order,order_time_split,"dispatch_day_of_week,dispatch_month,order_to_dispatch_hours",0.5,0.7235829995391868,0.7443999303284964,0.8799670390038454,0.5970306870418686,0.71139896373057,0.7765709609669421,0.8512632326069025
