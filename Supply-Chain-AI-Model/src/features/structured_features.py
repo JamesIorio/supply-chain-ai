@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pandas as pd
+import numpy as np
 
 BASE_FEATURES = [
     "Days for shipment (scheduled)",
@@ -70,6 +71,12 @@ EXPERIMENTAL_FEATURE_GROUPS = {
         "Category Id",
         "Product Category Id",
     ],
+    "engineered": [
+        "order_value",
+        "shipping_urgency",
+        "order_month_sin",
+        "order_month_cos",
+    ],
 }
 
 WEATHER_FEATURES = [
@@ -79,6 +86,8 @@ WEATHER_FEATURES = [
     "wind_speed_mps",
     "precipitation_mm",
 ]
+
+
 
 EXPERIMENTAL_FEATURE_GROUPS["weather"] = WEATHER_FEATURES
 
@@ -151,6 +160,28 @@ def build_dataco_features(
 
     features = pd.DataFrame(index=df.index)
     features["order_month"] = order_date.dt.month
+    
+    # Order value combines quantity and unit price.
+    quantity = pd.to_numeric(df["Order Item Quantity"], errors="coerce")
+    price = pd.to_numeric(df["Order Item Product Price"], errors="coerce")
+    features["order_value"] = quantity * price
+
+    # Flag orders where the shipping mode promises fast delivery.
+    shipping_mode = df["Shipping Mode"].astype("string").str.strip().str.casefold()
+    scheduled_days = pd.to_numeric(
+        df["Days for shipment (scheduled)"],
+        errors="coerce",
+    )
+    fast_mode = shipping_mode.isin({"same day", "first class"})
+    features["shipping_urgency"] = (
+        fast_mode & scheduled_days.le(2)
+    ).astype("int8")
+
+    # Cyclical month encoding keeps December close to January.
+    month_angle = 2 * np.pi * (features["order_month"] - 1) / 12
+    
+    features["order_month_sin"] = np.sin(month_angle)
+    features["order_month_cos"] = np.cos(month_angle)
     features["order_day_of_week"] = order_date.dt.dayofweek
     features["order_hour"] = order_date.dt.hour
     features["dispatch_month"] = dispatch_date.dt.month
