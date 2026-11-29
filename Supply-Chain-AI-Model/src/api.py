@@ -18,6 +18,7 @@ DASHBOARD_MODELS_ROOT = PROJECT_ROOT / "results" / "dashboard_models"
 SUPPORTED_DASHBOARD_MODELS = {
     "random-forest": "random_forest",
     "logistic-regression": "logistic_regression",
+    "xgboost": "xgboost",
 }
 
 app = FastAPI(title="Supply Chain AI Dashboard")
@@ -50,34 +51,15 @@ def find_model_directory() -> Path:
             )
         return model_directory
 
-    configured_model = os.getenv("DASHBOARD_MODEL", "random-forest")
-    model_key = configured_model.strip().casefold().replace("_", "-")
-    if model_key not in SUPPORTED_DASHBOARD_MODELS:
-        supported_models = ", ".join(SUPPORTED_DASHBOARD_MODELS)
-        raise RuntimeError(
-            f"Unsupported DASHBOARD_MODEL '{configured_model}'. "
-            f"Choose one of: {supported_models}."
-        )
-
-    requested_model_name = SUPPORTED_DASHBOARD_MODELS[model_key]
-    candidates: list[Path] = []
-    for model_path in DASHBOARD_MODELS_ROOT.glob("*/model.joblib"):
-        info_path = model_path.parent / "model_info.json"
-        if not info_path.is_file():
-            continue
-        try:
-            with info_path.open(encoding="utf-8") as file:
-                model_info = json.load(file)
-        except (OSError, json.JSONDecodeError):
-            continue
-        if model_info.get("model_name") == requested_model_name:
-            candidates.append(model_path.parent)
+    candidates = [
+        model_path.parent for model_path in DASHBOARD_MODELS_ROOT.glob("*/model.joblib")
+        if (model_path.parent / "model_info.json").is_file()
+    ]
 
     if not candidates:
         raise RuntimeError(
-            f"No exported {configured_model} dashboard model was found. "
-            f"Train it with --models {requested_model_name} first, or set "
-            "DASHBOARD_MODEL_DIR to an existing model export."
+            "No dashboard model was exported. Train a model with the export "
+            "block in train_baselines.py first."
         )
     return max(candidates, key=lambda path: path.stat().st_mtime)
 
@@ -179,7 +161,8 @@ def predict(request: PredictRequest) -> dict[str, object]:
         "predicted_is_late": late_probability >= THRESHOLD,
     }
 
-# Register this after the API routes so it does not intercept /api requests.
+    # Register this after the API routes so it does not intercept /api requests
+
 app.mount(
     "/",
     StaticFiles(directory=str(DOCS_ROOT), html=True), name="website",
