@@ -1,0 +1,2 @@
+run_id,experiment,model,prediction_time,split_column,threshold,test_rows,accuracy,balanced_accuracy,precision,recall,f1,roc_auc,average_precision
+5382de0e0972480cafec63e081dba3c7,dc_ord_base_dest_txn_eng,xgboost,order,order_time_split,0.375,12379,0.6337345504483399,0.5863609244886692,0.6222755640902544,0.9152662053382291,0.7408550525834476,0.7815716284983412,0.8563127588087969
