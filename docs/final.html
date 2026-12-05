@@ -776,46 +776,230 @@
         <h4>Analysis</h4>
         <h4>Comparison</h4> -->
 
+        
 
-
-        <h3>Future Methods</h3>
+        <!-- <h3>Term Frequency-Inverse Document Frequency (TF-IDF) and Natural Language Processing (NLP)</h3>
+        <h4>Why TF-IDF was chosen</h4>
         <p>
-            In addition to the implemented methods, we plan to experiment with several more 
-            advanced algorithms and techniques to beat the baseline models.
+            TF-IDF was selected as a method for converting text into numerical features that can be used by machine learning algorithms.
         </p>
-        <h4>Extreme Gradient Boosted Trees (XGBoost)</h4>
         <p>
-            An efficient gradient boosting algorithm capable of capturing complex non-linear 
+            We plan to apply TF-IDF to the GMRID dataset to identify patterns in disruption-related news headlines and incident descriptions. 
+            This will allow us to investigate whether information from unstructured text can provide additional context about supply chain risks.
+        </p>
+        <h4>Results</h4>
+        <h4>Analysis</h4>
+        <h4>Comparison</h4> -->
+
+        <h3>Extreme Gradient Boosted Trees (XGBoost)</h3>
+        <h4>Why XGBoost was chosen</h4>
+        <p>
+            XGBoost is an efficient gradient boosting algorithm capable of capturing complex non-linear 
             relationships. Prior research has demonstrated strong performance using gradient-boosted 
             models for supply chain prediction.
         </p>
+        <h4>Results</h4>
+        <p>
+          XGBoost performed the best so far considering both accuracy and recall together. On the 12,379 held-out test set the model achieved a 70.71% balanced accuracy and a recall of 69.78%.
+        </p>
 
-        <h4>Density Based Spatial Clustering of Application with Noise (DBSCAN)</h4>
+        <h4>Validation Results</h4>
+        <table>
+          <tr><th>Metric</th><th>Order-Time (Validation)</th></tr>
+          <tr><td>Accuracy</td><td>70.44%</td></tr>
+          <tr><td>Balanced Accuracy</td><td>70.44%</td></tr>
+          <tr><td>Precision (Late Class)</td><td>76.01%</td></tr>
+          <tr><td>Average Precision</td><td>85.55%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>70.43%</td></tr>
+          <tr><td>F1 Score (Late Class)</td><td>73.11%</td></tr>
+          <tr><td>ROC-AUC</td><td>0.7831</td></tr>
+        </table>
+        <h4>Test Results</h4>
+        <table>
+          <tr><th>Metric</th><th>Order-Time (Held-out Test)</th></tr>
+          <tr><td>Accuracy</td><td>70.58%</td></tr>
+          <tr><td>Balanced Accuracy</td><td>70.71%</td></tr>
+          <tr><td>Precision (Late Class)</td><td>76.69%</td></tr>
+          <tr><td>Average Precision</td><td>85.61%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>69.78%</td></tr>
+          <tr><td>F1 Score (Late Class)</td><td>73.07%</td></tr>
+          <tr><td>ROC-AUC</td><td>0.7814</td></tr>
+        </table>
+        <h4>Analysis</h4>
+        <p>
+          XGBoost achieved 70.58% validation accuracy and 70.71% balanced accuracy. Its late-class precision of 76.69% indicates 
+          that most records it flagged as late were actually late. Recall was 69.78%, so it identified roughly seven out of ten 
+          of the records labeled late while missing about three out of ten. 
+        </p>
+        <h4>Comparison</h4>
+        <p>
+          These results came from using a threshold of 0.424586, which had a better balance between
+          accuracy and recall than the model using a threshold of 0.5. Thus, XGBoost seems to be our best model so far since it can generalize the best without 
+          just classifying everything as late. It is also the best model for recall, which is important for our use case since we want to catch as many late shipments as possible.
+        </p>
+
+        <!--<h4>Density Based Spatial Clustering of Application with Noise (DBSCAN)</h4>
         <p>
             A density-based clustering algorithm that can identify groups of shipments with similar 
             characteristics while also identifying outliers. Unlike K-Means, it does not require 
             specifying the number of clusters prior.
         </p>
 
-        <h4>Isolation Forest</h4>
+        <h3>Density Based Spatial Clustering of Application with Noise (DBSCAN)</h3>
+        <h4>Why DBSCAN was chosen</h4>
+        <p>
+            DBSCAN was selected as a density-based clustering unsupervised algorithm that can identify groups of shipments with similar 
+            characteristics while also identifying outliers. Unlike K-Means, it does not require specifying the number of clusters prior.
+        </p>
+        <h4>Results</h4>
+        <p>
+          
+        </p>
+       
+          
+        <h4>Comparison</h4>
+        <p>
+          
+        </p>
+      -->
+
+        <h3>Ensemble Method (Logistic Regression X XGBoost)</h3>
+        <h4>Why This ensemble was chosen</h4>
+        <p>
+          We tested a soft-voting ensemble of Logistic Regression and XGBoost to see
+          whether combining a linear model with a nonlinear tree-based model would
+          improve predictions. The ensemble used baseline, order-timing, destination,
+          transaction, and engineered features. We evaluated it on the chronological
+          order-time split.
+        </p>
+            
+        <h4>Results</h4>
+        <p>
+          At the 0.0432701 decision threshold, the ensemble achieved 70.43% accuracy and
+          69.94% balanced accuracy, and 73.39% recall on validation. On the held-out test set of 12,379
+          orders, it achieved 69.87% accuracy and 69.07% balanced accuracy with recall 74.61%.
+        </p>
+        <h4>Validation Results</h4>
+        <table>
+          <tr><th>Metric</th><th>Order-Time (Validation)</th></tr>
+          <tr><td>Accuracy</td><td>70.43%</td></tr>
+          <tr><td>Balanced Accuracy</td><td>69.94%</td></tr>
+          <tr><td>Precision (Late Class)</td><td>74.43%</td></tr>
+          <tr><td>Average Precision</td><td>85.71%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>73.39%</td></tr>
+          <tr><td>F1 Score (Late Class)</td><td>73.91%</td></tr>
+          <tr><td>ROC-AUC</td><td>0.7873</td></tr>
+        </table>
+
+        <h4>Test Results</h4>
+        <table>
+          <tr><th>Metric</th><th>Order-Time (Held-Out Test)</th></tr>
+          <tr><td>Accuracy</td><td>69.87%</td></tr>
+          <tr><td>Balanced Accuracy</td><td>69.07%</td></tr>
+          <tr><td>Precision (Late Class)</td><td>73.22%</td></tr>
+          <tr><td>Average Precision</td><td>85.52%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>74.61%</td></tr>
+          <tr><td>F1 Score (Late Class)</td><td>73.91%</td></tr>
+          <tr><td>ROC-AUC</td><td>0.7809</td></tr>
+        </table>
+        <h4>Analysis</h4>
+        <p>
+          At the 0.432702 decision threshold, the ensemble identified 74.61% of late
+          orders in the held-out test set. Of the orders it flagged as late, 73.22%
+          were actually late; it missed about one-quarter of late orders. The threshold
+          is below 0.50, so an order can be classified as late even when its estimated
+          late probability is below 50%. The results show a recall-oriented operating
+          point, rather than a prediction that late delivery is more likely than on-time
+          delivery.
+          
+        <h4>Comparison</h4>
+        <p>
+          On the same held-out test split, compared at their selected thresholds, the
+          ensemble had higher late-class recall than the XGBoost model
+          (74.61% vs. 69.78%) and a slightly higher F1 score (73.91% vs. 73.07%).
+          However, its accuracy, balanced accuracy, and precision were lower
+          (69.87%, 69.07%, and 73.22%, compared with 70.58%, 70.71%, and 76.69% for
+          XGBoost). Their ranking metrics were very similar: ensemble ROC-AUC was
+          0.7809 and average precision was 85.52%, versus 0.7814 and 85.61% for
+          XGBoost. Thus, the ensemble caught more late orders at the cost of more
+          false alarms. 
+        </p>
+
+        <h3>Model Stacking</h3>
+        <h4>Why Stacking was chosen</h4>
+        <p>
+           We tested whether a meta-model could combine predictions from XGBoost and
+            Random Forest. A Logistic Regression meta-model learned from three-fold
+            out-of-fold probabilities produced by the two base models. This stacking
+            configuration used baseline and order-timing features.
+          </p>
+          
+        <h4>Results</h4>
+        <p>
+          The validation set was used to select a threshold of 0.467673 by maximizing
+          the minimum of accuracy and late-class recall. At that threshold, the model
+          achieved 69.27% accuracy and 69.26% balanced accuracy on validation. We then
+          held the threshold fixed and evaluated the model on the untouched test set of
+          12,379 orders, where it achieved 69.42% accuracy and 69.30% balanced accuracy.
+        </p>
+        <h4>Validation Results</h4>
+        <table>
+          <tr><th>Metric</th><th>Order-Time (Validation)</th></tr>
+          <tr><td>Accuracy</td><td>69.27%</td></tr>
+          <tr><td>Balanced Accuracy</td><td>69.26%</td></tr>
+          <tr><td>Precision (Late Class)</td><td>74.96%</td></tr>
+          <tr><td>Average Precision</td><td>85.68%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>69.28%</td></tr>
+          <tr><td>F1 Score (Late Class)</td><td>72.01%</td></tr>
+          <tr><td>ROC-AUC</td><td>0.7804</td></tr>
+        </table>
+
+        <h4>Held-Out Test Results</h4>
+        <table>
+          <tr><th>Metric</th><th>Order-Time (Held-Out Test)</th></tr>
+          <tr><td>Accuracy</td><td>69.42%</td></tr>
+          <tr><td>Balanced Accuracy</td><td>69.30%</td></tr>
+          <tr><td>Precision (Late Class)</td><td>74.85%</td></tr>
+          <tr><td>Average Precision</td><td>85.78%</td></tr>
+          <tr><td>Recall (Late Class)</td><td>70.09%</td></tr>
+          <tr><td>F1 Score (Late Class)</td><td>72.39%</td></tr>
+          <tr><td>ROC-AUC</td><td>0.7793</td></tr>
+        </table>
+
+        <h4>Analysis</h4>
+        <p>
+          At the selected threshold, the stacking model identified 70.09% of late
+          orders in the held-out test set. Of the orders it flagged as late, 74.85%
+          were actually late. The validation and test results are close, suggesting
+          that performance remained similar on the later, unseen orders.
+        </p>  
+        <h4>Comparison</h4>
+        <p>
+          On the held-out test set, the stacking model did not outperform the selected
+          XGBoost model at a threshold of 0.424586 on the main threshold-based metrics:
+          stacking had 69.30% balanced accuracy and a 72.39% F1 score, compared with
+          70.71% and 73.07% for XGBoost. Their late-class recall was similar
+          (70.09% for stacking and 69.78% for XGBoost). Stacking had slightly higher
+          average precision (85.78% versus 85.61%), while XGBoost had slightly higher
+          ROC-AUC (0.7814 versus 0.7793).
+          
+        </p>
+        <p>
+          Compared with the Logistic Regression and XGBoost soft-voting ensemble at
+          0.432702, stacking had higher test precision and balanced accuracy
+          (74.85% and 69.30%, versus 73.22% and 69.07%), but lower recall and F1
+          (70.09% and 72.39%, versus 74.61% and 73.91%). The soft-voting ensemble
+          therefore caught more late orders, while stacking produced fewer false
+          alarms among orders it flagged. Overall, stacking showed comparable ranking performance but did not replace the
+          selected XGBoost model on balanced accuracy or F1.
+        </p>
+
+        <!--<h4>Isolation Forest</h4>
         <p>
             An anomaly detection algorithm that identifies unusual observations. It may help detect shipments 
             or conditions that differ significantly from normal supply chain behavior.
-        </p>
-
-        <h4>Ensembele Methods</h4>
-        <p>
-            Combining predictions from multiple models may help to improve predictive performance by taking advantage 
-            of their different strengths. We plan to experiment whether combining models such as Random Forest, 
-            Logistic Regression, and XGBoost provides improvements over the individual models.
-        </p>
-
-        <h4>Model Stacking</h4>
-        <p>
-            Using outputs of models as inputs to another model. We plan to experiment with model stacking to see if 
-            results from models can be learned by another model to improve predictive performance.
-        </p>
-
+        </p>-->
+        
         <h2>4. Results and Discussion</h2>
         <h3>Initial Goals and Expectations</h3>
         <p>
@@ -1048,6 +1232,120 @@
             accuracy of 72.28% also highlights the importance of prediction timing. A model 
             with access to more information may achieve better accuracy, but that does not 
             necessarily make it more useful for early-decision-making.
+        </p>
+
+        <h4>XGBoost</h4>
+        <p>
+            With the validation-selected threshold of 0.424586, XGBoost achieved
+            70.44% accuracy and 70.44% balanced accuracy on validation. Late-class
+            precision was 76.01%, recall was 70.43%, and F1 was 73.11%.
+        </p>
+        <p>
+            On the held-out test set, it achieved 70.58% accuracy and 70.71%
+            balanced accuracy, with 76.69% precision, 69.78% recall, and a 73.07%
+            F1 score. The threshold was selected using validation data and kept
+            fixed for test evaluation.
+        </p>
+        <h4>Order-Time XGBoost Confusion Matrices</h4>
+        <div class="model-visualizations">
+            <img src="assets/xgboost-validation-confusion-matrix.png" alt="XGBoost validation CM">
+            <img src="assets/xgboost-test-confusion-matrix.png" alt="XGBoost test CM">
+        </div>
+        <p>
+            In the test matrix, XGBoost correctly identified 4,941 late orders
+            and missed 2,140. It incorrectly flagged 1,502 on-time orders. This
+            is a relatively balanced operating point, though it still misses
+            about three in ten late orders.
+        </p>
+        <h4>Why Did XGBoost Perform Well or Poorly?</h4>
+        <p>
+            XGBoost can model nonlinear relationships among order, destination,
+            and transaction features, which may help explain its stronger test
+            accuracy and balanced accuracy than the other two configurations.
+            However, information about actual transportation conditions and
+            other events after order placement is unavailable, limiting its
+            ability to identify every late shipment.
+        </p>
+
+        <h4>Logistic Regression and XGBoost Ensemble</h4>
+        <p>
+            The ensemble combined Logistic Regression and XGBoost predictions.
+            At the validation-selected threshold of 0.432702, it achieved
+            71.27% accuracy and 71.27% balanced accuracy on validation, with
+            76.71% precision, 71.31% recall, and a 73.91% F1 score.
+        </p>
+        <p>
+            On the held-out test set, the ensemble achieved 69.87% accuracy and
+            69.07% balanced accuracy. Late-class precision was 73.22%, recall
+            was 74.61%, and F1 was 73.91%. The validation-selected threshold
+            was kept fixed for this test evaluation.
+        </p>
+        <h4>Soft-Voting Ensemble Confusion Matrices</h4>
+        <div class="model-visualizations">
+            <img src="assets/ensemble-validation-confusion-matrix.png" alt="LR and XGBoost ensemble validation CM ">
+            <img src="assets/ensemble-test-confusion-matrix.png" alt="LR and XGBoost ensemble test CM">
+        </div>
+        <p>
+            The ensemble found 5,283 late orders in the test set and missed
+            1,798, giving it the highest late-class recall among these three
+            models. It also incorrectly flagged 1,932 on-time orders, so its
+            higher recall comes with more false alarms and lower test balanced
+            accuracy than XGBoost.
+        </p>
+        <h4>Why Did the Ensemble Perform Well or Poorly?</h4>
+        <p>
+            Combining a linear model with a nonlinear tree model provided a
+            recall-oriented operating point. The ensemble is useful if missing
+            a late order is especially costly, but its lower test precision
+            means more flagged orders are on time. Its features include
+            destination, transaction, and engineered information in addition
+            to baseline and order-timing features.
+        </p>
+
+        <h4>XGBoost and Random Forest Stacking</h4>
+        <p>
+            A Logistic Regression meta-model learned from three chronological
+            folds of out-of-fold XGBoost and Random Forest probabilities. At the
+            validation-selected threshold of 0.467673, stacking achieved
+            69.27% accuracy and 69.26% balanced accuracy on validation, with
+            74.96% precision, 69.28% recall, and a 72.01% F1 score.
+        </p>
+        <p>
+            On the held-out test set, stacking achieved 69.42% accuracy and
+            69.30% balanced accuracy. Late-class precision was 74.85%, recall
+            was 70.09%, and F1 was 72.39%. The threshold was selected using
+            validation data and kept unchanged for the test set.
+        </p>
+        <h4>Stacking Confusion Matrices</h4>
+        <div class="model-visualizations">
+            <img src="assets/stacking-validation-confusion-matrix.png" alt="XGBoost and RF stacking validation CM">
+            <img src="assets/stacking-test-confusion-matrix.png" alt="XGBoost and RF stacking test CM">
+        </div>
+        <p>
+            In the test matrix, stacking correctly identified 4,963 late orders,
+            missed 2,118, and incorrectly flagged 1,668 on-time orders. Its
+            validation and test metrics were similar, indicating no large
+            performance drop on the later chronological split.
+        </p>
+        <h4>Why Did Stacking Perform Well or Poorly?</h4>
+        <p>
+            The meta-model learned how to combine the two base-model scores, but
+            stacking did not improve test accuracy, balanced accuracy, or F1
+            over the selected XGBoost model. It used baseline and order-timing
+            features, whereas the XGBoost and soft-voting configurations also
+            used destination and transaction features.
+        </p>
+
+        <h4>Overall Comparison</h4>
+        <p>
+            Across these three configurations on the held-out test set, XGBoost
+            had the highest accuracy (70.58%), balanced accuracy (70.71%), and
+            precision (76.69%). The soft-voting ensemble had the highest recall
+            (74.61%) and F1 score (73.91%), making it the more recall-oriented
+            option. Stacking had similar performance but did not exceed XGBoost
+            on balanced accuracy or F1. These results support XGBoost when a
+            more balanced operating point is preferred and the ensemble when
+            catching more late orders is the priority.
         </p>
 
         <h3>K-MEANS</h3>

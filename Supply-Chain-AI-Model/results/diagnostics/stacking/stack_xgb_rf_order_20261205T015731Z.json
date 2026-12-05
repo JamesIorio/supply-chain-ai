@@ -23,7 +23,7 @@
   },
   "external_data_used": false,
   "test_split_used_for_selection": false,
-  "test_predictions_generated": false,
+  "test_predictions_generated": true,
   "python_version": "3.12.16",
   "package_versions": {
     "numpy": "2.2.6",
@@ -93,5 +93,18 @@
   "oof_predictions_file": "C:\\Personal\\School\\Georgia Tech\\Current Semester\\CS_4641_ML\\Project\\Supply-Chain-AI\\Supply-Chain-AI-Model\\results\\diagnostics\\stacking\\stack_xgb_rf_order_20261205T015731Z_oof.csv",
   "fold_details_file": "C:\\Personal\\School\\Georgia Tech\\Current Semester\\CS_4641_ML\\Project\\Supply-Chain-AI\\Supply-Chain-AI-Model\\results\\diagnostics\\stacking\\stack_xgb_rf_order_20261205T015731Z_folds.csv",
   "validation_predictions_file": "C:\\Personal\\School\\Georgia Tech\\Current Semester\\CS_4641_ML\\Project\\Supply-Chain-AI\\Supply-Chain-AI-Model\\results\\predictions\\stack_xgb_rf_order_20261205T015731Z_validation.csv",
-  "model_file": "C:\\Personal\\School\\Georgia Tech\\Current Semester\\CS_4641_ML\\Project\\Supply-Chain-AI\\Supply-Chain-AI-Model\\results\\models\\stack_xgb_rf_order_20261205T015731Z.joblib"
+  "model_file": "C:\\Personal\\School\\Georgia Tech\\Current Semester\\CS_4641_ML\\Project\\Supply-Chain-AI\\Supply-Chain-AI-Model\\results\\models\\stack_xgb_rf_order_20261205T015731Z.joblib",
+  "test_rows": 12379,
+  "test_metrics": {
+    "accuracy": 0.6941594636077227,
+    "balanced_accuracy": 0.6930269588772404,
+    "precision": 0.7484542301312019,
+    "recall": 0.7008897048439486,
+    "f1": 0.7238914819136523,
+    "roc_auc": 0.7793177250207637,
+    "average_precision": 0.8578314414753025
+  },
+  "test_prediction_file": "C:\\Personal\\School\\Georgia Tech\\Current Semester\\CS_4641_ML\\Project\\Supply-Chain-AI\\Supply-Chain-AI-Model\\results\\predictions\\stack_xgb_rf_order_20261205T015731Z_test_predictions.csv",
+  "validation_test_metrics_file": "C:\\Personal\\School\\Georgia Tech\\Current Semester\\CS_4641_ML\\Project\\Supply-Chain-AI\\Supply-Chain-AI-Model\\results\\metrics\\stack_xgb_rf_order_20261205T015731Z_validation_test_metrics.csv",
+  "test_evaluation_method": "Evaluated the saved model fitted on the training split; threshold selected on validation and held fixed for test."
 }
