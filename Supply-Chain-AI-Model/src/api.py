@@ -13,6 +13,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from src.features.dashboard_features import derive_transaction_features
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DOCS_ROOT = PROJECT_ROOT.parent / "docs"
 DASHBOARD_MODELS_ROOT = PROJECT_ROOT / "results" / "dashboard_models"
@@ -33,10 +35,7 @@ class ShipmentFeatures(BaseModel):
     department_name: str = Field(min_length=1)
     quantity: int = Field(gt=0)
     product_price: float = Field(ge=0)
-    discount_rate: float | None = Field(default=None, ge=0)
-    discount: float | None = Field(default=None, ge=0)
-    order_item_total: float | None = Field(default=None, ge=0)
-    sales: float | None = Field(default=None, ge=0)
+    discount_rate: float = Field(default=0.0, ge=0, le=1)
     order_country: str = Field(min_length=1)
     order_region: str = Field(min_length=1)
     market: str = Field(min_length=1)
@@ -138,6 +137,11 @@ def predict(request: PredictRequest) -> dict[str, object]:
     shipping_urgency = (
         fast_mode and shipment.scheduled_shipping_days <= 2
     )
+    transaction_features = derive_transaction_features(
+        shipment.quantity,
+        shipment.product_price,
+        shipment.discount_rate,
+    )
 
     available_features: dict[str, object] = {
         "Days for shipment (scheduled)": shipment.scheduled_shipping_days,
@@ -146,11 +150,7 @@ def predict(request: PredictRequest) -> dict[str, object]:
         "Department Name": shipment.department_name,
         "Order Item Quantity": shipment.quantity,
         "Order Item Product Price": shipment.product_price,
-        "Order Item Discount Rate": shipment.discount_rate,
-        "Order Item Discount": shipment.discount,
-        "Order Item Total": shipment.order_item_total,
-        "Sales": shipment.sales,
-        "order_value": shipment.quantity * shipment.product_price,
+        **transaction_features,
         "shipping_urgency": int(shipping_urgency),
         "order_month_sin": math.sin(month_angle),
         "order_month_cos": math.cos(month_angle),
