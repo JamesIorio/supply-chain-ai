@@ -1,43 +1,33 @@
-Install them in the project’s Python environment:
+# Dashboard model
+
+The dashboard predicts late delivery from shipment details entered in the web form. The API loads the newest exported XGBoost model by default and uses the threshold stored in that model's `model_info.json`.
+
+## Train and export the selected model
+
+From the `Supply-Chain-AI-Model` directory, train the order-time XGBoost model with the baseline and order-timing features and the validation-selected maximin threshold:
 
 ```powershell
-python -m pip install fastapi uvicorn
+python -m src.pipelines.train_baselines --prediction-time order --models xgboost --threshold 0.433687 --test true
 ```
 
-## 5. Train the model and start the dashboard
+Do not add feature groups to this command: the threshold was selected for this specific feature set. `--test true` evaluates the frozen model configuration once on the held-out test split; do not use that result to retune the threshold or choose another model. The pipeline prints the dashboard export directory.
 
-From the `Supply-Chain-AI-Model` directory, train an order-time Random Forest and export it:
+## Start the dashboard
 
-```powershell
-python -m src.pipelines.train_baselines --prediction-time order --models random_forest --add-groups destination --rf-n-estimators 85 --cv-folds 5 --test true
-```
-
-Then start the API and website:
+Run from the same directory and the project's Python environment:
 
 ```powershell
-$env:DASHBOARD_MODEL = "random-forest"
+$env:DASHBOARD_MODEL = "xgboost"
 python -m uvicorn src.api:app --reload
 ```
 
-`DASHBOARD_MODEL` selects the model family on the backend. It defaults to `random-forest`; set it to `logistic-regression` to use the newest exported Logistic Regression model instead. The selected model must already have been trained and exported. To pin one exact model export, set `DASHBOARD_MODEL_DIR` to that export folder; it takes precedence over `DASHBOARD_MODEL`.
-
-To train and export a compatible Logistic Regression model from this directory, run:
+The API selects the newest exported XGBoost model. To pin one exact export rather than following the newest XGBoost export, set `DASHBOARD_MODEL_DIR` to the directory printed during training:
 
 ```powershell
-python -m src.pipelines.train_baselines --prediction-time order --models logistic_regression --add-groups destination --test true
-```
-
-For example, to switch to Logistic Regression in PowerShell, stop Uvicorn and restart it with:
-
-```powershell
-$env:DASHBOARD_MODEL = "logistic-regression"
+$env:DASHBOARD_MODEL_DIR = "results\dashboard_models\<export-directory>"
 python -m uvicorn src.api:app --reload
 ```
 
-Open this URL in your browser:
+Open `http://127.0.0.1:8000/dashboard.html`.
 
-```text
-http://127.0.0.1:8000/dashboard.html
-```
-
-The user-entered values are sent to `/api/predict`. The backend constructs the model’s feature row, runs the trained model, and returns the late-label probability and classification. If the model expects features not present in the form, the API reports an error instead of returning an unsupported prediction.
+The dashboard sends order details to `/api/predict`. The API returns the late-delivery probability and classifies an order as late when its probability is greater than or equal to the threshold recorded in the selected model's `model_info.json`. If required model features are missing from the submitted form, the API reports an error instead of returning a prediction.

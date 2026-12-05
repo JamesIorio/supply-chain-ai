@@ -1,0 +1,97 @@
+{
+  "dataset": "DataCo",
+  "input_file": "C:\\Personal\\School\\Georgia Tech\\Current Semester\\CS_4641_ML\\Project\\Supply-Chain-AI\\Supply-Chain-AI-Model\\data\\processed\\DataCo\\dataco_modeling_table.csv",
+  "input_sha256": "056f534314bfc27cfd31c459d428bb732a8648ea430d6d9766eaf2fbccd103af",
+  "prediction_time": "order",
+  "split_column": "order_time_split",
+  "split_ranges": {
+    "train": {
+      "first_order_timestamp": "2015-01-01T00:00:00",
+      "last_order_timestamp": "2017-03-16T14:48:00",
+      "rows": 132175
+    },
+    "validation": {
+      "first_order_timestamp": "2017-03-16T15:09:00",
+      "last_order_timestamp": "2017-09-05T13:20:00",
+      "rows": 28211
+    },
+    "test": {
+      "first_order_timestamp": "2017-09-05T13:41:00",
+      "last_order_timestamp": "2018-01-31T23:38:00",
+      "rows": 12379
+    }
+  },
+  "external_data_used": false,
+  "test_split_used_for_selection": false,
+  "test_predictions_generated": false,
+  "python_version": "3.12.16",
+  "package_versions": {
+    "numpy": "2.2.6",
+    "pandas": "3.0.6",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "run_id": "stack_xgb_rf_order_20261205T015731Z",
+  "model": "XGBoost+RandomForest stacking",
+  "base_models": [
+    "xgboost",
+    "random_forest"
+  ],
+  "meta_model": "LogisticRegression",
+  "meta_feature_order": [
+    "xgboost_probability",
+    "random_forest_probability"
+  ],
+  "selected_groups": [
+    "baseline",
+    "order_timing"
+  ],
+  "selected_features": [
+    "Days for shipment (scheduled)",
+    "Shipping Mode",
+    "Category Name",
+    "Department Name",
+    "Order Item Quantity",
+    "Order Item Product Price",
+    "Order Country",
+    "Order Region",
+    "Market",
+    "order_month",
+    "order_day_of_week",
+    "order_hour"
+  ],
+  "excluded_features": [
+    "dispatch_day_of_week",
+    "dispatch_month",
+    "order_to_dispatch_hours"
+  ],
+  "cv_folds": 3,
+  "oof_rows": 99155,
+  "oof_coverage_fraction": 0.7501796860223189,
+  "threshold_objective": "maximin_accuracy_recall",
+  "validation_threshold": 0.46767255185016215,
+  "validation_threshold_objective_score": 0.6926730707879905,
+  "validation_metrics_at_0_5": {
+    "accuracy": 0.704654212895679,
+    "balanced_accuracy": 0.7125377998010349,
+    "precision": 0.7902526536104052,
+    "recall": 0.6567275437942601,
+    "f1": 0.7173293526937169,
+    "roc_auc": 0.7804355047451095,
+    "average_precision": 0.8567810276068896
+  },
+  "validation_metrics_at_selected_threshold": {
+    "accuracy": 0.6926730707879905,
+    "balanced_accuracy": 0.6926490691759731,
+    "precision": 0.7496303266568087,
+    "recall": 0.6928189837246863,
+    "f1": 0.7201058884297521,
+    "roc_auc": 0.7804355047451095,
+    "average_precision": 0.8567810276068896
+  },
+  "oof_predictions_file": "C:\\Personal\\School\\Georgia Tech\\Current Semester\\CS_4641_ML\\Project\\Supply-Chain-AI\\Supply-Chain-AI-Model\\results\\diagnostics\\stacking\\stack_xgb_rf_order_20261205T015731Z_oof.csv",
+  "fold_details_file": "C:\\Personal\\School\\Georgia Tech\\Current Semester\\CS_4641_ML\\Project\\Supply-Chain-AI\\Supply-Chain-AI-Model\\results\\diagnostics\\stacking\\stack_xgb_rf_order_20261205T015731Z_folds.csv",
+  "validation_predictions_file": "C:\\Personal\\School\\Georgia Tech\\Current Semester\\CS_4641_ML\\Project\\Supply-Chain-AI\\Supply-Chain-AI-Model\\results\\predictions\\stack_xgb_rf_order_20261205T015731Z_validation.csv",
+  "model_file": "C:\\Personal\\School\\Georgia Tech\\Current Semester\\CS_4641_ML\\Project\\Supply-Chain-AI\\Supply-Chain-AI-Model\\results\\models\\stack_xgb_rf_order_20261205T015731Z.joblib"
+}

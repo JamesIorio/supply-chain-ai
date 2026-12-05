@@ -54,3 +54,4 @@ dist/
 
 !/data/raw/DataCo/DescriptionDataCoSupplyChain.csv
 /results/dashboard_models/
+/results/models/*.joblib

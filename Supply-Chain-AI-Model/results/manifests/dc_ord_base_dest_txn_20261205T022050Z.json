@@ -1,0 +1,52 @@
+{
+  "dataset": "DataCo",
+  "input_file": "C:\\Personal\\School\\Georgia Tech\\Current Semester\\CS_4641_ML\\Project\\Supply-Chain-AI\\Supply-Chain-AI-Model\\data\\processed\\DataCo\\dataco_modeling_table.csv",
+  "input_sha256": "056f534314bfc27cfd31c459d428bb732a8648ea430d6d9766eaf2fbccd103af",
+  "target": "is_late",
+  "positive_class": 1,
+  "prediction_time": "order placement",
+  "split_column": "order_time_split",
+  "selected_groups": [
+    "baseline",
+    "order_timing",
+    "destination",
+    "transactions"
+  ],
+  "selected_features": [
+    "Days for shipment (scheduled)",
+    "Shipping Mode",
+    "Category Name",
+    "Department Name",
+    "Order Item Quantity",
+    "Order Item Product Price",
+    "Order Country",
+    "Order Region",
+    "Market",
+    "order_month",
+    "order_day_of_week",
+    "order_hour",
+    "Order State",
+    "Order City",
+    "Order Item Discount Rate",
+    "Order Item Discount",
+    "Order Item Total",
+    "Sales"
+  ],
+  "threshold": 0.5,
+  "excluded_features": [
+    "dispatch_day_of_week",
+    "dispatch_month",
+    "order_to_dispatch_hours"
+  ],
+  "selected_models": [
+    "xgboost"
+  ],
+  "random_forest_tuning": null,
+  "split_counts": {
+    "train": 132175,
+    "validation": 28211,
+    "test": 12379
+  },
+  "test_split_used_for_selection": false,
+  "test_evaluation_requested": false
+}

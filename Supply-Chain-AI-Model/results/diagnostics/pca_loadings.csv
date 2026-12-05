@@ -1,0 +1,26 @@
+component,feature,loading
+PC1,Days for shipment (scheduled),-0.013897973762879504
+PC1,Order Item Quantity,0.7070377137065176
+PC1,Order Item Product Price,-0.7070337637999982
+PC1,order_month,-0.002766417366124929
+PC1,order_day_of_week,-0.00034857382473291176
+PC2,Days for shipment (scheduled),0.7217111549084404
+PC2,Order Item Quantity,0.006366027829246668
+PC2,Order Item Product Price,-0.005155105985419156
+PC2,order_month,-0.6518826952947144
+PC2,order_day_of_week,-0.23262600677477893
+PC3,Days for shipment (scheduled),-0.09246288736964468
+PC3,Order Item Quantity,-0.0003622936829357805
+PC3,Order Item Product Price,0.002669655352068338
+PC3,order_month,-0.4239055386197566
+PC3,order_day_of_week,0.9009702827898103
+PC4,Days for shipment (scheduled),0.6858501730651791
+PC4,Order Item Quantity,0.007477668876082699
+PC4,Order Item Product Price,-0.008644590380608302
+PC4,order_month,0.6287624867943501
+PC4,order_day_of_week,0.36624668030164964
+PC5,Days for shipment (scheduled),9.885212522206074e-05
+PC5,Order Item Quantity,0.707107557799946
+PC5,Order Item Product Price,0.7071031224132305
+PC5,order_month,0.0017686260015247202
+PC5,order_day_of_week,-0.0009685896858346588
