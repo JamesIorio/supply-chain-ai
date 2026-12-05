@@ -147,10 +147,33 @@ form.addEventListener("submit", async (event) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ features })
     });
-    const result = await response.json();
+    const responseText = await response.text();
+    let result;
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      const responseType =
+        response.headers.get("content-type") || "unknown content type";
+      const responseKind = responseText.trim() ? "non-JSON" : "empty";
+      throw new Error(
+        `Prediction API returned a ${responseKind} response ` +
+          `(HTTP ${response.status}, ${responseType}). ` +
+          "Check /api/health and the backend terminal."
+      );
+    }
+
+    if (!result || typeof result !== "object" || Array.isArray(result)) {
+      throw new Error(
+        `Prediction API returned invalid JSON (HTTP ${response.status}).`
+      );
+    }
 
     if (!response.ok) {
-      throw new Error(result.detail || `Prediction failed (${response.status})`);
+      const detail =
+        typeof result.detail === "string"
+          ? result.detail
+          : `Prediction failed (${response.status})`;
+      throw new Error(detail);
     }
 
     const rawProbability = Number(result.late_probability);
