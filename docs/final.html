@@ -1751,6 +1751,9 @@
             <th>Random Forest</th>
             <th>Logistic Regression</th>
             <th>KNN</th>
+            <th>XGBoost</th>
+            <th>Soft-Voting Ensemble<br>(Logistic Regression + XGBoost)</th>
+            <th>Stacking<br>(XGBoost + Random Forest)</th>
           </tr>
           <tr>
             <td>Accuracy</td>
@@ -1761,12 +1764,18 @@
               69.55%
             </td>
             <td>68.96%</td>
+            <td>70.58%</td>
+            <td>69.87%</td>
+            <td>69.42%</td>
           </tr>
           <tr>
             <td>Balanced Accuracy</td>
             <td>73.08%</td>
             <td>70.10%</td>
             <td>69.39%</td>
+            <td>70.71%</td>
+            <td>69.07%</td>
+            <td>69.30%</td>
           </tr>
 
           <tr>
@@ -1774,6 +1783,9 @@
             <td>82.30%</td>
             <td>77.26%</td>
             <td>76.29%</td>
+            <td>76.69%</td>
+            <td>73.22%</td>
+            <td>74.85%</td>
           </tr>
 
           <tr>
@@ -1781,6 +1793,9 @@
             <td>85.96%</td>
             <td>84.39%</td>
             <td>82.44%</td>
+            <td>85.61%</td>
+            <td>85.52%</td>
+            <td>85.78%</td>
           </tr>
 
           <tr>
@@ -1788,6 +1803,9 @@
             <td>64.76%</td>
             <td>66.26%</td>
             <td>66.35%</td>
+            <td>69.78%</td>
+            <td>74.61%</td>
+            <td>70.09%</td>
           </tr>
 
           <tr>
@@ -1795,6 +1813,9 @@
             <td>72.49%</td>
             <td>71.34%</td>
             <td>70.97%</td>
+            <td>73.07%</td>
+            <td>73.91%</td>
+            <td>72.39%</td>
           </tr>
 
           <tr>
@@ -1802,60 +1823,36 @@
             <td>0.7877</td>
             <td>0.7647</td>
             <td>0.7461</td>
+            <td>0.7814</td>
+            <td>0.7809</td>
+            <td>0.7793</td>
           </tr>
 
         </table>
         <p>
-            Random Forest and KNN are evaluated on the same 12,379 held-out test records.
-            Each final pipeline was refitted on training plus validation after its
-            configuration was selected. KNN uses 31 distance-weighted neighbors and
-            excludes Department Name. Its validation results are reported separately above.
-            Logistic Regression uses the baseline, order timing, destination and transactions
-            features, and was fit on the training split only for its test evaluation.
+            All models are evaluated on the same 12,379-order chronological test split.
+            The XGBoost, soft-voting, and stacking thresholds were selected using
+            validation data and held fixed for test.
         </p>
 
+        <h4>Discussion of Test Results</h4>
         <p>
-            The metrics chart compares the performance of the implemented 
-            supervised learning models using accuracy, balanced accuracy, 
-            precision, recall, F1 score, and ROC-AUC where available.
+            No single model leads on every metric. Random Forest had the highest
+            test accuracy (71.88%), balanced accuracy (73.08%), precision
+            (82.30%), ROC-AUC (0.7877), and average precision (85.96%). Its
+            64.76% recall means it still missed about one-third of late orders.
+            The soft-voting ensemble had the highest recall (74.61%) and F1
+            score (73.91%), but lower precision (73.22%) and balanced accuracy
+            (69.07%), reflecting a tradeoff toward catching more late orders.
+            XGBoost and stacking had intermediate precision and recall; their
+            test recall was 69.78% and 70.09%, respectively.
         </p>
         <p>
-            This visualization will help identify which algorithms provide 
-            the best balance between predictive performance and the ability 
-            to identify late shipments.
+            None of the models reached the original goals of 92.2% accuracy or
+            80% recall and F1. The preferred model therefore depends on the
+            operational cost of missed late orders versus unnecessary alerts:
+            the ensemble favors recall, while Random Forest favors precision.
         </p>
-
-        <h3>Next Steps</h3>
-        <p>
-           Our next steps focus on improving the current baseline models and 
-           expanding the types of information used for prediction. 
-        </p>
-        <h4>Next Steps:</h4>
-        <ol>
-            <li>
-                Implement more advanced algorithms, particularly XGBoost 
-                and DBSCAN to evaluate whether they improve upon the existing models.
-            </li>
-            <li>Experiment with ensemble methods and model stacking to combine the strengths of different models.</li>
-            <li>
-                Experiment with classification threshold adjustments to improve recall while maintaining reasonable precision.
-            </li>
-            <li>
-                Evaluate whether incorporating NLP-derived information from GMRID improves prediction performance,
-                provided the information can be matched to the shipment dates and locations in DataCo.
-            </li>
-            <li>
-                Potentially explore regression models to predict the number of days an order will be delayed rather 
-                than just classification.
-            </li>
-            <li>
-                Potentially build a dashboard with our best model to allow users to enter their actual information 
-                to get late delivery warnings.
-            </li>
-            <li>
-                Evaluate PCA as a dimensionality reduction step with the current base models to determine if dimensionality reduction makes a difference in the metrics.
-            </li>
-        </ol>
 
         <h2>5. References</h2>
         <p id="ref-1">
@@ -1931,7 +1928,7 @@
             <td>James Iorio</td>
             <td>
               Research/Literature Review, Datasets, Website, Slides, Proposal
-              Writup, Random Forest, Logistic Regression, Data Preprocessing, Midpoint Writeup
+              Writup, Random Forest, Logistic Regression, Data Preprocessing, Midpoint Writeup, XGBoost, Stacking, Ensemble, Final Writeup
             </td>
           </tr>
 
