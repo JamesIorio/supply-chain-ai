@@ -1,0 +1,70 @@
+{
+  "dataset": "DataCo",
+  "input_file": "C:\\Personal\\School\\Georgia Tech\\Current Semester\\CS_4641_ML\\Project\\Supply-Chain-AI\\Supply-Chain-AI-Model\\data\\processed\\DataCo\\dataco_modeling_table.csv",
+  "input_sha256": "056f534314bfc27cfd31c459d428bb732a8648ea430d6d9766eaf2fbccd103af",
+  "prediction_time": "order",
+  "split_column": "order_time_split",
+  "split_ranges": {
+    "train": {
+      "first_order_timestamp": "2015-01-01T00:00:00",
+      "last_order_timestamp": "2017-03-16T14:48:00",
+      "rows": 132175
+    },
+    "validation": {
+      "first_order_timestamp": "2017-03-16T15:09:00",
+      "last_order_timestamp": "2017-09-05T13:20:00",
+      "rows": 28211
+    },
+    "test": {
+      "first_order_timestamp": "2017-09-05T13:41:00",
+      "last_order_timestamp": "2018-01-31T23:38:00",
+      "rows": 12379
+    }
+  },
+  "external_data_used": false,
+  "test_split_used_for_selection": false,
+  "test_predictions_generated": false,
+  "python_version": "3.12.16",
+  "package_versions": {
+    "numpy": "2.2.6",
+    "pandas": "3.0.6",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "run_id": "dbscan_order_20261205T005827Z",
+  "model": "dbscan",
+  "selected_features": [
+    "Order Item Quantity",
+    "Order Item Product Price",
+    "Order Item Discount Rate",
+    "Order Item Total"
+  ],
+  "eps": 0.6,
+  "min_samples": 10,
+  "metric": "euclidean",
+  "random_state": 42,
+  "sample_rows": 5000,
+  "selection_target_used": false,
+  "validation_used": false,
+  "test_split_used": false,
+  "cluster_metrics": {
+    "run_id": "dbscan_order_20261205T005827Z",
+    "eps": 0.6,
+    "min_samples": 10,
+    "metric": "euclidean",
+    "sample_rows": 5000,
+    "cluster_count_excluding_noise": 20,
+    "noise_rows": 10,
+    "noise_rate": 0.002,
+    "smallest_cluster_rows": 21,
+    "largest_cluster_rows": 1152,
+    "silhouette_non_noise": 0.16010958046961293,
+    "silhouette_sample_rows": 1000
+  },
+  "artifacts": [
+    "results\\diagnostics\\dbscan\\dbscan_order_20261205T005827Z_assignments.csv",
+    "results\\diagnostics\\dbscan\\dbscan_order_20261205T005827Z_cluster_profiles.csv",
+    "results\\diagnostics\\dbscan\\dbscan_order_20261205T005827Z_metrics.json"
+  ]
+}

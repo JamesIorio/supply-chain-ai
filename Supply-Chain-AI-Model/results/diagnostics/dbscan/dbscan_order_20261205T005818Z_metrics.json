@@ -1,0 +1,14 @@
+{
+  "run_id": "dbscan_order_20261205T005818Z",
+  "eps": 0.4,
+  "min_samples": 10,
+  "metric": "euclidean",
+  "sample_rows": 5000,
+  "cluster_count_excluding_noise": 25,
+  "noise_rows": 28,
+  "noise_rate": 0.0056,
+  "smallest_cluster_rows": 5,
+  "largest_cluster_rows": 634,
+  "silhouette_non_noise": 0.11196731515773896,
+  "silhouette_sample_rows": 1000
+}

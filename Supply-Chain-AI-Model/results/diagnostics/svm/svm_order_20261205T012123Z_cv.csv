@@ -1,0 +1,3 @@
+mean_fit_time,std_fit_time,mean_score_time,std_score_time,param_classifier__C,param_classifier__class_weight,params,split0_test_score,split1_test_score,mean_test_score,std_test_score,rank_test_score
+1.0238112211227417,0.5326899290084839,0.16639041900634766,0.012810707092285156,0.01,,"{'classifier__C': 0.01, 'classifier__class_weight': None}",0.8406007202090218,0.8366638088985432,0.8386322645537825,0.0019684556552392873,1
+0.9589399099349976,0.6160715818405151,0.17259395122528076,0.014806151390075684,0.01,balanced,"{'classifier__C': 0.01, 'classifier__class_weight': 'balanced'}",0.8406705410932869,0.8361060291923554,0.8383882851428212,0.002282255950465717,2

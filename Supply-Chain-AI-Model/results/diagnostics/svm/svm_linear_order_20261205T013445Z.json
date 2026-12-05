@@ -1,0 +1,97 @@
+{
+  "dataset": "DataCo",
+  "input_file": "C:\\Personal\\School\\Georgia Tech\\Current Semester\\CS_4641_ML\\Project\\Supply-Chain-AI\\Supply-Chain-AI-Model\\data\\processed\\DataCo\\dataco_modeling_table.csv",
+  "input_sha256": "056f534314bfc27cfd31c459d428bb732a8648ea430d6d9766eaf2fbccd103af",
+  "prediction_time": "order",
+  "split_column": "order_time_split",
+  "split_ranges": {
+    "train": {
+      "first_order_timestamp": "2015-01-01T00:00:00",
+      "last_order_timestamp": "2017-03-16T14:48:00",
+      "rows": 132175
+    },
+    "validation": {
+      "first_order_timestamp": "2017-03-16T15:09:00",
+      "last_order_timestamp": "2017-09-05T13:20:00",
+      "rows": 28211
+    },
+    "test": {
+      "first_order_timestamp": "2017-09-05T13:41:00",
+      "last_order_timestamp": "2018-01-31T23:38:00",
+      "rows": 12379
+    }
+  },
+  "external_data_used": false,
+  "test_split_used_for_selection": false,
+  "test_predictions_generated": false,
+  "python_version": "3.11.9",
+  "package_versions": {
+    "numpy": "2.4.1",
+    "pandas": "3.0.1",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8"
+  },
+  "run_id": "svm_linear_order_20261205T013445Z",
+  "model": "LinearSVC",
+  "feature_map": "linear",
+  "target": "is_late",
+  "positive_class": 1,
+  "selected_groups": [
+    "baseline",
+    "order_timing"
+  ],
+  "selected_features": [
+    "Days for shipment (scheduled)",
+    "Shipping Mode",
+    "Category Name",
+    "Department Name",
+    "Order Item Quantity",
+    "Order Item Product Price",
+    "Order Country",
+    "Order Region",
+    "Market",
+    "order_month",
+    "order_day_of_week",
+    "order_hour"
+  ],
+  "excluded_features": [
+    "dispatch_day_of_week",
+    "dispatch_month",
+    "order_to_dispatch_hours"
+  ],
+  "cv_folds": 3,
+  "selection_metric": "training_cv_average_precision",
+  "best_params": {
+    "classifier__C": 0.01,
+    "classifier__class_weight": null
+  },
+  "best_mean_cv_average_precision": 0.839647437320583,
+  "validation_average_precision": 0.8390342635737975,
+  "validation_metrics_at_margin_zero": {
+    "accuracy": 0.7083052709935841,
+    "balanced_accuracy": 0.7320247766874357,
+    "precision": 0.882250072865054,
+    "recall": 0.564107342527022,
+    "f1": 0.6881891553938843,
+    "roc_auc": 0.7503026768768527,
+    "average_precision": 0.8390342635737975
+  },
+  "threshold_objective": "maximin",
+  "validation_target_recall": null,
+  "validation_selected_margin_threshold": -0.1286163998880864,
+  "validation_threshold_objective_score": 0.6817617095291341,
+  "validation_metrics_at_selected_threshold": {
+    "accuracy": 0.6818262379922725,
+    "balanced_accuracy": 0.681836852453001,
+    "precision": 0.7401537631507958,
+    "recall": 0.6817617095291341,
+    "f1": 0.7097587790208886,
+    "roc_auc": 0.7503026768768527,
+    "average_precision": 0.8390342635737975
+  },
+  "score_type": "LinearSVC decision margin; not a probability",
+  "threshold_warning": "The threshold was selected on validation data using the configured objective. Confirm final performance once on the held-out test set.",
+  "cv_results_file": "C:\\Personal\\School\\Georgia Tech\\Current Semester\\CS_4641_ML\\Project\\Supply-Chain-AI\\Supply-Chain-AI-Model\\results\\diagnostics\\svm\\svm_linear_order_20261205T013445Z_cv.csv",
+  "model_file": "C:\\Personal\\School\\Georgia Tech\\Current Semester\\CS_4641_ML\\Project\\Supply-Chain-AI\\Supply-Chain-AI-Model\\results\\models\\svm_linear_order_20261205T013445Z.joblib"
+}
