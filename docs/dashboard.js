@@ -6,6 +6,7 @@ const historyEmpty = document.querySelector("#history-empty");
 const clearHistoryButton = document.querySelector("#clear-history-button");
 const HISTORY_STORAGE_KEY = "supply-chain-ai-dashboard-predictions-v1";
 const MAX_SAVED_PREDICTIONS = 25;
+const API_BASE_URL = "https://supply-chain-ai-g28v.onrender.com";
 
 const detailLabels = {
   scheduled_shipping_days: "Scheduled shipping days",
@@ -141,8 +142,9 @@ form.addEventListener("submit", async (event) => {
     order_city: values.order_city.trim()
   };
 
+
   try {
-    const response = await fetch("/api/predict", {
+    const response = await fetch(`${API_BASE_URL}/api/predict`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ features })
